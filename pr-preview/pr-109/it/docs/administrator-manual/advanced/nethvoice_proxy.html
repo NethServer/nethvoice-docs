@@ -7,8 +7,8 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-109/it/assets/css/styles.74857691.css">
-<script src="/pr-preview/pr-109/it/assets/js/runtime~main.8fa7cf19.js" defer="defer"></script>
-<script src="/pr-preview/pr-109/it/assets/js/main.93f093a3.js" defer="defer"></script>
+<script src="/pr-preview/pr-109/it/assets/js/runtime~main.d6b74ce7.js" defer="defer"></script>
+<script src="/pr-preview/pr-109/it/assets/js/main.bff555fd.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -102,14 +102,14 @@
 <li class="">Lasciare vuoto se l&#x27;interfaccia ha un IP pubblico diretto</li>
 </ul>
 </li>
-<li class=""><strong>Porte SIP (opzionale)</strong>: nella sezione <strong>Advanced</strong> è possibile cambiare le porte a cui si collegano i dispositivi. Mantenere i valori predefiniti salvo necessità: vedi <a href="#sip-ports" class="">Porte SIP</a>.</li>
+<li class=""><strong>Porte SIP (opzionale)</strong>: nella scheda <strong>Advanced</strong> è possibile cambiare le porte a cui si collegano i dispositivi. Mantenere i valori predefiniti salvo necessità: vedi <a href="#sip-ports" class="">Porte SIP</a>.</li>
 </ol>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="configuration-example">Esempio di configurazione<a href="#configuration-example" class="hash-link" aria-label="Link diretto a Esempio di configurazione" title="Link diretto a Esempio di configurazione" translate="no">​</a></h3>
 <p><strong>Scenario</strong>: Nodo singolo con interfaccia di rete privata, IP pubblico dietro NAT</p>
 <table><thead><tr><th>Impostazione</th><th>Valore</th><th>Note</th></tr></thead><tbody><tr><td>Dominio proxy</td><td><code>proxy.example.com</code></td><td>FQDN pubblico, record DNS creato</td></tr><tr><td>Interfaccia di rete</td><td><code>eth0</code> (interfaccia WAN)</td><td>IP privato: 192.168.1.10</td></tr><tr><td>Indirizzo IP pubblico</td><td><code>203.0.113.45</code></td><td>Indirizzo IP pubblico instradabile</td></tr><tr><td>Let&#x27;s Encrypt</td><td>Abilitato</td><td>Certificato automatico per <code>proxy.example.com</code></td></tr></tbody></table>
 <p><strong>Risultato</strong>: I dispositivi esterni si connettono a <code>proxy.example.com</code> (203.0.113.45), il traffico si instrada internamente a 192.168.1.10</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="sip-ports">Porte SIP<a href="#sip-ports" class="hash-link" aria-label="Link diretto a Porte SIP" title="Link diretto a Porte SIP" translate="no">​</a></h3>
-<p>I dispositivi si collegano al proxy su due porte, modificabili nella sezione <strong>Advanced</strong> delle impostazioni del proxy:</p>
+<p>I dispositivi si collegano al proxy su due porte, modificabili nella scheda <strong>Advanced</strong> delle impostazioni del proxy:</p>
 <table><thead><tr><th>Impostazione</th><th>Predefinita</th><th>Usata da</th></tr></thead><tbody><tr><td><strong>Porta SIP</strong></td><td><code>5060</code></td><td>SIP su UDP e TCP: telefoni, gateway e trunk</td></tr><tr><td><strong>Porta SIPS</strong></td><td><code>5061</code></td><td>SIP su TLS: telefoni, gateway e app mobile</td></tr></tbody></table>
 <p>Le due porte devono essere comprese tra 1024 e 9999, sotto l&#x27;intervallo RTP 10000-20000. Devono essere diverse e non possono essere 6060 o 6061, usate dai listener delle <a href="#local-networks" class="">reti locali</a>. La comunicazione tra il proxy e le istanze NethVoice non cambia.</p>
 <p>Quando si cambiano le porte:</p>
@@ -129,7 +129,7 @@
 <p>Le porte si possono impostare anche da riga di comando, insieme alla configurazione attuale (sostituire <code>nethvoice-proxy1</code> con il nome dell&#x27;istanza e mantenere i valori attuali degli altri campi, restituiti da <code>get-configuration</code>):</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">api-cli run module/nethvoice-proxy1/configure-module --data \</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  &#x27;{&quot;fqdn&quot;: &quot;proxy.example.com&quot;,</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    &quot;addresses&quot;: {&quot;address&quot;: &quot;203.0.113.45&quot;},</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    &quot;sip_port&quot;: 5070,</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    &quot;sips_port&quot;: 5071}&#x27;</span><br></div></code></pre></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="proxy-bypass">Bypass del proxy<a href="#proxy-bypass" class="hash-link" aria-label="Link diretto a Bypass del proxy" title="Link diretto a Bypass del proxy" translate="no">​</a></h3>
-<p>Alcuni gateway e trunk locali non funzionano attraverso il proxy. La lista <strong>Proxy bypass</strong>, nella sezione <strong>Advanced</strong> delle impostazioni del proxy, invia il traffico SIP di un dispositivo direttamente a un&#x27;istanza NethVoice in esecuzione sullo stesso nodo del proxy.</p>
+<p>Alcuni gateway e trunk locali non funzionano attraverso il proxy. La lista <strong>Proxy bypass</strong>, nella scheda <strong>Advanced</strong> delle impostazioni del proxy, invia il traffico SIP di un dispositivo direttamente a un&#x27;istanza NethVoice in esecuzione sullo stesso nodo del proxy.</p>
 <p>Ogni voce ha l&#x27;indirizzo IP del dispositivo e l&#x27;istanza NethVoice che riceve le sue chiamate. Il proxy crea le regole del firewall al salvataggio delle impostazioni e le rimuove quando la voce viene rimossa.</p>
 <p>Usarlo solo quando il trunk o il dispositivo non possono essere corretti: vedi <a class="" href="/pr-preview/pr-109/it/docs/tutorial/trunks/bypass_proxy_trunks#proxy-bypass">Bypass del proxy per trunk non supportati</a> per la procedura e le limitazioni.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="special-cases">Casi speciali<a href="#special-cases" class="hash-link" aria-label="Link diretto a Casi speciali" title="Link diretto a Casi speciali" translate="no">​</a></h3>
@@ -150,10 +150,17 @@
 <p>Per evitarlo, il proxy riconosce i client delle reti locali e comunica loro l&#x27;IP privato:</p>
 <ul>
 <li class="">la rete <strong>direttamente collegata</strong> all&#x27;interfaccia selezionata viene rilevata automaticamente dalla tabella di routing;</li>
-<li class="">le <strong>altre subnet locali</strong> (VLAN, sedi in VPN) vanno dichiarate con il parametro <code>local_networks</code>.</li>
+<li class="">le <strong>altre subnet locali</strong> (VLAN, sedi in VPN) vanno dichiarate nel campo <strong>Local networks</strong>.</li>
 </ul>
 <p>I client remoti non sono interessati: continuano a usare le <a href="#sip-ports" class="">porte SIP</a> (5060/5061 di default) con l&#x27;IP pubblico.</p>
-<p>Per dichiarare la subnet aggiuntive (nell&#x27;esempio &quot;192.168.5.0/24&quot;), eseguire da riga di comando (sostituire <code>nethvoice-proxy1</code> con il nome dell&#x27;istanza e riportare i valori attuali di <code>fqdn</code> e <code>addresses</code> e <code>public_address</code>):</p>
+<p>Per dichiarare le subnet aggiuntive:</p>
+<ol>
+<li class="">Aprire la pagina <strong>Settings</strong> dell&#x27;applicazione NethVoice Proxy e selezionare la scheda <strong>Advanced</strong>.</li>
+<li class="">In <strong>Local networks</strong> scrivere una subnet per riga in notazione CIDR, per esempio <code>192.168.5.0/24</code>.</li>
+<li class="">Fare clic su <strong>Save</strong>.</li>
+</ol>
+<p>Il campo è attivo solo quando il <strong>Public IP address</strong> è impostato ed è diverso dall&#x27;indirizzo dell&#x27;interfaccia. La rete dell&#x27;interfaccia fa sempre parte dell&#x27;elenco: se viene tolta, viene aggiunta di nuovo al salvataggio.</p>
+<p>Lo stesso si può fare da riga di comando (nell&#x27;esempio la subnet aggiuntiva è <code>192.168.5.0/24</code>; sostituire <code>nethvoice-proxy1</code> con il nome dell&#x27;istanza e riportare i valori attuali di <code>fqdn</code>, <code>addresses</code> e <code>public_address</code>):</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">api-cli run module/nethvoice-proxy1/configure-module --data \</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">  &#x27;{&quot;fqdn&quot;: &quot;proxy.example.com&quot;,</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    &quot;addresses&quot;: {&quot;address&quot;: &quot;192.168.1.1&quot;, &quot;public_address&quot;: &quot;1.2.3.4&quot;},</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    &quot;local_networks&quot;: [&quot;192.168.1.0/24&quot;, &quot;192.168.5.0/24&quot;]}&#x27;</span><br></div></code></pre></div></div>
 <p>Per avere la configurazione attuale usare il comando (sostituire <code>nethvoice-proxy1</code> con il nome dell&#x27;istanza):</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">api-cli run module/nethvoice-proxy1/get-configuration | jq</span><br></div></code></pre></div></div>
