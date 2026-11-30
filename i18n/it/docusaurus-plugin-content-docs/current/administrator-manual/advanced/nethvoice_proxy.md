@@ -115,7 +115,7 @@ NethVoice Proxy viene solitamente configurato durante la procedura guidata di co
    - Inserire l'indirizzo IPv4 o IPv6 pubblico se diverso dall'IP dell'interfaccia  
    - Questo è necessario se il nodo si trova dietro un router/NAT  
    - Lasciare vuoto se l'interfaccia ha un IP pubblico diretto
-6. **Porte SIP (opzionale)**: nella sezione **Advanced** è possibile cambiare le porte a cui si collegano i dispositivi. Mantenere i valori predefiniti salvo necessità: vedi [Porte SIP](#sip-ports).
+6. **Porte SIP (opzionale)**: nella scheda **Advanced** è possibile cambiare le porte a cui si collegano i dispositivi. Mantenere i valori predefiniti salvo necessità: vedi [Porte SIP](#sip-ports).
 
 ### Esempio di configurazione {#configuration-example}
 
@@ -132,7 +132,7 @@ NethVoice Proxy viene solitamente configurato durante la procedura guidata di co
 
 ### Porte SIP {#sip-ports}
 
-I dispositivi si collegano al proxy su due porte, modificabili nella sezione **Advanced** delle impostazioni del proxy:
+I dispositivi si collegano al proxy su due porte, modificabili nella scheda **Advanced** delle impostazioni del proxy:
 
 | Impostazione | Predefinita | Usata da |
 |---------|---------|---------|
@@ -167,7 +167,7 @@ api-cli run module/nethvoice-proxy1/configure-module --data \
 
 ### Bypass del proxy {#proxy-bypass}
 
-Alcuni gateway e trunk locali non funzionano attraverso il proxy. La lista **Proxy bypass**, nella sezione **Advanced** delle impostazioni del proxy, invia il traffico SIP di un dispositivo direttamente a un'istanza NethVoice in esecuzione sullo stesso nodo del proxy.
+Alcuni gateway e trunk locali non funzionano attraverso il proxy. La lista **Proxy bypass**, nella scheda **Advanced** delle impostazioni del proxy, invia il traffico SIP di un dispositivo direttamente a un'istanza NethVoice in esecuzione sullo stesso nodo del proxy.
 
 Ogni voce ha l'indirizzo IP del dispositivo e l'istanza NethVoice che riceve le sue chiamate. Il proxy crea le regole del firewall al salvataggio delle impostazioni e le rimuove quando la voce viene rimossa.
 
@@ -219,11 +219,19 @@ Nelle installazioni on-premise in cui il nodo è dietro NAT (indirizzo pubblico 
 Per evitarlo, il proxy riconosce i client delle reti locali e comunica loro l'IP privato:
 
 - la rete **direttamente collegata** all'interfaccia selezionata viene rilevata automaticamente dalla tabella di routing;
-- le **altre subnet locali** (VLAN, sedi in VPN) vanno dichiarate con il parametro `local_networks`.
+- le **altre subnet locali** (VLAN, sedi in VPN) vanno dichiarate nel campo **Local networks**.
 
 I client remoti non sono interessati: continuano a usare le [porte SIP](#sip-ports) (5060/5061 di default) con l'IP pubblico.
 
-Per dichiarare la subnet aggiuntive (nell'esempio "192.168.5.0/24"), eseguire da riga di comando (sostituire `nethvoice-proxy1` con il nome dell'istanza e riportare i valori attuali di `fqdn` e `addresses` e `public_address`):
+Per dichiarare le subnet aggiuntive:
+
+1. Aprire la pagina **Settings** dell'applicazione NethVoice Proxy e selezionare la scheda **Advanced**.
+2. In **Local networks** scrivere una subnet per riga in notazione CIDR, per esempio `192.168.5.0/24`.
+3. Fare clic su **Save**.
+
+Il campo è attivo solo quando il **Public IP address** è impostato ed è diverso dall'indirizzo dell'interfaccia. La rete dell'interfaccia fa sempre parte dell'elenco: se viene tolta, viene aggiunta di nuovo al salvataggio.
+
+Lo stesso si può fare da riga di comando (nell'esempio la subnet aggiuntiva è `192.168.5.0/24`; sostituire `nethvoice-proxy1` con il nome dell'istanza e riportare i valori attuali di `fqdn`, `addresses` e `public_address`):
 
 ```bash
 api-cli run module/nethvoice-proxy1/configure-module --data \

@@ -64,7 +64,7 @@ Usare con attenzione!
 
 Il bypass si configura nelle impostazioni dell'applicazione NethVoice Proxy in esecuzione sullo stesso nodo di NethVoice:
 
-1. Aprire la pagina **Settings** dell'applicazione NethVoice Proxy ed espandere **Advanced**.
+1. Aprire la pagina **Settings** dell'applicazione NethVoice Proxy e selezionare la scheda **Advanced**.
 2. Sotto **Proxy bypass**, fare clic su **Add IP address**.
 3. Inserire l'indirizzo IP del dispositivo, per esempio `192.168.1.245`.
 4. Selezionare l'istanza NethVoice che riceve le sue chiamate. Sono elencate solo le istanze in esecuzione sul nodo del proxy.

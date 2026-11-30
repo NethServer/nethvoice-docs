@@ -115,7 +115,7 @@ NethVoice Proxy is usually configured during the setup wizard of a NethVoice mod
    - Enter the public IPv4 or IPv6 address if different from the interface IP
    - This is necessary if your node is behind a router/NAT
    - Leave blank if the interface has a direct public IP address
-6. **SIP ports (optional)**: in the **Advanced** section, change the ports devices connect to. Keep the defaults unless you have a reason to change them: see [SIP ports](#sip-ports).
+6. **SIP ports (optional)**: in the **Advanced** tab, change the ports devices connect to. Keep the defaults unless you have a reason to change them: see [SIP ports](#sip-ports).
 
 ### Configuration Example {#configuration-example}
 
@@ -132,7 +132,7 @@ NethVoice Proxy is usually configured during the setup wizard of a NethVoice mod
 
 ### SIP ports {#sip-ports}
 
-Devices connect to the proxy on two ports, which can be changed in the **Advanced** section of the proxy settings:
+Devices connect to the proxy on two ports, which can be changed in the **Advanced** tab of the proxy settings:
 
 | Setting | Default | Used by |
 |---------|---------|---------|
@@ -167,7 +167,7 @@ api-cli run module/nethvoice-proxy1/configure-module --data \
 
 ### Proxy bypass {#proxy-bypass}
 
-Some local gateways and trunks do not work through the proxy. The **Proxy bypass** list, in the **Advanced** section of the proxy settings, sends the SIP traffic of a device directly to a NethVoice instance running on the same node as the proxy.
+Some local gateways and trunks do not work through the proxy. The **Proxy bypass** list, in the **Advanced** tab of the proxy settings, sends the SIP traffic of a device directly to a NethVoice instance running on the same node as the proxy.
 
 Each item has the IP address of the device and the NethVoice instance that receives its calls. The proxy creates the firewall rules when the settings are saved and removes them when the item is removed.
 
@@ -219,11 +219,19 @@ In on-premises deployments where the node is behind NAT (the public IP address d
 To avoid this, the proxy identifies clients on local networks and advertises the private IP address to them:
 
 - The network **directly connected** to the selected interface is automatically detected from the routing table.
-- **Other local subnets** (VLANs, remote sites connected via VPN) must be explicitly declared using the `local_networks` parameter.
+- **Other local subnets** (VLANs, remote sites connected via VPN) must be explicitly declared in the **Local networks** field.
 
 Remote clients are not affected: they continue to use the [SIP ports](#sip-ports) (5060/5061 by default) with the public IP address.
 
-To declare additional subnets (in this example, `192.168.5.0/24`), run the following command (replace `nethvoice-proxy1` with the instance name and preserve the current values of `fqdn`, `addresses`, and `public_address`):
+To declare additional subnets:
+
+1. Open the **Settings** page of the NethVoice Proxy application and select the **Advanced** tab.
+2. In **Local networks**, write one subnet per line in CIDR notation, for example `192.168.5.0/24`.
+3. Click **Save**.
+
+The field is enabled only when the **Public IP address** is set and differs from the address of the interface. The network of the interface is always part of the list: if it is removed, it is added again when the settings are saved.
+
+The same can be done from the command line (in this example the additional subnet is `192.168.5.0/24`; replace `nethvoice-proxy1` with the instance name and preserve the current values of `fqdn`, `addresses`, and `public_address`):
 
 ```bash
 api-cli run module/nethvoice-proxy1/configure-module --data \
