@@ -18,13 +18,15 @@ L’anteprima è facoltativa e supporta OpenAI GPT-Live tramite WebSocket. I tra
 3. Salva e verifica lo stato di applicazione delle impostazioni di Satellite. Se ci sono chiamate o trascrizioni in corso, Satellite ne attende la conclusione prima di applicare la modifica. Durante l’attesa resta in uso la configurazione precedente. In caso di errore, consulta il registro dell’attività o del servizio del modulo, correggi la causa e riprova.
 4. Apri **Agenti vocali** dal menu applicazioni del Wizard NethVoice. L’editor utilizza la sessione amministrativa esistente. Configura un percorso di prova e una destinazione PBX di fallback prima di inoltrare chiamate ordinarie.
 
-Disattivando l’anteprima si conservano bozze, pubblicazioni e credenziali per la successiva riattivazione. Su un clone l’anteprima è inizialmente disattivata. Prima di abilitarla verifica nome host, credenziali e instradamento del clone separatamente dall’istanza di origine.
+NethVoice deve raggiungere OpenAI in HTTPS in uscita (porta TCP 443) per la verifica delle credenziali e per le chiamate GPT-Live. GPT-Live non richiede porte in ingresso né un webhook pubblico.
+
+Con l’anteprima disattivata, le chiamate instradate verso un agente vocale seguono la sua destinazione alternativa e l’editor degli agenti non è disponibile. Prima della disattivazione, **Integrazioni** elenca le rotte che cambieranno. Disattivando l’anteprima si conservano bozze, pubblicazioni e credenziali per la successiva riattivazione. Su un clone l’anteprima è inizialmente disattivata. Prima di abilitarla verifica nome host, credenziali e instradamento del clone separatamente dall’istanza di origine.
 
 ## Configurare un trunk del provider {#configure-provider-trunk}
 
 1. Apri **Trunk dei provider**, crea un trunk OpenAI e inserisci l’**ID progetto OpenAI** se il trunk deve supportare anche le chiamate SIP.
 2. Seleziona **Chiave delle integrazioni NethVoice** per usare la credenziale del modulo, oppure **Chiave dedicata** e inserisci una chiave di progetto per il trunk. In modifica, lascia vuoto il campo della chiave dedicata per conservare quella salvata. Per eliminare la chiave dedicata, seleziona esplicitamente la chiave delle integrazioni.
-3. Salva il trunk. NethVoice verifica la credenziale quando cambia la chiave o il progetto. Se la chiave viene rifiutata, correggila dove è stata impostata. Se l’accesso è limitato o il provider è irraggiungibile, riprova oppure seleziona **Salva senza verifica**.
+3. Salva il trunk. Se è impostato un ID progetto, NethVoice verifica che la chiave possa accedere al progetto e rifiuta una chiave che non può farlo. Se il provider è irraggiungibile, il trunk viene salvato senza questa verifica. Seleziona **Verifica credenziale** per controllare la chiave in qualsiasi momento. Se la chiave viene rifiutata, correggila dove è stata impostata.
 4. Nella pagina dell’agente scegli il modello di conversazione e la voce. Per l’anteprima seleziona GPT-Live. La connessione WebSocket in uscita funziona senza segreto di firma o webhook pubblico.
 
 Prima di rimuovere la chiave condivisa in **Integrazioni**, controlla l’elenco degli agenti pubblicati che la utilizzano. Quando la modifica diventa effettiva, le nuove chiamate di questi agenti seguono il fallback nativo fino al ripristino di una chiave valida.
@@ -63,7 +65,7 @@ Una nuova installazione crea Receptionist disabilitato e non pubblicato. Salvare
 
 ### Confrontare i modelli vocali {#compare-voice-models}
 
-L’anteprima standard usa [OpenAI GPT-Live](https://developers.openai.com/api/docs/models/gpt-live-1). Il costo dipende dal tempo di sessione attivo e il modello usa un modello di supporto per il ragionamento e gli strumenti. In **Avanzate**, il modello di supporto predefinito è GPT-6 Luna. Scegli GPT-6 Sol per attività più complesse. I valori predefiniti sono livello di ragionamento Medio, dettaglio della risposta Basso, livello di servizio Predefinito e un massimo di 2.048 token in uscita.
+L’anteprima standard usa [OpenAI GPT-Live](https://developers.openai.com/api/docs/models/gpt-live-1). Il costo dipende dal tempo di sessione attivo e il modello usa un modello di supporto per il ragionamento e gli strumenti. In **Impostazioni avanzate** del modello, il modello di supporto predefinito è GPT-6 Luna. Scegli GPT-6 Sol per attività più complesse. I valori predefiniti sono livello di ragionamento Medio, dettaglio della risposta Basso, livello di servizio Predefinito e un massimo di 2.048 token in uscita.
 
 La modalità sperimentale SIP aggiunge i [modelli OpenAI Realtime](https://developers.openai.com/api/docs/models/gpt-realtime-2.1), con costi basati sui token audio e di testo. OpenAI presenta [Realtime 2.1 Mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) come un modello più veloce e meno costoso. Grok seleziona il proprio modello SIP e pubblica le [tariffe per le conversazioni vocali](https://docs.x.ai/developers/pricing). Configura i modelli e la fatturazione CleverAI in CleverAI.
 
@@ -106,7 +108,9 @@ Un interno con profilo CTI raggiunge l’agente tramite una rotta supportata di 
 
 ### Capacità, durata e fallback {#capacity-and-fallback}
 
-Per impostazione predefinita l’anteprima accetta due chiamate GPT-Live simultanee per istanza. Anche la consultazione privata di un collega tramite GPT-Live occupa un posto. La chiamata in eccesso segue il fallback configurato sul PBX e in **Monitoraggio** compare il motivo legato al limite di capacità. Poco prima della durata massima l’agente richiede la riproduzione di un breve avviso nella lingua configurata. Allo scadere del tempo il fallback viene avviato anche se l’avviso non è stato riprodotto.
+Per impostazione predefinita l’anteprima accetta due chiamate GPT-Live simultanee per istanza. Puoi modificare il limite in **Integrazioni**, nel campo **Chiamate GPT Live simultanee**, da 0 a 32. Con 0 tutte le nuove chiamate GPT-Live seguono il fallback. Anche la consultazione privata di un collega tramite GPT-Live occupa un posto. La chiamata in eccesso segue il fallback configurato sul PBX e in **Monitoraggio** compare il motivo legato al limite di capacità. Poco prima della durata massima l’agente richiede la riproduzione di un breve avviso nella lingua configurata. Allo scadere del tempo il fallback viene avviato anche se l’avviso non è stato riprodotto.
+
+Ogni chiamata attiva usa CPU e memoria del nodo NethVoice per gestire l’audio. Nei test di laboratorio, su un nodo con una vCPU e 1,7 GB di RAM condivisi con altre applicazioni, le chiamate sono fallite con quattro chiamate GPT-Live simultanee e quando altri servizi occupavano la memoria. Aumenta il limite solo dopo aver provato lo stesso numero di chiamate simultanee sul nodo di destinazione. L’anteprima supporta solo GPT-Live: i trasporti SIP non sono supportati in produzione.
 
 Se cade la connessione di controllo con Asterisk, Satellite tenta di inviare le chiamate in corso al fallback nativo. Dopo la riconnessione accetta nuove chiamate. Verifica il fallback chiamando la rotta e, dopo la riconnessione, effettua una seconda chiamata di prova.
 
@@ -114,13 +118,21 @@ Se cade la connessione di controllo con Asterisk, Satellite tenta di inviare le 
 
 Apri **Monitoraggio** per filtrare lo storico per periodo, agente, provider, adattatore o esito. Cerca per numero chiamante, numero chiamato, agente o ID dell’esecuzione. L’elenco e i dettagli mostrano gli orari locali, la durata, l’esito e i numeri disponibili. I totali giornalieri usano il fuso orario UTC.
 
-Apri **Diagnostica** per controllare lo stato del monitoraggio e la consegna degli eventi. La **Diagnostica delle prestazioni** contiene le misure di latenza e degli strumenti. La sezione **Diagnostica** dei dettagli della chiamata contiene ID dell’esecuzione, adattatore, traccia, codici di errore e consumo riportato dal provider. I percentili sono approssimativi e alcune tracce possono essere incomplete.
+Apri **Diagnostica** per controllare lo stato del monitoraggio e la consegna degli eventi. **Prestazioni delle chiamate** e **Prestazioni degli strumenti** contengono le misure di latenza e degli strumenti. Dopo la risoluzione di un problema di consegna, **Avviso di monitoraggio precedente** resta visibile per indicare che parte dello storico può essere incompleta. La sezione **Diagnostica** dei dettagli della chiamata contiene ID dell’esecuzione, adattatore, traccia, codici di errore e consumo riportato dal provider. I percentili sono approssimativi e alcune tracce possono essere incomplete.
 
 La conservazione dei metadati è di 90 giorni per impostazione predefinita. Gli amministratori possono modificarla tramite la variabile d'ambiente del modulo `VOICE_AGENT_MONITORING_RETENTION_DAYS` (1–3650 giorni), seguita dalla normale configurazione del modulo e da un riavvio pianificato del servizio. L'editor dell'agente non offre un controllo per questa conservazione. Ridurre la finestra elimina i dati precedenti durante la pulizia programmata; aumentarla non recupera i dati eliminati. La conservazione dello storico nativo PBX è separata.
 
 ### Trascrizione facoltativa della chiamata {#optional-call-transcription}
 
-In **Debug**, **Trascrizione chiamata** è inizialmente disabilitata. Dopo abilitazione e pubblicazione, le chiamate OpenAI supportate possono conservare il testo cifrato del chiamante e dell'agente per gli amministratori. Selezionare una conservazione da 1 a 24 ore. La trascrizione in ingresso può aggiungere costi del provider. Questa impostazione non abilita la registrazione audio generale ed è separata dalla trascrizione esistente di Satellite.
+In **Risoluzione dei problemi**, **Trascrizione chiamata** è inizialmente disabilitata. Dopo abilitazione e pubblicazione, le chiamate OpenAI supportate possono conservare il testo cifrato del chiamante e dell'agente per gli amministratori. Selezionare una conservazione da 1 a 24 ore. La trascrizione in ingresso può aggiungere costi del provider. Questa impostazione non abilita la registrazione audio generale ed è separata dalla trascrizione esistente di Satellite.
+
+### Dati gestiti dagli agenti vocali {#data-handling}
+
+- Durante la chiamata, l’audio del chiamante e la conversazione vengono inviati a OpenAI per l’elaborazione.
+- **Monitoraggio** conserva i metadati delle chiamate, compresi i numeri chiamante e chiamato, ricercabili dagli amministratori, per il periodo di conservazione indicato sopra.
+- I contatti recenti vengono cercati nello storico chiamate del PBX in base al numero del chiamante.
+- La trascrizione facoltativa conserva testo cifrato per un periodo da 1 a 24 ore.
+- Gli agenti vocali non registrano l’audio delle chiamate.
 
 ## Risoluzione dei problemi e verifica {#troubleshooting-verification}
 

@@ -18,13 +18,15 @@ The opt-in preview supports OpenAI GPT-Live over WebSocket. SIP transports, incl
 3. Save and check the Satellite apply status. If calls or transcription are in progress, Satellite waits for them to finish before applying new settings. A pending change still uses the previous configuration. For a failed apply, inspect the module task or service log and retry after correcting the cause.
 4. Open **Voice agents** in the NethVoice Wizard's applications menu. The editor uses your existing administrator sign-in. Set up a test route and a native fallback destination before routing normal calls.
 
-Disabling the preview preserves its drafts, publications and credentials for the next time you enable it. A clone starts with the preview disabled. Before enabling a clone, verify its hostname, credentials and routing independently of the source.
+NethVoice must reach OpenAI over outbound HTTPS (TCP port 443) for credential checks and GPT-Live calls. GPT-Live needs no inbound port or public webhook.
+
+While the preview is disabled, calls routed to a voice agent follow the agent's fallback destination, and the Agents editor is unavailable. Before disabling it, **Integrations** lists the routes that will change. Disabling the preview preserves its drafts, publications and credentials for the next time you enable it. A clone starts with the preview disabled. Before enabling a clone, verify its hostname, credentials and routing independently of the source.
 
 ## Configure a provider trunk {#configure-provider-trunk}
 
 1. Open **Provider trunks**, create an OpenAI trunk, and enter the **OpenAI project ID** if the trunk will also support SIP calls.
 2. Choose **NethVoice integrations key** to inherit the module credential, or **Dedicated key** and enter a project key for this trunk. On edit, leaving a dedicated key blank preserves it. Select inheritance explicitly to clear the dedicated override.
-3. Save the trunk. NethVoice checks the credential when the key or project changes. Correct a rejected key in its selected location. If access is restricted or the provider cannot be reached, retry the check or choose **Save without verification**.
+3. Save the trunk. When a project ID is set, NethVoice checks that the key can access the project and rejects a key that cannot. If the provider cannot be reached, the trunk is saved without this check. Select **Test credential** to check the key at any time. Correct a rejected key in its selected location.
 4. Select the conversation model and voice on the agent's page. Choose GPT-Live for the preview. It uses an outbound WebSocket and needs no provider signing secret or public webhook.
 
 Before removing a shared key in **Integrations**, review the list of published agents that inherit it. Once the removal takes effect their new calls take native fallback until a valid key is available.
@@ -63,7 +65,7 @@ A fresh installation creates a disabled, unpublished Receptionist. Save and publ
 
 ### Compare voice models {#compare-voice-models}
 
-The standard preview uses [OpenAI GPT-Live](https://developers.openai.com/api/docs/models/gpt-live-1). It bills for active session time and uses a separate companion model for reasoning and tools. Under **Advanced**, the companion defaults to GPT-6 Luna. Choose GPT-6 Sol for more complex tasks. Reasoning effort defaults to Medium, response detail to Low, service tier to Default and maximum output to 2,048 tokens.
+The standard preview uses [OpenAI GPT-Live](https://developers.openai.com/api/docs/models/gpt-live-1). It bills for active session time and uses a separate companion model for reasoning and tools. Under **Advanced settings** of the model, the companion defaults to GPT-6 Luna. Choose GPT-6 Sol for more complex tasks. Reasoning effort defaults to Medium, response detail to Low, service tier to Default and maximum output to 2,048 tokens.
 
 The SIP lab adds [OpenAI Realtime models](https://developers.openai.com/api/docs/models/gpt-realtime-2.1), which bill by audio and text tokens. OpenAI positions [Realtime 2.1 Mini](https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini) as a faster, lower-cost model. Grok selects its own SIP model and publishes [speech-to-speech rates](https://docs.x.ai/developers/pricing). Configure CleverAI models and billing in CleverAI.
 
@@ -106,7 +108,9 @@ An extension using a CTI profile reaches the agent through a supported VisualPla
 
 ### Capacity, duration and fallback {#capacity-and-fallback}
 
-The preview defaults to two concurrent GPT-Live calls per instance. A private GPT-Live consultation with a colleague also uses a slot. An excess caller takes the configured PBX fallback and **Monitoring** records the capacity reason. When the maximum call duration approaches, the agent requests a brief notice in the configured language. Fallback starts at the deadline even if the notice cannot play.
+The preview defaults to two concurrent GPT-Live calls per instance. Change the limit under **Integrations** in **Concurrent GPT Live calls**, from 0 to 32. With 0, all new GPT-Live calls take the fallback. A private GPT-Live consultation with a colleague also uses a slot. An excess caller takes the configured PBX fallback and **Monitoring** records the capacity reason. When the maximum call duration approaches, the agent requests a brief notice in the configured language. Fallback starts at the deadline even if the notice cannot play.
+
+Each active call uses CPU and memory on the NethVoice node to bridge its audio. In lab tests on a node with one vCPU and 1.7 GB of RAM shared with other applications, calls failed when four GPT-Live calls ran together, and when other services competed for memory. Raise the limit only after placing the same number of concurrent test calls on the target node. The preview supports GPT-Live only: SIP transports are not supported in production.
 
 If the Asterisk control connection drops, Satellite attempts native fallback for active calls. A recovered connection accepts new calls. Test the configured fallback by calling the route, and place a second test call after reconnection.
 
@@ -114,13 +118,21 @@ If the Asterisk control connection drops, Satellite attempts native fallback for
 
 Open **Monitoring** to filter call history by period, agent, provider, adapter or outcome. Search by caller number, called number, agent or run ID. The call list and details show local times, call durations, outcomes, and numbers when available. Daily totals use UTC.
 
-Open **Diagnostics** for monitoring health and delivery. **Performance diagnostics** contains the latency and tool measurements. The call details have their own **Diagnostics** section with the run ID, provider adapter, trace, error codes and reported usage. Percentiles are approximate and some traces can be incomplete.
+Open **Diagnostics** for monitoring health and delivery. **Call performance** and **Tool performance** contain the latency and tool measurements. After a delivery problem is resolved, **Previous monitoring warning** stays visible to show that some call history may be incomplete. The call details have their own **Diagnostics** section with the run ID, provider adapter, trace, error codes and reported usage. Percentiles are approximate and some traces can be incomplete.
 
 Metadata retention defaults to 90 days. Administrators can override it through the module environment variable `VOICE_AGENT_MONITORING_RETENTION_DAYS` (1–3650 days), followed by normal module configuration and a planned service restart. There is no retention control for metadata in the agent editor. Reducing the window removes older data during scheduled cleanup; increasing it does not recover deleted history. Native PBX call-history retention is separate.
 
 ### Optional call transcription {#optional-call-transcription}
 
-Under **Debug**, **Call transcription** starts disabled. When enabled and published, supported OpenAI calls can retain encrypted caller and agent text for administrators. Select retention from 1 to 24 hours. Input transcription may add provider charges. This setting does not enable general audio recording and is separate from Satellite's existing transcription feature.
+Under **Troubleshooting**, **Call transcription** starts disabled. When enabled and published, supported OpenAI calls can retain encrypted caller and agent text for administrators. Select retention from 1 to 24 hours. Input transcription may add provider charges. This setting does not enable general audio recording and is separate from Satellite's existing transcription feature.
+
+### Data handled by voice agents {#data-handling}
+
+- During a call, the caller's audio and the conversation are sent to OpenAI for processing.
+- **Monitoring** stores call metadata, including the caller and called numbers, which administrators can search, for the retention period above.
+- Recent contacts are looked up in the PBX call history using the caller number.
+- The optional call transcription stores encrypted text for 1 to 24 hours.
+- Voice agents do not record call audio.
 
 ## Troubleshooting and verification {#troubleshooting-verification}
 
