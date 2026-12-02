@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-88/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-88/assets/js/runtime~main.ee3facfa.js" defer="defer"></script>
+<script src="/pr-preview/pr-88/assets/js/runtime~main.54301498.js" defer="defer"></script>
 <script src="/pr-preview/pr-88/assets/js/main.1fee5223.js" defer="defer"></script>
 </head>
 <body>
@@ -69,6 +69,7 @@
 <p>A caller who presents someone else’s number can hear which eligible colleagues called that number and roughly when, even if nobody answered. To withhold this history on a public route, open the agent, turn off <strong>Recent contacts</strong> under <strong>Tools</strong>, and select <strong>Publish</strong>. Repeat for each agent reachable from that route.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="optional-call-ending">Optional call ending<a href="#optional-call-ending" class="hash-link" aria-label="Direct link to Optional call ending" title="Direct link to Optional call ending" translate="no">​</a></h3>
 <p><strong>End the call</strong> starts disabled. Enable it on the agent page, set <strong>Maximum goodbye duration</strong> from 1 to 10 seconds, then save and publish. It allows the agent to end its own call after an explicit caller request or a completed conversation. The runtime bounds goodbye playback and verifies ownership of the caller channel. Successful termination appears as <strong>Ended by agent</strong>. An unsuccessful or unconfirmed operation is reported as a failure; it never transfers the caller to fallback after accepting an ending request.</p>
+<p>If the caller hears a goodbye but the line stays open, check <strong>Activity</strong> for the ending action. The voice provider can say goodbye without requesting hangup. The maximum goodbye duration starts when NethVoice accepts that request.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="add-to-visualplan">Add the agent to VisualPlan<a href="#add-to-visualplan" class="hash-link" aria-label="Direct link to Add the agent to VisualPlan" title="Direct link to Add the agent to VisualPlan" translate="no">​</a></h2>
 <p>Use the native <strong>Agent</strong> object in VisualPlan and select an enabled, published and synchronized agent. <strong>New agent</strong> opens agent creation in a new tab. Connect the object&#x27;s <strong>Fallback</strong> output to an appropriate native destination; an unconnected fallback uses Hangup.</p>
 <p>Saving a FreePBX route or IVR that includes an agent destination requires a FreePBX administrator with the wildcard permission (<code>*</code>). This also applies when editing another setting on an existing route or IVR that keeps its agent destination.</p>
