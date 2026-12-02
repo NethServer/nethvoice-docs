@@ -13,8 +13,8 @@ The opt-in preview supports OpenAI GPT-Live over WebSocket. SIP transports, incl
 
 ## Before you start {#before-you-start}
 
-1. Sign in to the NS8 NethVoice application as an administrator. Under **Integrations**, enable **Voice agents preview**. The switch defaults to off.
-2. Enter an OpenAI project key here if agents will share the module credential. Agents can use this key with both transcription features disabled. Provider usage may incur charges.
+1. Sign in to the NethServer 8 cluster administration and open the NethVoice instance that handles these calls. Under **Integrations**, enable **Voice agents preview**. The switch defaults to off.
+2. Enter the shared project key in **OpenAI API Key** if agents will inherit the module credential. Agents can use this key with both transcription features disabled. Provider usage may incur charges.
 3. Save and check the Satellite apply status. If calls or transcription are in progress, Satellite waits for them to finish before applying new settings. A pending change still uses the previous configuration. For a failed apply, inspect the module task or service log and retry after correcting the cause.
 4. Open **Voice agents** in the NethVoice Wizard's applications menu. The editor uses your existing administrator sign-in. Set up a test route and a native fallback destination before routing normal calls.
 
@@ -88,11 +88,11 @@ Publish the grants for the agent. Newly created queues and extensions stay unava
 
 ### Return a recent call {#return-recent-call}
 
-Recent-caller lookup uses the actual incoming caller number and PBX call history to find internal contacts that recently called that number. Answered and missed outbound calls can qualify. The target must be on the published extension allowlist and outside the recent-caller exclusions. The direct-extension toggle can remain off.
+Recent-caller lookup uses the number presented by the incoming call and PBX call history to find internal contacts that recently called that number. Answered and missed outbound calls can qualify. The target must be on the published extension allowlist and outside the recent-caller exclusions. The direct-extension toggle can remain off.
 
 The default Receptionist instructions name a single matching contact and ask for confirmation. If several contacts match, the agent names them and asks which one the caller wants to reach. Unknown or anonymous caller numbers, deleted extensions and missing matches must not be treated as a verified contact. A contact found for one call cannot be reused as authorization in another call.
 
-This is a routing convenience. Caller ID can be spoofed and does not authenticate a caller for access to confidential information.
+A caller who presents someone else’s number can hear which eligible colleagues called that number and roughly when, even if nobody answered. To withhold this history on a public route, open the agent, turn off **Recent contacts** under **Tools**, and select **Publish**. Repeat for each agent reachable from that route.
 
 ### Optional call ending {#optional-call-ending}
 
@@ -102,17 +102,19 @@ This is a routing convenience. Caller ID can be spoofed and does not authenticat
 
 Use the native **Agent** object in VisualPlan and select an enabled, published and synchronized agent. **New agent** opens agent creation in a new tab. Connect the object's **Fallback** output to an appropriate native destination; an unconnected fallback uses Hangup.
 
+Saving a FreePBX route or IVR that includes an agent destination requires a FreePBX administrator with the wildcard permission (`*`). This also applies when editing another setting on an existing route or IVR that keeps its agent destination.
+
 Configure fallback routing in VisualPlan. Publish the agent and check synchronization before sending calls to it. A synchronization error requires resolution or an explicit retry; a saved draft alone does not make an agent destination available.
 
 An extension using a CTI profile reaches the agent through a supported VisualPlan route. A number created only in FreePBX **Misc Applications** is outside that extension's dialing context. Test using an extension with the same CTI profile as the intended callers.
 
 ### Capacity, duration and fallback {#capacity-and-fallback}
 
-The preview defaults to two concurrent GPT-Live calls per instance. Change the limit under **Integrations** in **Concurrent GPT Live calls**, from 0 to 32. With 0, all new GPT-Live calls take the fallback. A private GPT-Live consultation with a colleague also uses a slot. An excess caller takes the configured PBX fallback and **Monitoring** records the capacity reason. When the maximum call duration approaches, the agent requests a brief notice in the configured language. Fallback starts at the deadline even if the notice cannot play.
+In NethVoice **Integrations**, **Concurrent GPT-Live calls** defaults to two per instance. You can set the limit from 0 to 32. With 0, all new GPT-Live calls take the fallback. A private GPT-Live consultation with a colleague also uses a slot. A caller who arrives when all slots are in use hears a busy announcement and goes to the configured PBX fallback. **Monitoring** records `capacity_exceeded`. When the maximum call duration approaches, the agent requests a brief notice in the configured language. Fallback starts at the deadline even if the notice cannot play.
 
-Each active call uses CPU and memory on the NethVoice node to bridge its audio. In lab tests on a node with one vCPU and 1.7 GB of RAM shared with other applications, calls failed when four GPT-Live calls ran together, and when other services competed for memory. Raise the limit only after placing the same number of concurrent test calls on the target node. The preview supports GPT-Live only: SIP transports are not supported in production.
+Each active call uses CPU and memory on the NethVoice node to bridge its audio. On a test node with one vCPU and 1.7 GB of RAM shared with other applications, calls failed when four GPT-Live calls ran together and when other services competed for memory. Two GPT-Live calls also went to fallback when two SIP lab calls ran alongside them. The preview supports GPT-Live. SIP transports require lab mode. Before raising the limit, place the same number of simultaneous calls on the target node under the expected load. Listen for the greeting and a reply on each, and confirm an excess caller can reach the fallback.
 
-If the Asterisk control connection drops, Satellite attempts native fallback for active calls. A recovered connection accepts new calls. Test the configured fallback by calling the route, and place a second test call after reconnection.
+If Satellite loses its Asterisk control connection, an active call can reach native fallback or disconnect. Once the connection recovers, place a new call through the same route and confirm that the agent answers.
 
 ## Inspect calls and performance {#inspect-calls-performance}
 

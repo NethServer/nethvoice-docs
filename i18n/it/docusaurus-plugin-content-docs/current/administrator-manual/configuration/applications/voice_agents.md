@@ -13,8 +13,8 @@ L’anteprima è facoltativa e supporta OpenAI GPT-Live tramite WebSocket. I tra
 
 ## Prima di iniziare {#before-you-start}
 
-1. Accedi come amministratore all’applicazione NethVoice in NS8. In **Integrazioni**, abilita **Anteprima agenti vocali**. L’opzione è inizialmente disattivata.
-2. Inserisci qui una chiave di progetto OpenAI se gli agenti devono usare la credenziale del modulo. Gli agenti possono usare questa chiave anche con entrambe le trascrizioni disattivate. Il provider può addebitare costi di utilizzo.
+1. Accedi all’amministrazione del cluster NethServer 8 e apri l’istanza NethVoice che gestisce le chiamate. In **Integrazioni**, abilita **Anteprima agenti vocali**. L’opzione è inizialmente disattivata.
+2. Inserisci la chiave di progetto condivisa in **API Key OpenAI** se gli agenti devono usare la credenziale del modulo. Gli agenti possono usare questa chiave anche con entrambe le trascrizioni disattivate. Il provider può addebitare costi di utilizzo.
 3. Salva e verifica lo stato di applicazione delle impostazioni di Satellite. Se ci sono chiamate o trascrizioni in corso, Satellite ne attende la conclusione prima di applicare la modifica. Durante l’attesa resta in uso la configurazione precedente. In caso di errore, consulta il registro dell’attività o del servizio del modulo, correggi la causa e riprova.
 4. Apri **Agenti vocali** dal menu applicazioni del Wizard NethVoice. L’editor utilizza la sessione amministrativa esistente. Configura un percorso di prova e una destinazione PBX di fallback prima di inoltrare chiamate ordinarie.
 
@@ -88,11 +88,11 @@ Pubblica le autorizzazioni dell’agente. Le nuove code e i nuovi interni restan
 
 ### Richiamare un contatto recente {#return-recent-call}
 
-La ricerca usa il numero effettivo del chiamante in ingresso e lo storico PBX per trovare i contatti interni che hanno chiamato quel numero di recente. Sono considerate sia le chiamate in uscita risposte sia quelle senza risposta. Il destinatario deve essere tra gli interni autorizzati nella configurazione pubblicata e fuori dall’elenco delle esclusioni per i chiamanti recenti. L’opzione per la composizione diretta degli interni può rimanere disattivata.
+La ricerca usa il numero presentato dalla chiamata in ingresso e lo storico PBX per trovare i contatti interni che hanno chiamato quel numero di recente. Sono considerate sia le chiamate in uscita risposte sia quelle senza risposta. Il destinatario deve essere tra gli interni autorizzati nella configurazione pubblicata e fuori dall’elenco delle esclusioni per i chiamanti recenti. L’opzione per la composizione diretta degli interni può rimanere disattivata.
 
 Le istruzioni predefinite di Receptionist indicano il nome di un singolo contatto trovato e chiedono conferma. Se ci sono più contatti, l'agente li nomina e chiede quale si desidera raggiungere. Numeri sconosciuti o anonimi, interni eliminati e assenza di corrispondenze non devono essere interpretati come un contatto verificato. Un contatto trovato per una chiamata non può autorizzare il trasferimento in un'altra chiamata.
 
-Questa funzione facilita l'instradamento. L'identificativo del chiamante può essere falsificato e non autentica l'accesso a informazioni riservate.
+Chi si presenta con il numero di un’altra persona può sapere quali colleghi autorizzati hanno chiamato quel numero e a che ora, indicativamente, anche se nessuno ha risposto. Per tenere riservato lo storico su una rotta pubblica, apri l’agente, disattiva **Contatti recenti** in **Strumenti** e seleziona **Pubblica**. Ripeti per ogni agente raggiungibile da quella rotta.
 
 ### Chiusura facoltativa della chiamata {#optional-call-ending}
 
@@ -102,17 +102,19 @@ Questa funzione facilita l'instradamento. L'identificativo del chiamante può es
 
 Usare l'oggetto nativo **Agente** in VisualPlan e selezionare un agente abilitato, pubblicato e sincronizzato. **Nuovo agente** apre l'editor in una nuova scheda. Collegare l'uscita **Destinazione alternativa** dell'oggetto a una destinazione nativa appropriata. Senza collegamento, la chiamata termina.
 
+Per salvare una rotta o un IVR di FreePBX che abbia un agente come destinazione occorre un amministratore FreePBX con il permesso globale (`*`). Il permesso serve anche per modificare altre impostazioni di una rotta o di un IVR che mantiene l’agente come destinazione.
+
 Configurare il fallback in VisualPlan. Pubblicare l'agente e verificare la sincronizzazione prima di inviargli chiamate. Un errore di sincronizzazione richiede una correzione o un nuovo tentativo esplicito; una bozza salvata non rende disponibile la destinazione dell'agente.
 
 Un interno con profilo CTI raggiunge l’agente tramite una rotta supportata di VisualPlan. Un numero creato solo in **Misc Applications** di FreePBX è fuori dal contesto di composizione di tale interno. Esegui una prova da un interno con lo stesso profilo CTI dei chiamanti previsti.
 
 ### Capacità, durata e fallback {#capacity-and-fallback}
 
-Per impostazione predefinita l’anteprima accetta due chiamate GPT-Live simultanee per istanza. Puoi modificare il limite in **Integrazioni**, nel campo **Chiamate GPT Live simultanee**, da 0 a 32. Con 0 tutte le nuove chiamate GPT-Live seguono il fallback. Anche la consultazione privata di un collega tramite GPT-Live occupa un posto. La chiamata in eccesso segue il fallback configurato sul PBX e in **Monitoraggio** compare il motivo legato al limite di capacità. Poco prima della durata massima l’agente richiede la riproduzione di un breve avviso nella lingua configurata. Allo scadere del tempo il fallback viene avviato anche se l’avviso non è stato riprodotto.
+In **Integrazioni** di NethVoice, il limite predefinito di **Chiamate GPT-Live simultanee** è due per istanza. Puoi impostarlo da 0 a 32. Con 0 tutte le nuove chiamate GPT-Live seguono il fallback. Anche la consultazione privata di un collega tramite GPT-Live occupa un posto. Quando tutti i posti sono occupati, il chiamante sente un messaggio di occupato e viene indirizzato al fallback configurato sul PBX. In **Monitoraggio** compare il motivo `capacity_exceeded`. Poco prima della durata massima l’agente richiede la riproduzione di un breve avviso nella lingua configurata. Allo scadere del tempo il fallback viene avviato anche se l’avviso non è stato riprodotto.
 
-Ogni chiamata attiva usa CPU e memoria del nodo NethVoice per gestire l’audio. Nei test di laboratorio, su un nodo con una vCPU e 1,7 GB di RAM condivisi con altre applicazioni, le chiamate sono fallite con quattro chiamate GPT-Live simultanee e quando altri servizi occupavano la memoria. Aumenta il limite solo dopo aver provato lo stesso numero di chiamate simultanee sul nodo di destinazione. L’anteprima supporta solo GPT-Live: i trasporti SIP non sono supportati in produzione.
+Ogni chiamata attiva usa CPU e memoria del nodo NethVoice per gestire l’audio. Su un nodo con una vCPU e 1,7 GB di RAM condivisi con altre applicazioni, alcune chiamate sono fallite con quattro chiamate GPT-Live simultanee e quando altri servizi occupavano la memoria. Anche due chiamate GPT-Live sono passate al fallback mentre erano in corso due chiamate SIP di laboratorio. L’anteprima supporta GPT-Live. I trasporti SIP richiedono la modalità laboratorio. Prima di aumentare il limite, prova lo stesso numero di chiamate sul nodo di destinazione con il carico previsto. Verifica di sentire il saluto e una risposta su ciascuna e che una chiamata in eccesso raggiunga il fallback.
 
-Se cade la connessione di controllo con Asterisk, Satellite tenta di inviare le chiamate in corso al fallback nativo. Dopo la riconnessione accetta nuove chiamate. Verifica il fallback chiamando la rotta e, dopo la riconnessione, effettua una seconda chiamata di prova.
+Se Satellite perde la connessione di controllo con Asterisk, una chiamata in corso può passare al fallback nativo o interrompersi. Dopo la riconnessione chiama di nuovo la stessa rotta e verifica che l’agente risponda.
 
 ## Consultare chiamate e prestazioni {#inspect-calls-performance}
 
