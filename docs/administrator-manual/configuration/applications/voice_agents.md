@@ -120,7 +120,7 @@ If Satellite loses its Asterisk control connection, an active call can reach nat
 
 ## Inspect calls and performance {#inspect-calls-performance}
 
-Open **Monitoring** to filter call history by period, agent, provider, adapter or outcome. Search by caller number, called number, agent or run ID. The call list and details show local times, call durations, outcomes, and numbers when available. Daily totals use UTC.
+Open **Monitoring** to filter call history by period, agent, provider, adapter or outcome. Search by caller number, called number, agent or run ID. The call list and details show local times, call durations, outcomes, and numbers when available. Daily totals use the browser’s time zone. Monitoring shows a notice if it falls back to UTC.
 
 Open **Diagnostics** for monitoring health and delivery. **Call performance** and **Tool performance** contain the latency and tool measurements. After a delivery problem is resolved, **Previous monitoring warning** stays visible to show that some call history may be incomplete. The call details have their own **Diagnostics** section with the run ID, provider adapter, trace, error codes and reported usage. Percentiles are approximate and some traces can be incomplete.
 

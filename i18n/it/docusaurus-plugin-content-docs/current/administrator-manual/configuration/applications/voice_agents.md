@@ -120,7 +120,7 @@ Se Satellite perde la connessione di controllo con Asterisk, una chiamata in cor
 
 ## Consultare chiamate e prestazioni {#inspect-calls-performance}
 
-Apri **Monitoraggio** per filtrare lo storico per periodo, agente, provider, adattatore o esito. Cerca per numero chiamante, numero chiamato, agente o ID dell’esecuzione. L’elenco e i dettagli mostrano gli orari locali, la durata, l’esito e i numeri disponibili. I totali giornalieri usano il fuso orario UTC.
+Apri **Monitoraggio** per filtrare lo storico per periodo, agente, provider, adattatore o esito. Cerca per numero chiamante, numero chiamato, agente o ID dell’esecuzione. L’elenco e i dettagli mostrano gli orari locali, la durata, l’esito e i numeri disponibili. I totali giornalieri usano il fuso orario del browser. Un avviso in Monitoraggio indica quando viene usato UTC.
 
 Apri **Diagnostica** per controllare lo stato del monitoraggio e la consegna degli eventi. **Prestazioni delle chiamate** e **Prestazioni degli strumenti** contengono le misure di latenza e degli strumenti. Dopo la risoluzione di un problema di consegna, **Avviso di monitoraggio precedente** resta visibile per indicare che parte dello storico può essere incompleta. La sezione **Diagnostica** dei dettagli della chiamata contiene ID dell’esecuzione, adattatore, traccia, codici di errore e consumo riportato dal provider. I percentili sono approssimativi e alcune tracce possono essere incomplete.
 

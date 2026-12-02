@@ -8,4 +8,4 @@ After creating an **OpenAI** account and obtaining an API key to access these se
 
 See [NethVoice Module Configuration](../../administrator-manual/install/nethvoice_install#module-configuration).
 
-Versions containing the voice-agent feature can also use OpenAI for conversational call handling. Configure a provider trunk, webhook and per-agent permissions as described in [Voice agents](../../administrator-manual/configuration/applications/voice_agents.md). The module integration key can supply a default credential, but enabling this integration alone does not publish an agent or create a call route.
+Versions containing the voice-agent feature can also use OpenAI for conversational call handling. Configure a provider trunk and per-agent permissions. The OpenAI SIP lab also requires a webhook. Follow the setup steps in [Voice agents](../../administrator-manual/configuration/applications/voice_agents.md). The module integration key can supply a default credential, but enabling this integration alone does not publish an agent or create a call route.
