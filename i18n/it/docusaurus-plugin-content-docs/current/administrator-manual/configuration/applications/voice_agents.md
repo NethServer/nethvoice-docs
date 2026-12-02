@@ -98,6 +98,8 @@ Chi si presenta con il numero di un’altra persona può sapere quali colleghi a
 
 **Termina la chiamata** è inizialmente disabilitato. Abilitarlo nella pagina dell’agente, impostare **Durata massima del congedo** da 1 a 10 secondi, quindi salvare e pubblicare. Consente all’agente di terminare la propria chiamata dopo una richiesta esplicita del chiamante o una conversazione completata. Il runtime limita la riproduzione del saluto e verifica la proprietà del canale del chiamante. La terminazione riuscita appare come **Terminata dall’agente**. Un’operazione fallita o non confermata è riportata come errore; dopo aver accettato la richiesta di chiusura, non trasferisce mai il chiamante al fallback.
 
+Se il chiamante sente un saluto di congedo ma la linea resta aperta, verifica in **Attività** se l’agente ha richiesto la chiusura. Il provider vocale può salutare senza richiedere la chiusura della chiamata. La durata massima del congedo decorre da quando NethVoice accetta la richiesta.
+
 ## Aggiungere l'agente a VisualPlan {#add-to-visualplan}
 
 Usare l'oggetto nativo **Agente** in VisualPlan e selezionare un agente abilitato, pubblicato e sincronizzato. **Nuovo agente** apre l'editor in una nuova scheda. Collegare l'uscita **Destinazione alternativa** dell'oggetto a una destinazione nativa appropriata. Senza collegamento, la chiamata termina.

@@ -98,6 +98,8 @@ A caller who presents someone else’s number can hear which eligible colleagues
 
 **End the call** starts disabled. Enable it on the agent page, set **Maximum goodbye duration** from 1 to 10 seconds, then save and publish. It allows the agent to end its own call after an explicit caller request or a completed conversation. The runtime bounds goodbye playback and verifies ownership of the caller channel. Successful termination appears as **Ended by agent**. An unsuccessful or unconfirmed operation is reported as a failure; it never transfers the caller to fallback after accepting an ending request.
 
+If the caller hears a goodbye but the line stays open, check **Activity** for the ending action. The voice provider can say goodbye without requesting hangup. The maximum goodbye duration starts when NethVoice accepts that request.
+
 ## Add the agent to VisualPlan {#add-to-visualplan}
 
 Use the native **Agent** object in VisualPlan and select an enabled, published and synchronized agent. **New agent** opens agent creation in a new tab. Connect the object's **Fallback** output to an appropriate native destination; an unconnected fallback uses Hangup.
