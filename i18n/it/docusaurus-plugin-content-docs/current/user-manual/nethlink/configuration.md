@@ -26,6 +26,22 @@ Per garantire una qualità ottimale delle chiamate:
 3. Eseguire il test audio per verificare la configurazione
 4. Regolare i livelli del volume secondo necessità
 
+## Controlli di chiamata della cuffia {#controlli-di-chiamata-della-cuffia}
+
+Con una cuffia USB puoi gestire le chiamate dai tasti della cuffia, senza tornare allo schermo:
+
+- rispondere a una chiamata in arrivo e chiudere quella in corso
+- silenziare e riattivare il microfono
+- mettere la chiamata in attesa e riprenderla, se la cuffia ha un tasto dedicato
+
+La cuffia mostra inoltre lo stato della chiamata con le sue spie, ad esempio quando squilla o quando il microfono è silenziato.
+
+NethLink trova la cuffia da solo quando la colleghi: non c'è nulla da scegliere. Nelle impostazioni audio e video, la riga **Controlli di chiamata della cuffia** mostra il nome della cuffia in uso. Disattiva l'interruttore e clicca **Salva** se preferisci che i tasti della cuffia non agiscano sulle chiamate.
+
+:::note
+La cuffia deve essere collegata con un cavo USB o con il suo ricevitore USB, e deve seguire lo standard per i controlli di chiamata, come la maggior parte delle cuffie da ufficio. Una cuffia collegata direttamente in Bluetooth, senza il suo ricevitore USB, funziona per l'audio ma i suoi tasti non controllano le chiamate.
+:::
+
 ## Chiamate in entrata {#configurazione-chiamate-in-entrata}
 
 ![Nethlinkaudio](/img/nethlink/nethlink_ringtone.png)

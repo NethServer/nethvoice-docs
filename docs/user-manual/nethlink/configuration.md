@@ -27,6 +27,22 @@ To ensure optimal call quality:
 4. Adjust volume levels as needed
 
 
+## Headset Call Controls {#headset-call-controls}
+
+With a USB headset you can manage calls from the buttons of the headset, without going back to the screen:
+
+- answer an incoming call and end the current one
+- mute and unmute the microphone
+- put the call on hold and resume it, if the headset has a button for it
+
+The headset also shows the state of the call on its lights, for example when it rings or when the microphone is muted.
+
+NethLink finds the headset by itself when you plug it in: there is nothing to choose. In the audio and video settings, the **Headset call controls** row shows the name of the headset in use. Turn the switch off and click **Save** if you prefer that the buttons of the headset do not act on calls.
+
+:::note
+The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons do not control calls.
+:::
+
 ## Incoming Calls {#incoming-calls-configuration}
 
 ![Nethlinkaudio](/img/nethlink/nethlink_ringtone.png)
