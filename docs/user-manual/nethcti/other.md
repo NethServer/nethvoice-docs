@@ -224,6 +224,17 @@ Use the Announcements menu to upload or record new announcements. You can also l
 
 ![Announcements](/img/nethcti/Linee_telefoniche_e_annunci_annunci.png)
 
+#### Generate from text {#generate-from-text}
+
+With the **Text to Speech** permission you can create an announcement or a voicemail message by typing its text instead of recording or uploading an audio file:
+
+1. Choose **Generate from text** from **New announcement** in Announcements, or from **New message** in **Settings > Voicemail**.
+2. Type the text, up to 1,000 characters, then choose the language and the voice.
+3. Select **Generate audio** and listen to the preview. Generation can take up to a minute.
+4. Fill in the remaining fields, such as the announcement name or the message category, and select **Save**.
+
+The option is shown disabled when the Deepgram integration is not configured on the PBX.
+
 ### Video Sources {#video-sources}
 
 Watch your door intercoms and IP cameras, live or as pictures, and open doors (subject to specific permissions). See [Video sources](./video_sources.md).
