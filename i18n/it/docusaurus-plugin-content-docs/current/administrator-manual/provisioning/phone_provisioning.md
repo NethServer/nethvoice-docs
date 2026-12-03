@@ -43,6 +43,10 @@ NethVoice assegna un numero progressivo a ogni dispositivo associato all'utente 
 
 Tuttavia, dal punto di vista dell'utente, l'Internal Principale è l'unico numero importante da ricordare.
 
+:::note
+NethVoice non supporta l'hotdesking sui telefoni fisici. Nelle postazioni condivise, ogni utente può accedere a NethVoice CTI con il proprio account e usare il Web Phone. Il telefono fisso resta assegnato all'utente configurato.
+:::
+
 ## Azioni da Eseguire sui Telefoni
 
 :::note
@@ -145,7 +149,7 @@ La password è disponibile nell'interfaccia di amministrazione di NethVoice, nel
 
 
 
-## Aggiornamenti Automatici
+## Aggiornamenti Automatici {#automatic-updates}
 
 Il telefono contatta automaticamente NethVoice ogni notte per aggiornare la sua configurazione. È possibile disabilitare completamente gli aggiornamenti automatici.
 
@@ -155,14 +159,21 @@ In ogni caso, il telefono scarica la configurazione ogni volta che viene riavvia
 
 ## Aggiornamento Firmware {#firmware-upgrade}
 
-Il produttore del telefono pubblica periodicamente aggiornamenti firmware per i vari modelli dei loro telefoni sul loro sito web.
+Il produttore del telefono pubblica periodicamente aggiornamenti firmware per i vari modelli dei suoi telefoni sul proprio sito web.
+
+:::note
+I telefoni NethPhone vengono aggiornati automaticamente da Nethesis, non hanno quindi bisogno di un aggiornamento firmware.
+:::
 
 È possibile distribuire il firmware aggiornato a tutti i telefoni dello stesso modello o a un singolo telefono.
+
+Prima di caricare un firmware controllare che la versione hardware, software e il modello dei telefoni siano compatibili con la versione del firmware che si vuole utilizzare.
+
 Il file firmware ottenuto dal sito web del produttore deve essere caricato tramite l'interfaccia di amministrazione di NethVoice, rispettivamente in `Modelli > Preferenze > Firmware` o in `Configurazione > Dispositivi Associati > Modifica > Preferenze`.
 
 Il nome del file può contenere solo lettere, numeri e i simboli `._-()`.
 
-I telefoni ricevono l'aggiornamento secondo i tempi indicati in `provisioning-automatic-updates`.
+I telefoni ricevono l'aggiornamento secondo i tempi indicati in [Aggiornamenti automatici](#automatic-updates).
 
 :::tip
 Quando i telefoni hanno ricevuto l'aggiornamento, deselezionare il file firmware nell'interfaccia NethVoice per ridurre il traffico di rete.
