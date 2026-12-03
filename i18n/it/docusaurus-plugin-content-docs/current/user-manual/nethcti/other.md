@@ -224,6 +224,17 @@ Utilizza il menu Annunci per caricare o registrare nuovi annunci. Puoi anche asc
 
 ![Annunci](/img/nethcti/Linee_telefoniche_e_annunci_annunci.png)
 
+#### Genera da testo {#generate-from-text}
+
+Con l'autorizzazione **Text to Speech** puoi creare un annuncio o un messaggio della casella vocale scrivendone il testo, invece di registrare o caricare un file audio:
+
+1. Scegli **Genera da testo** da **Nuovo annuncio** in Annunci, oppure da **Nuovo messaggio** in **Impostazioni > Casella vocale**.
+2. Scrivi il testo, fino a 1.000 caratteri, poi scegli la lingua e la voce.
+3. Seleziona **Genera audio** e ascolta l'anteprima. La generazione può richiedere fino a un minuto.
+4. Compila gli altri campi, come il nome dell'annuncio o la categoria del messaggio, e seleziona **Salva**.
+
+L'opzione è disabilitata quando l'integrazione Deepgram non è configurata sul centralino.
+
 ### Sorgenti Video
 
 Guarda i tuoi videocitofoni e le telecamere IP, dal vivo o come immagini, e apri le porte (soggetto ad autorizzazioni specifiche). Vedi [Sorgenti video](./video_sources.md).

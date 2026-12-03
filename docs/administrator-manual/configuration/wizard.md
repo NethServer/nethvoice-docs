@@ -286,6 +286,7 @@ All configured outbound routes in NethVoice are displayed, and you can enable/di
 ##### NethVoice CTI {#nethvoice-cti}
 
 - `NethVoice CTI`: Enables all the underlying permissions by activating the following functionalities on NethVoice CTI.
+- `Text to Speech`: Allows the user to [generate announcements and voicemail messages from a text](../../user-manual/nethcti/other.md#generate-from-text). Disabled by default. It requires the Deepgram API key on the NethVoice **Integrations** page, and every generation uses Deepgram credits.
 
 ##### Address Book {#address-book}
 
