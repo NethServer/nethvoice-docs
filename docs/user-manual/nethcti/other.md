@@ -334,6 +334,8 @@ With a USB headset you can answer, end, mute and put on hold a call from the but
 
 The controls work when the main device is the Web phone, and only in Google Chrome and Microsoft Edge: in other browsers the section is not shown.
 
+With more than one headset plugged in, the controls follow the audio: only the headset chosen as microphone or speaker is used, and the others stay off. A device without audio, such as a button box or a status light, is always used. If the audio is on a device without call controls, for example Bluetooth earphones or the speakers of the computer, all the headsets you connected are used.
+
 The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons do not control calls.
 
 

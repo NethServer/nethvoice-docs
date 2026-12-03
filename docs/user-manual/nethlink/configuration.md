@@ -39,6 +39,8 @@ The headset also shows the state of the call on its lights, for example when it 
 
 NethLink finds the headset by itself when you plug it in: there is nothing to choose. In the audio and video settings, the **Headset call controls** row shows the name of the headset in use. Turn the switch off and click **Save** if you prefer that the buttons of the headset do not act on calls.
 
+With more than one headset plugged in, the controls follow the audio: only the headset chosen as microphone or speaker is used, and the others stay off. A device without audio, such as a button box or a status light, is always used. If the audio is on a device without call controls, for example Bluetooth earphones or the speakers of the computer, all the connected headsets are used.
+
 :::note
 The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons do not control calls.
 :::

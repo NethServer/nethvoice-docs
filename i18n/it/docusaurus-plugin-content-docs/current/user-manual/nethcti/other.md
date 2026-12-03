@@ -334,6 +334,8 @@ Con una cuffia USB puoi rispondere, chiudere, silenziare e mettere in attesa una
 
 I controlli funzionano quando il dispositivo principale è il Web phone, e solo in Google Chrome e Microsoft Edge: negli altri browser la sezione non viene mostrata.
 
+Con più cuffie collegate, i controlli seguono l'audio: viene usata solo la cuffia scelta come microfono o altoparlante, e le altre restano spente. Un dispositivo senza audio, come una pulsantiera o una spia di stato, viene sempre usato. Se l'audio è su un dispositivo senza controlli di chiamata, ad esempio auricolari Bluetooth o gli altoparlanti del computer, vengono usate tutte le cuffie che hai collegato.
+
 La cuffia deve essere collegata con un cavo USB o con il suo ricevitore USB, e deve seguire lo standard per i controlli di chiamata, come la maggior parte delle cuffie da ufficio. Una cuffia collegata direttamente in Bluetooth, senza il suo ricevitore USB, funziona per l'audio ma i suoi tasti non controllano le chiamate.
 
 ## Browser Supportati
