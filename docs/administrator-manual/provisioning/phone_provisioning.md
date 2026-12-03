@@ -43,6 +43,10 @@ NethVoice assigns a progressive number to each device associated with the user u
 
 However, from the user perspective, the Main Extension is the only important number to remember.
 
+:::note
+NethVoice does not support hotdesking on physical phones. At a shared workstation, each user can sign in to NethVoice CTI with their own account and use the Web Phone. The desk phone remains assigned to its configured user.
+:::
+
 ## Actions to Be Performed on the Phones {#actions-to-be-performed-on-the-phones}
 
 :::note
@@ -144,25 +148,29 @@ The phone web administration interface is accessible with the username `admin` a
 The password is available in the NethVoice administration interface, on the `Models > Default Settings` page.
 
 
-
 ## Automatic Updates {#automatic-updates}
 
 The phone automatically contacts NethVoice every night to update its configuration. It is possible to completely disable automatic updates.
 
 In any case, the phone downloads the configuration every time it is restarted.
 
-
-
 ## Firmware upgrade {#firmware-upgrade}
 
 The phone manufacturer periodically publishes firmware updates for the various models of their phones on their website.
 
+:::note
+NethPhone phones are updated automatically by Nethesis, so they do not need a firmware upgrade.
+:::
+
 It is possible to distribute the updated firmware to all phones of the same model or to a single phone.
+
+Before uploading firmware, check that the hardware version, software version and model of the phones are compatible with the firmware version you want to use.
+
 The firmware file obtained from the manufacturer's website must be uploaded through the administration interface of NethVoice, respectively in `Models > Preferences > Firmware` or in `Configuration > Associated Devices > Edit > Preferences`.
 
 The filename can contain only letters, numbers, and the symbols `._-()`.
 
-The phones receive the update according to the times indicated in `provisioning-automatic-updates`.
+The phones receive the update according to the times indicated in [Automatic Updates](#automatic-updates).
 
 :::tip
 When the phones have received the update, deselect the firmware file in the NethVoice interface to reduce network traffic.
@@ -174,4 +182,3 @@ List of web pages for firmware download:
 - [Snom](https://service.snom.com/display/wiki/Firmware+Update+Center)
 - [Fanvil](https://fanvil.com/Support/download.html)
 - [Gigaset](https://teamwork.gigaset.com/gigawiki/pages/viewpage.action?pageId=37486876)
-
