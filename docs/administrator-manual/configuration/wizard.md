@@ -122,6 +122,10 @@ You can create VoIP trunks by selecting one of the supported providers and enter
 
 Press **Save** to create the configuration for that VoIP trunk.
 
+:::tip
+If the provider does not support Opus and the instance handles many concurrent calls, see [Softphone codecs](../advanced/softphone_codecs.md) to reduce the transcoding load of web client, NethLink and mobile app calls.
+:::
+
 Finally , click the **Next** button to proceed to the Routes section.
 
 ## Routes {#routes}
