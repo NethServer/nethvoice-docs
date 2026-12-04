@@ -11,7 +11,7 @@ This application brings the Phone Island of NethVoice CTI out of the browser int
 The application is available for the following operating systems:
 
 - Windows 10/11 and later
-- macOS 10.13 and later
+- macOS 13 (Ventura) and later
 - Linux (AppImage) - Not officially supported
 
 ## Key Features {#key-features}
