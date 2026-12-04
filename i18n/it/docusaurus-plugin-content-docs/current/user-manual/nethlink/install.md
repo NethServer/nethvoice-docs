@@ -19,8 +19,12 @@ NethLink è disponibile per il download dal sito ufficiale: [nethserver.github.i
 ## Requisiti di sistema
 
 - **Windows**: Windows 10 o versioni successive
-- **macOS**: macOS 10.13 o versioni successive
-- **Linux**: Ubuntu 18.04 o versioni successive (AppImage)
+- **macOS**: macOS 13 (Ventura) o versioni successive
+- **Linux**: una distribuzione ancora supportata dal produttore, ad esempio una Ubuntu LTS corrente (AppImage)
+
+:::note
+macOS 13 è richiesto da NethLink 1.8.0. Su un Mac con un macOS precedente, NethLink 1.7 continua a funzionare ma le versioni successive non vengono proposte: aggiorna macOS per riceverle.
+:::
 
 ## Passaggi di installazione per sistema operativo
 
