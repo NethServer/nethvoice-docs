@@ -21,6 +21,7 @@ This section covers:
 - [**WSS trasport**](./wss_transport.md) - Configuration of clients using Secure WebSocket transport
 - [**Call event scripts**](./call_event_scripts_it.md) - Configuration of script execution during calls
 - [**Queues alarm configuration**](./queue_alarm.md) - Configuration of queues alarm in NethVoice CTI Queues Manager
+- [**Softphone codecs**](./softphone_codecs.md) - Codec list of the web client, NethLink and mobile app devices of an instance
 
 
 

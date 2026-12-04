@@ -40,6 +40,7 @@ Seguire queste migliori pratiche aiuterà a garantire che le vostre connessioni 
 2.  **Codec Coerenti**:
     - Configurate il vostro trunk per utilizzare un set limitato di codec esplicitamente supportati dal vostro provider (ad esempio, G.711 A-law, G.711 U-law, G.729).
     - Assicuratevi che la priorità del codec in NethVoice corrisponda alla preferenza del provider per evitare transcodifica non necessaria, che consuma risorse di sistema e può degradare la qualità audio.
+    - I softphone (client web, NethLink, app mobile) usano Opus per impostazione predefinita. Sulle istanze molto cariche il cui provider non supporta Opus, consultate [Codec dei softphone](../../administrator-manual/advanced/softphone_codecs.md).
 
 3.  **Utilizzare Convenzioni di Denominazione Chiare**:
     - Date ai vostri trunk nomi descrittivi che siano facili da identificare, come `ProviderName_Main_Office` o `Backup_Provider_VoIP`. Ciò semplifica la gestione e la risoluzione dei problemi, specialmente in ambienti con più trunk.
