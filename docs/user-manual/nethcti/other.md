@@ -325,6 +325,19 @@ The Incoming Calls settings allow you to configure how the system handles extern
 5. Pop-Up Permissions: Your browser must allow pop-ups for this feature to work.
 6. URL Opening Trigger: Choose when the configured URL should be opened.
 
+#### Headset call controls {#headset-call-controls}
+With a USB headset you can answer, end, mute and put on hold a call from the buttons of the headset. The headset also shows the state of the call on its lights, for example when it rings or when the microphone is muted.
+
+1. Go to **Settings > Devices**, open the menu of the **Web phone** and choose **Audio and Video settings**.
+2. In the **Headset call controls** section, click **Connect headset** and choose your headset in the window of the browser. This is needed only the first time: the browser remembers the headset.
+3. The section shows the name of the headset in use. Use the switch to turn the controls off and on.
+
+The controls work when the main device is the Web phone, and only in Google Chrome and Microsoft Edge: in other browsers the section is not shown.
+
+With more than one headset plugged in, the controls follow the audio: only the headset chosen as microphone or speaker is used, and the others stay off. A device without audio, such as a button box or a status light, is always used. If the audio is on a device without call controls, for example Bluetooth earphones or the speakers of the computer, all the headsets you connected are used.
+
+The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons do not control calls.
+
 
 ## Supported Browsers {#supported-browsers}
 

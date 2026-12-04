@@ -325,6 +325,19 @@ Le impostazioni delle chiamate in entrata consentono di configurare come il sist
 5. Permessi per i pop-up: Il browser deve consentire i pop-up affinché questa funzionalità funzioni.
 6. Attivazione apertura URL: Scegli quando deve essere aperto l'URL configurato.
 
+#### Controlli di chiamata della cuffia {#controlli-di-chiamata-della-cuffia}
+Con una cuffia USB puoi rispondere, chiudere, silenziare e mettere in attesa una chiamata dai tasti della cuffia. La cuffia mostra inoltre lo stato della chiamata con le sue spie, ad esempio quando squilla o quando il microfono è silenziato.
+
+1. Vai in **Impostazioni > Dispositivi**, apri il menu del **Web phone** e scegli **Impostazioni Audio e Video**.
+2. Nella sezione **Controlli di chiamata della cuffia**, clicca **Collega cuffia** e scegli la tua cuffia nella finestra del browser. Serve solo la prima volta: il browser ricorda la cuffia.
+3. La sezione mostra il nome della cuffia in uso. Usa l'interruttore per disattivare e riattivare i controlli.
+
+I controlli funzionano quando il dispositivo principale è il Web phone, e solo in Google Chrome e Microsoft Edge: negli altri browser la sezione non viene mostrata.
+
+Con più cuffie collegate, i controlli seguono l'audio: viene usata solo la cuffia scelta come microfono o altoparlante, e le altre restano spente. Un dispositivo senza audio, come una pulsantiera o una spia di stato, viene sempre usato. Se l'audio è su un dispositivo senza controlli di chiamata, ad esempio auricolari Bluetooth o gli altoparlanti del computer, vengono usate tutte le cuffie che hai collegato.
+
+La cuffia deve essere collegata con un cavo USB o con il suo ricevitore USB, e deve seguire lo standard per i controlli di chiamata, come la maggior parte delle cuffie da ufficio. Una cuffia collegata direttamente in Bluetooth, senza il suo ricevitore USB, funziona per l'audio ma i suoi tasti non controllano le chiamate.
+
 ## Browser Supportati
 
 I browser attualmente supportati sono:
