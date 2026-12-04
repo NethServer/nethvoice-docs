@@ -9,7 +9,7 @@ I dispositivi softphone (client web, NethLink e app mobile) usano per impostazio
 
 ## Quando modificarlo {#when-to-change-it}
 
-Se il trunk del provider non supporta Opus (di solito offre solo G.729 o G.711), il centralino deve convertire (transcodificare) da e verso Opus ogni chiamata esterna effettuata o ricevuta da un softphone. La conversione da e verso Opus richiede circa il triplo del tempo di processore per chiamata rispetto a G.711: in una prova con un trunk G.729, circa il 6,5% di un core per chiamata con Opus lato softphone contro circa il 2% con G.711, e circa l'1% quando trunk e softphone usano entrambi G.711 a-law e non serve alcuna conversione.
+Se il trunk del provider non supporta Opus (di solito offre solo G.729 o G.711), il centralino deve convertire (transcodificare) da e verso Opus ogni chiamata esterna effettuata o ricevuta da un softphone. La conversione da e verso Opus richiede circa il triplo del tempo di processore per chiamata rispetto a G.711. In una prova con un trunk G.729, una chiamata occupava circa il 6,5% di un core con Opus sul softphone, circa il 2% con G.711 e circa l'1% quando trunk e softphone usavano entrambi G.711 a-law e non serviva alcuna conversione.
 
 La differenza conta solo sulle istanze con molte chiamate contemporanee, come i call center, o sui nodi molto carichi, dove può rendere l'audio a scatti. In questi casi puoi assegnare ai softphone dell'istanza un codec più leggero, di solito G.711 (`alaw` in Europa, `ulaw` in Nord America).
 
@@ -27,10 +27,10 @@ api-cli run module/nethvoice1/set-softphone-codecs --data '{"softphone_codecs": 
 
 Scrivi i codec separati da virgole, in minuscolo, in ordine di preferenza:
 
-- audio: `opus`, `g722`, `ulaw`, `alaw`, `g729`, `gsm`;
-- video: `h264`, `vp8`, `vp9`.
+- audio: `opus`, `g722`, `ulaw`, `alaw`;
+- video: `h264`, `vp8`.
 
-L'elenco deve contenere almeno un codec audio, altrimenti il comando viene rifiutato, come succede con un nome di codec sconosciuto. Il client web e NethLink supportano solo `opus`, `g722`, `ulaw` e `alaw`: non usare altri codec audio.
+Sono i codec supportati da client web, NethLink e app mobile. L'elenco deve contenere almeno un codec audio: un elenco senza codec audio, o con qualsiasi altro nome di codec, viene rifiutato.
 
 :::warning Un solo codec audio
 Inserisci nell'elenco un solo codec audio, seguito dai codec video. All'inizio di una chiamata Asterisk usa il primo codec nell'ordine della parte che avvia la chiamata, e i softphone propongono sempre Opus per primo. Con un elenco come `alaw,opus,h264,vp8`, le chiamate avviate da un softphone usano comunque Opus.
@@ -38,13 +38,14 @@ Inserisci nell'elenco un solo codec audio, seguito dai codec video. All'inizio d
 
 Dopo il comando:
 
-- gli elenchi di codec dei dispositivi esistenti vengono riscritti subito; i telefoni fisici tornano al loro elenco predefinito, come dopo un aggiornamento;
-- FreePBX viene riavviato appena non ci sono chiamate attive, al massimo dopo 3 ore: da quel momento il nuovo elenco è in uso, anche per i softphone creati in seguito;
-- l'impostazione viene mantenuta da aggiornamenti del modulo, ripristini da backup e cloni dell'istanza.
+- l'elenco dei codec dei softphone esistenti viene modificato subito e la configurazione viene ricaricata senza interrompere le chiamate: quelle in corso mantengono il loro codec fino al termine e la chiamata successiva di ogni dispositivo usa il nuovo elenco;
+- i softphone creati da quel momento ricevono il nuovo elenco;
+- i telefoni fisici non vengono modificati;
+- l'impostazione viene mantenuta da aggiornamenti del modulo, ripristini da backup e cloni dell'istanza. Non modificare a mano gli elenchi di codec dei softphone: usa sempre il comando.
 
 ## Verificare il risultato {#check-the-result}
 
-Dopo il riavvio di FreePBX, apri la console di Asterisk dell'istanza (sostituisci `nethvoice1` con il nome dell'istanza):
+Apri la console di Asterisk dell'istanza (sostituisci `nethvoice1` con il nome dell'istanza):
 
 ```bash
 runagent -m nethvoice1 podman exec -it freepbx asterisk -r
@@ -61,7 +62,7 @@ Esegui il comando con un valore vuoto:
 api-cli run module/nethvoice1/set-softphone-codecs --data '{"softphone_codecs": ""}'
 ```
 
-I softphone tornano all'elenco predefinito con Opus per primo, con le stesse tempistiche descritte sopra.
+I softphone tornano all'elenco predefinito con Opus per primo, a partire dalla chiamata successiva.
 
 ## A cosa si rinuncia {#what-you-give-up}
 
