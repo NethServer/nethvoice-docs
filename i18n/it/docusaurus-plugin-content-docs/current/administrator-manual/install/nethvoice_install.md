@@ -22,6 +22,42 @@ Se desideri un'installazione di NethVoice pronta all'uso, prendi in considerazio
 
 Per i limiti dell'applicazione **Nethvoice** fare riferimento a [Limiti di scalabilità NethVoice](/docs/administrator-manual/install#nethvoice-limits).
 
+### Storage delle registrazioni {#recordings-storage}
+
+Le registrazioni delle chiamate possono essere salvate su un disco aggiuntivo del nodo, di solito più capiente del disco predefinito. Se il nodo ha un disco aggiuntivo, durante l'installazione il Software Center chiede dove salvare i dati di NethVoice. La scelta riguarda il volume `spool`, che contiene:
+
+- le registrazioni delle chiamate
+- i messaggi della segreteria telefonica
+- altri file del centralino, come i file delle chiamate in uscita e i file temporanei
+
+Tutti gli altri dati di NethVoice, come i database e la configurazione, restano sul disco predefinito. La stessa scelta viene proposta quando NethVoice viene ripristinato da un backup, oppure clonato o spostato su un altro nodo.
+
+La scheda **Storage delle registrazioni** nella pagina **Stato** di NethVoice mostra il disco che contiene il volume `spool` e il suo spazio libero.
+
+Per spostare il volume `spool` di un NethVoice già installato su un altro disco, usa il comando `volumectl move-volume` sul nodo, come `root`. Il comando richiede il core di NethServer 8 versione 3.26.0 o successiva. Ad esempio, per l'istanza `nethvoice1`:
+
+1. Elenca i dischi disponibili:
+
+   ```
+   volumectl list-base-paths
+   ```
+
+2. Copia i dati sul disco di destinazione mentre NethVoice continua a funzionare. Puoi eseguire di nuovo il comando tutte le volte che serve: ogni esecuzione copia solo le modifiche.
+
+   ```
+   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00 --sync
+   ```
+
+3. Completa lo spostamento:
+
+   ```
+   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00
+   ```
+
+   NethVoice si ferma, le ultime modifiche vengono copiate e NethVoice riparte: le chiamate in corso vengono interrotte. Eseguilo fuori dall'orario di lavoro, subito dopo il passaggio precedente.
+
+Per riportare il volume sul disco predefinito, usa `/` come destinazione. Se `/home` è una partizione separata, usa invece `/home`. Consulta [Spostare i dati di un named volume su un altro disco](https://docs.nethserver.org/it/docs/tutorial/disk_usage#move-volume) nella documentazione di NethServer 8 per tutti i dettagli.
+
 ## Procedura guidata di configurazione iniziale {#setup-wizard}
 
 Apri l'applicazione NethVoice dalla pagina **Applicazioni** oppure dal **Menu Applicazioni** (icona a 9 punti in alto a destra, oppure premi **Ctrl + Shift + A**) in NethServer 8. Apparirà una procedura guidata di configurazione iniziale che ti guiderà attraverso:
