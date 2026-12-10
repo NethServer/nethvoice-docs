@@ -30,33 +30,9 @@ Call recordings can be stored on an additional disk of the node, usually bigger 
 - voicemail messages
 - other PBX files, such as outgoing call files and temporary files
 
-All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node.
+All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node. Apart from these cases, the disk cannot be changed after the installation.
 
 The **Recordings storage** card on the **Status** page of NethVoice shows the disk that stores the `spool` volume and its free space.
-
-To move the `spool` volume of an installed NethVoice to another disk, use the `volumectl move-volume` command on the node, as `root`. The command requires NethServer 8 core 3.26.0 or later. For example, for the `nethvoice1` instance:
-
-1. List the available disks:
-
-   ```
-   volumectl list-base-paths
-   ```
-
-2. Copy the data to the target disk while NethVoice keeps working. You can run this command again as many times as needed: each run copies only the changes.
-
-   ```
-   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00 --sync
-   ```
-
-3. Complete the move:
-
-   ```
-   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00
-   ```
-
-   NethVoice stops, the last changes are copied, and NethVoice starts again: active calls are dropped. Run it out of business hours, right after the previous step.
-
-To move the volume back to the default disk, use `/` as target. If `/home` is a separate partition, use `/home` instead. See [Move named volume data to another disk](https://docs.nethserver.org/docs/tutorial/disk_usage#move-volume) in the NethServer 8 documentation for all the details.
 
 ## First-time setup wizard {#setup-wizard}
 
