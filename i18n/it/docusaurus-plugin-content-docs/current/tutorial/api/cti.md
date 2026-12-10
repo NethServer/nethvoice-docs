@@ -6,7 +6,7 @@ sidebar_position: 2
 # API CTI quickstart 
 
 L'API CTI fornisce accesso programmatico alle funzionalità CTI (Computer Telephony Integration) di NethVoice. Questa guida copre l'autenticazione, la connessione WebSocket e l'autenticazione a due fattori.
-I percorsi delle API legacy `/webrest` e `/socket.io` sono stati rimossi in NethVoice 1.9: vedete [Rimozione delle API legacy](#legacy-api-removal).
+I percorsi delle API legacy `/webrest` e `/socket.io` sono stati rimossi in NethVoice 1.8.8: vedete [Rimozione delle API legacy](#legacy-api-removal).
 Le nuove funzionalità e i miglioramenti sono disponibili solo nella nuova API.
 
 La specifica completa dell'API è disponibile su:  
@@ -241,8 +241,8 @@ curl https://nethcti.example.com/api/user/me \
 
 ## Rimozione delle API legacy {#legacy-api-removal}
 
-:::danger Rimosso in NethVoice 1.9
-A partire da NethVoice 1.9, il server CTI legacy non è più pubblicato su `/webrest` e `/socket.io`: le richieste a questi percorsi falliscono.
+:::danger Rimosso in NethVoice 1.8.8
+A partire da NethVoice 1.8.8, il server CTI legacy non è più pubblicato su `/webrest` e `/socket.io`: le richieste a questi percorsi falliscono.
 L'autenticazione legacy con token HMAC-SHA1 (`POST /webrest/authentication/login`) non è più disponibile.
 Le integrazioni e gli script che li usano ancora devono passare alle nuove API descritte sopra, seguendo la [guida alla migrazione](#migration-guide-legacy-to-new-method).
 :::
