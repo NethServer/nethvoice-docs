@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-116/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-116/assets/js/runtime~main.b52a7cec.js" defer="defer"></script>
+<script src="/pr-preview/pr-116/assets/js/runtime~main.5c18a704.js" defer="defer"></script>
 <script src="/pr-preview/pr-116/assets/js/main.5ca0edd5.js" defer="defer"></script>
 </head>
 <body>
@@ -35,25 +35,8 @@
 <li class="">voicemail messages</li>
 <li class="">other PBX files, such as outgoing call files and temporary files</li>
 </ul>
-<p>All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node.</p>
+<p>All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node. Apart from these cases, the disk cannot be changed after the installation.</p>
 <p>The <strong>Recordings storage</strong> card on the <strong>Status</strong> page of NethVoice shows the disk that stores the <code>spool</code> volume and its free space.</p>
-<p>To move the <code>spool</code> volume of an installed NethVoice to another disk, use the <code>volumectl move-volume</code> command on the node, as <code>root</code>. The command requires NethServer 8 core 3.26.0 or later. For example, for the <code>nethvoice1</code> instance:</p>
-<ol>
-<li class="">
-<p>List the available disks:</p>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">volumectl list-base-paths</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Copy the data to the target disk while NethVoice keeps working. You can run this command again as many times as needed: each run copies only the changes.</p>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">volumectl move-volume spool --for nethvoice1 --target /mnt/disk00 --sync</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Complete the move:</p>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">volumectl move-volume spool --for nethvoice1 --target /mnt/disk00</span><br></div></code></pre></div></div>
-<p>NethVoice stops, the last changes are copied, and NethVoice starts again: active calls are dropped. Run it out of business hours, right after the previous step.</p>
-</li>
-</ol>
-<p>To move the volume back to the default disk, use <code>/</code> as target. If <code>/home</code> is a separate partition, use <code>/home</code> instead. See <a href="https://docs.nethserver.org/docs/tutorial/disk_usage#move-volume" target="_blank" rel="noopener noreferrer" class="">Move named volume data to another disk</a> in the NethServer 8 documentation for all the details.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="setup-wizard">First-time setup wizard<a href="#setup-wizard" class="hash-link" aria-label="Direct link to First-time setup wizard" title="Direct link to First-time setup wizard" translate="no">​</a></h2>
 <p>Open the NethVoice application from the <strong>Applications</strong> page or the <strong>Application Launcher</strong> (the 9-dot icon in the top-right corner, or press <strong>Ctrl + Shift + A</strong>) in NethServer 8. A first-time configuration wizard will appear and guide you through:</p>
 <ul>
