@@ -30,7 +30,7 @@ Call recordings can be stored on an additional disk of the node, usually bigger 
 - voicemail messages
 - other PBX files, such as outgoing call files and temporary files
 
-All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node. Apart from these cases, the disk cannot be changed after the installation.
+All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node. After the installation, the disk can be changed only from the command line of the node: see [Move named volume data to another disk](https://docs.nethserver.org/docs/tutorial/disk_usage#move-volume) in the NethServer 8 documentation.
 
 The **Recordings storage** card on the **Status** page of NethVoice shows the disk that stores the `spool` volume and its free space.
 

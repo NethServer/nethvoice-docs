@@ -30,7 +30,7 @@ Le registrazioni delle chiamate possono essere salvate su un disco aggiuntivo de
 - i messaggi della segreteria telefonica
 - altri file del centralino, come i file delle chiamate in uscita e i file temporanei
 
-Tutti gli altri dati di NethVoice, come i database e la configurazione, restano sul disco predefinito. La stessa scelta viene proposta quando NethVoice viene ripristinato da un backup, oppure clonato o spostato su un altro nodo. Al di fuori di questi casi, il disco non può essere cambiato dopo l'installazione.
+Tutti gli altri dati di NethVoice, come i database e la configurazione, restano sul disco predefinito. La stessa scelta viene proposta quando NethVoice viene ripristinato da un backup, oppure clonato o spostato su un altro nodo. Dopo l'installazione, il disco può essere cambiato solo dalla riga di comando del nodo: consulta [Spostare i dati di un named volume su un altro disco](https://docs.nethserver.org/it/docs/tutorial/disk_usage#move-volume) nella documentazione di NethServer 8.
 
 La scheda **Storage delle registrazioni** nella pagina **Stato** di NethVoice mostra il disco che contiene il volume `spool` e il suo spazio libero.
 
