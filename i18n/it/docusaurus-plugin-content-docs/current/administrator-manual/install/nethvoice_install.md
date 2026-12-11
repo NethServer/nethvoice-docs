@@ -22,6 +22,18 @@ Se desideri un'installazione di NethVoice pronta all'uso, prendi in considerazio
 
 Per i limiti dell'applicazione **Nethvoice** fare riferimento a [Limiti di scalabilità NethVoice](/docs/administrator-manual/install#nethvoice-limits).
 
+### Storage delle registrazioni {#recordings-storage}
+
+Le registrazioni delle chiamate possono essere salvate su un disco aggiuntivo del nodo, di solito più capiente del disco predefinito. Se il nodo ha un disco aggiuntivo, durante l'installazione il Software Center chiede dove salvare i dati di NethVoice. La scelta riguarda il volume `spool`, che contiene:
+
+- le registrazioni delle chiamate
+- i messaggi della segreteria telefonica
+- altri file del centralino, come i file delle chiamate in uscita e i file temporanei
+
+Tutti gli altri dati di NethVoice, come i database e la configurazione, restano sul disco predefinito. La stessa scelta viene proposta quando NethVoice viene ripristinato da un backup, oppure clonato o spostato su un altro nodo. Dopo l'installazione, il disco può essere cambiato solo dalla riga di comando del nodo: consulta [Spostare i dati di un named volume su un altro disco](https://docs.nethserver.org/it/docs/tutorial/disk_usage#move-volume) nella documentazione di NethServer 8.
+
+La scheda **Storage delle registrazioni** nella pagina **Stato** di NethVoice mostra il disco che contiene il volume `spool` e il suo spazio libero.
+
 ## Procedura guidata di configurazione iniziale {#setup-wizard}
 
 Apri l'applicazione NethVoice dalla pagina **Applicazioni** oppure dal **Menu Applicazioni** (icona a 9 punti in alto a destra, oppure premi **Ctrl + Shift + A**) in NethServer 8. Apparirà una procedura guidata di configurazione iniziale che ti guiderà attraverso:

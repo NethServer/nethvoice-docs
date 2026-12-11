@@ -22,6 +22,18 @@ If you want a ready-to-use NethVoice installation, please consider:
 
 For the limits of the **Nethvoice** application, please refer to [NethVoice scalability limits](/docs/administrator-manual/install#nethvoice-limits).
 
+### Call recordings storage {#recordings-storage}
+
+Call recordings can be stored on an additional disk of the node, usually bigger than the default disk. When the node has an additional disk, the Software Center asks where to store the NethVoice data during the installation. The choice applies to the `spool` volume, which holds:
+
+- call recordings
+- voicemail messages
+- other PBX files, such as outgoing call files and temporary files
+
+All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node. After the installation, the disk can be changed only from the command line of the node: see [Move named volume data to another disk](https://docs.nethserver.org/docs/tutorial/disk_usage#move-volume) in the NethServer 8 documentation.
+
+The **Recordings storage** card on the **Status** page of NethVoice shows the disk that stores the `spool` volume and its free space.
+
 ## First-time setup wizard {#setup-wizard}
 
 Open the NethVoice application from the **Applications** page or the **Application Launcher** (the 9-dot icon in the top-right corner, or press **Ctrl + Shift + A**) in NethServer 8. A first-time configuration wizard will appear and guide you through:
