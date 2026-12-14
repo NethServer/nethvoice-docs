@@ -233,6 +233,8 @@ Con l'autorizzazione **Text to Speech** puoi creare un annuncio o un messaggio d
 3. Seleziona **Genera audio** e ascolta l'anteprima. La generazione può richiedere fino a un minuto.
 4. Compila gli altri campi, come il nome dell'annuncio o la categoria del messaggio, e seleziona **Salva**.
 
+Se l'amministratore imposta un limite mensile, sotto la voce sono indicati i caratteri rimasti nel mese. Ogni generazione consuma i caratteri del suo testo e **Genera audio** è disabilitato quando il limite è raggiunto.
+
 L'opzione è disabilitata quando l'integrazione Deepgram non è configurata sul centralino.
 
 ### Sorgenti Video

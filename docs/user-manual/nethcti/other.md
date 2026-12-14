@@ -233,6 +233,8 @@ With the **Text to Speech** permission you can create an announcement or a voice
 3. Select **Generate audio** and listen to the preview. Generation can take up to a minute.
 4. Fill in the remaining fields, such as the announcement name or the message category, and select **Save**.
 
+When the administrator sets a monthly limit, the characters left this month are shown below the voice. Every generation uses the characters of its text, and **Generate audio** is disabled when the limit is reached.
+
 The option is shown disabled when the Deepgram integration is not configured on the PBX.
 
 ### Video Sources {#video-sources}
