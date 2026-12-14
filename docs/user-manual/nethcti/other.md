@@ -228,10 +228,10 @@ Use the Announcements menu to upload or record new announcements. You can also l
 
 With the **Text to Speech** permission you can create an announcement or a voicemail message by typing its text instead of recording or uploading an audio file:
 
-1. Choose **Generate from text** from **New announcement** in Announcements, or from **New message** in **Settings > Voicemail**.
+1. Choose **Generate from text** from **New announcement** in Announcements, or from **Create message** in **Settings > Voicemail**.
 2. Type the text, up to 1,000 characters, then choose the language and the voice.
-3. Select **Generate audio** and listen to the preview. Generation can take up to a minute.
-4. Fill in the remaining fields, such as the announcement name or the message category, and select **Save**.
+3. Select **Generate audio** and listen to the preview. Generation can take up to a minute. If you change the text, the language or the voice, select **Generate again** to update the preview.
+4. Fill in the remaining fields, such as the announcement name or the message type, and select **Create**. A new voicemail message replaces the custom message of the same type.
 
 When the administrator sets a monthly limit, the characters left this month are shown below the voice. Every generation uses the characters of its text, and **Generate audio** is disabled when the limit is reached.
 
