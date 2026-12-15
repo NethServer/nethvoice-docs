@@ -47,7 +47,7 @@ Encryption does two jobs:
 | Web pages: administration, NethVoice CTI, phone setup, browser phones (port 443) | Yes | Nothing |
 | Phones, gateways and the mobile app using encrypted SIP (SIP over TLS, [SIPS port](nethvoice_proxy.md#sip-ports) `5061` by default) | Yes, if the device supports it | [Update NethVoice Proxy](#update-proxy) |
 | Trunks using encrypted SIP | Yes, if the provider supports it | [Update NethVoice Proxy](#update-proxy) |
-| Call audio of phones (SRTP) | Only if the trunk provider supports it. The audio key travels inside encrypted SIP | Use encrypted SIP and encrypted audio on phones and trunks |
+| Call audio of phones (SRTP) | Yes, if the phones and, for external calls, the trunk provider support it. The audio key travels inside encrypted SIP | Use encrypted SIP and encrypted audio on phones and trunks |
 | Call audio and video in the browser (WebRTC) | Not yet: browsers and NethVoice must first support it | Nothing for now |
 | Call recordings downloaded over SFTP | Yes | Nothing |
 | Phonebook read by phones (LDAPS) | Yes, if the phone supports it | Nothing |

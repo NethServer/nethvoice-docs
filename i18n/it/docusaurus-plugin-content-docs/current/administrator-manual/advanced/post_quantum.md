@@ -31,7 +31,7 @@ post-quantum della
 
 La cifratura fa due lavori:
 
-- **Concorda una chiave segreta** (lo *scambio di chiavi*), che poi chiude la
+- **Concorda una chiave segreta** (lo *scambio di chiavi*), che poi protegge la
   chiamata o i dati. È la parte urgente, perché il traffico registrato potrebbe
   essere decifrato in seguito. La versione post-quantum è disponibile oggi: i
   tecnici la vedono come `X25519MLKEM768`. Unisce un metodo classico e uno
@@ -48,7 +48,7 @@ La cifratura fa due lavori:
 | Pagine web: amministrazione, NethVoice CTI, configurazione dei telefoni, telefoni nel browser (porta 443) | Sì | Niente |
 | Telefoni, gateway e app mobile con SIP cifrato (SIP over TLS, [porta SIPS](nethvoice_proxy.md#sip-ports) `5061` di default) | Sì, se il dispositivo la supporta | [Aggiorna NethVoice Proxy](#update-proxy) |
 | Trunk con SIP cifrato | Sì, se il provider la supporta | [Aggiorna NethVoice Proxy](#update-proxy) |
-| Audio delle chiamate dei telefoni (SRTP) | Solo se il provider del trunk la supporta. La chiave dell'audio viaggia dentro il SIP cifrato | Usa SIP cifrato e audio cifrato su telefoni e trunk |
+| Audio delle chiamate dei telefoni (SRTP) | Sì, se la supportano i telefoni e, per le chiamate esterne, il provider del trunk. La chiave dell'audio viaggia dentro il SIP cifrato | Usa SIP cifrato e audio cifrato su telefoni e trunk |
 | Audio e video delle chiamate nel browser (WebRTC) | Non ancora: prima devono supportarla i browser e NethVoice | Niente per ora |
 | Registrazioni delle chiamate scaricate via SFTP | Sì | Niente |
 | Rubrica letta dai telefoni (LDAPS) | Sì, se il telefono la supporta | Niente |
