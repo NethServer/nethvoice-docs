@@ -338,6 +338,8 @@ With more than one headset plugged in, the controls follow the audio: only the h
 
 The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons do not control calls.
 
+If the window of the browser lists no device after you click **Connect headset**, the headset is connected only with Bluetooth, or it does not follow the standard: connect it with its USB cable or USB receiver. This is a limit of the Bluetooth connection, not of NethVoice CTI: over Bluetooth the buttons are handled by the operating system, which does not pass them to applications.
+
 
 ## Supported Browsers {#supported-browsers}
 

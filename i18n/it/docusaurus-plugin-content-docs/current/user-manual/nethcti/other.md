@@ -338,6 +338,8 @@ Con più cuffie collegate, i controlli seguono l'audio: viene usata solo la cuff
 
 La cuffia deve essere collegata con un cavo USB o con il suo ricevitore USB, e deve seguire lo standard per i controlli di chiamata, come la maggior parte delle cuffie da ufficio. Una cuffia collegata direttamente in Bluetooth, senza il suo ricevitore USB, funziona per l'audio ma i suoi tasti non controllano le chiamate.
 
+Se la finestra del browser non elenca nessun dispositivo dopo aver cliccato **Collega cuffia**, la cuffia è collegata solo in Bluetooth, oppure non segue lo standard: collegala con il suo cavo USB o con il suo ricevitore USB. È un limite del collegamento Bluetooth, non di NethVoice CTI: in Bluetooth i tasti sono gestiti dal sistema operativo, che non li passa alle applicazioni.
+
 ## Browser Supportati
 
 I browser attualmente supportati sono:
