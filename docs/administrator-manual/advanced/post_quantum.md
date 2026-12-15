@@ -33,7 +33,7 @@ For the node, SSH and the cluster VPN, see the post-quantum page of the
 | Web interfaces: administration, NethVoice CTI, phone provisioning, WebRTC signaling on `/ws` (port 443) | Yes | Nothing |
 | Phones, gateways and the mobile app on SIP over TLS (proxy [SIPS port](nethvoice_proxy.md#sip-ports), `5061` by default) | Yes, when the device supports it | [Update NethVoice Proxy](#update-proxy) |
 | Trunks over TLS | Yes, when the provider supports it | [Update NethVoice Proxy](#update-proxy) |
-| Call audio of phones (SRTP) | Its keys travel inside SIP over TLS: as safe as SIP over TLS | Use SIP over TLS |
+| Call audio of phones (SRTP) | Only if the trunk provider supports it: SRTP keys travel inside SIP over TLS | Use SIP over TLS and SRTP on phones and trunks |
 | Call audio and video in the browser (WebRTC) | No: it needs DTLS 1.3 with ML-KEM in browsers and in NethVoice | Nothing for now |
 | Recordings over SFTP | Yes | Nothing |
 | Phonebook over LDAPS | Yes, when the phone supports it | Nothing |
