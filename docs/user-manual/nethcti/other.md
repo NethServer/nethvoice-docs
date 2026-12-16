@@ -235,7 +235,7 @@ With the **Text to Speech** permission you can create an announcement or a voice
 
 When the administrator sets a monthly limit, the characters left this month are shown below the voice. Every generation uses the characters of its text, and **Generate audio** is disabled when the limit is reached.
 
-The option is shown disabled when the Deepgram integration is not configured on the PBX.
+The option is shown disabled when the Deepgram integration is not configured on the PBX, or when text to speech is not available right now.
 
 ### Video Sources {#video-sources}
 
