@@ -86,6 +86,22 @@ For newly configured agents, the routing defaults are:
 
 Publish the grants for the agent. Newly created queues and extensions stay unavailable until explicitly granted and published. The agent asks the caller to confirm the destination before requesting a transfer. **Monitoring** records a successful transfer after the native PBX confirms the handoff. IVRs can be native fallback destinations.
 
+### Consultation before transfer {#transfer-consultation}
+
+When you enable both **chat** and **phone** consultation, the agent puts the caller on hold and sends the colleague a private invitation. The entire consultation has a 60-second limit, including any change of channel.
+
+| Colleague’s status | What the agent does |
+| --- | --- |
+| Online with an idle extension | Waits 20 seconds after sending the invitation. If there is no reply and the extension is still online and idle, the agent closes the chat and calls the colleague. |
+| Busy or ringing | Uses chat only. This also applies if the extension is busy when the 20 seconds expire. |
+| Do not disturb (DND) | Sends the chat invitation and leaves the phone silent. |
+| Offline, unavailable or set to voicemail | Tries chat without ringing the extension. |
+| No chat permission | Calls the colleague directly only if they are online and the extension is idle. |
+
+Any chat reply stops the automatic switch to phone, including a request for clarification. If the colleague accepts, the agent calls them to connect the caller. If they accept while unavailable, they must become available and confirm again within the remaining time.
+
+An explicit refusal ends the consultation. If the colleague leaves a message, the agent relays it to the caller. When the agent calls after 20 seconds of silence in chat, the phone rings for up to 20 seconds. If the call goes unanswered or fails, the agent does not reopen the chat.
+
 ### Return a recent call {#return-recent-call}
 
 Recent-caller lookup uses the number presented by the incoming call and PBX call history to find internal contacts that recently called that number. Answered and missed outbound calls can qualify. The target must be on the published extension allowlist and outside the recent-caller exclusions. The direct-extension toggle can remain off.

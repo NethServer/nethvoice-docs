@@ -86,6 +86,22 @@ Per gli agenti appena configurati, i valori predefiniti sono:
 
 Pubblica le autorizzazioni dell’agente. Le nuove code e i nuovi interni restano indisponibili finché non vengono selezionati e pubblicati. L’agente chiede al chiamante di confermare la destinazione prima di avviare il trasferimento. In **Monitoraggio** il trasferimento risulta riuscito dopo la conferma del passaggio al PBX. Gli IVR possono essere usati come destinazioni native di fallback.
 
+### Consultazione prima del trasferimento {#transfer-consultation}
+
+Se attivi la consultazione sia via **chat** sia via **telefono**, l’agente mette in attesa il chiamante e invia un invito privato al collega. Il limite complessivo della consultazione è di 60 secondi, anche quando si cambia canale.
+
+| Stato del collega | Comportamento dell’agente |
+| --- | --- |
+| Online con interno libero | Attende 20 secondi dall’invio dell’invito. Se non riceve alcuna risposta e l’interno è ancora libero e online, chiude la chat e chiama il collega. |
+| Occupato o con telefono che squilla | Usa solo la chat. Lo stesso vale se l’interno risulta occupato allo scadere dei 20 secondi. |
+| Non disturbare (DND) | Invia l’invito in chat e non fa squillare il telefono. |
+| Offline, non disponibile o con stato impostato su Segreteria | Tenta la consultazione in chat senza chiamare l’interno. |
+| Senza permesso di usare la chat | Chiama direttamente il collega solo se è online e l’interno è libero. |
+
+Qualsiasi risposta in chat interrompe il passaggio automatico al telefono, anche una richiesta di chiarimento. Se il collega accetta, l’agente lo chiama per collegarlo al chiamante. Se accetta mentre non è disponibile, deve tornare disponibile e confermare di nuovo entro il tempo residuo.
+
+Un rifiuto esplicito conclude la consultazione. Se il collega lascia un messaggio, l’agente lo riferisce al chiamante. Se dopo 20 secondi di silenzio in chat parte la chiamata di consultazione, il telefono squilla per un massimo di 20 secondi. In caso di mancata risposta o errore telefonico, l’agente non riapre la chat.
+
 ### Richiamare un contatto recente {#return-recent-call}
 
 La ricerca usa il numero presentato dalla chiamata in ingresso e lo storico PBX per trovare i contatti interni che hanno chiamato quel numero di recente. Sono considerate sia le chiamate in uscita risposte sia quelle senza risposta. Il destinatario deve essere tra gli interni autorizzati nella configurazione pubblicata e fuori dall’elenco delle esclusioni per i chiamanti recenti. L’opzione per la composizione diretta degli interni può rimanere disattivata.
