@@ -226,7 +226,7 @@ Utilizza il menu Annunci per caricare o registrare nuovi annunci. Puoi anche asc
 
 #### Genera da testo {#generate-from-text}
 
-Con l'autorizzazione **Text to Speech** puoi creare un annuncio o un messaggio della casella vocale scrivendone il testo, invece di registrare o caricare un file audio:
+Con l'autorizzazione **Sintesi vocale** puoi creare un annuncio o un messaggio della casella vocale scrivendone il testo, invece di registrare o caricare un file audio:
 
 1. Scegli **Genera da testo** da **Nuovo annuncio** in Annunci, oppure da **Crea messaggio** in **Impostazioni > Casella vocale**.
 2. Scrivi il testo, fino a 1.000 caratteri, poi scegli la lingua e la voce.

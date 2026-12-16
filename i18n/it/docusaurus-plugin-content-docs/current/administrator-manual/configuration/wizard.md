@@ -282,7 +282,7 @@ Tutti i percorsi in uscita configurati in NethVoice vengono visualizzati e puoi 
 ##### NethVoice CTI
 
 - `NethVoice CTI`: Abilita tutte le autorizzazioni sottostanti attivando le seguenti funzionalità su NethVoice CTI.
-- `Text to Speech`: Permette all'utente di [generare annunci e messaggi della casella vocale a partire da un testo](../../user-manual/nethcti/other.md#generate-from-text). Disabilitato per impostazione predefinita. Richiede la chiave API di Deepgram nella pagina **Integrazioni** di NethVoice e ogni generazione consuma crediti Deepgram. Per contenere i costi, imposta un limite mensile di caratteri per l'intero centralino e per ogni utente in **Integrazioni** > **AI**.
+- `Sintesi vocale`: Permette all'utente di [generare annunci e messaggi della casella vocale a partire da un testo](../../user-manual/nethcti/other.md#generate-from-text). Disabilitato per impostazione predefinita. Richiede la chiave API di Deepgram, impostata nella pagina **Integrazioni** del modulo NethVoice nell'amministrazione di NethServer 8, e ogni generazione consuma crediti Deepgram. Per contenere i costi, imposta un limite mensile di caratteri per l'intero centralino e per ogni utente nella pagina **Integrazioni** > **AI** dell'amministrazione di NethVoice.
 
 ##### Rubrica
 
