@@ -23,8 +23,9 @@ keep working as before.
 
 :::
 
-This page covers NethVoice only. For the server itself, see the
-[NethServer 8 documentation](https://docs.nethserver.org/projects/ns8/).
+This page covers NethVoice only. For the server itself, see
+[Post-quantum cryptography](https://docs.nethserver.org/docs/administrator-manual/configuration/post_quantum)
+in the NethServer 8 documentation.
 
 ## What matters now {#what-matters-now}
 

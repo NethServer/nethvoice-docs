@@ -23,8 +23,9 @@ dispositivi vecchi continuano a funzionare come prima.
 
 :::
 
-Questa pagina riguarda solo NethVoice. Per il server, vedi la
-[documentazione di NethServer 8](https://docs.nethserver.org/projects/ns8/).
+Questa pagina riguarda solo NethVoice. Per il server, vedi
+[Crittografia post-quantistica](https://docs.nethserver.org/it/docs/administrator-manual/configuration/post_quantum)
+nella documentazione di NethServer 8.
 
 ## Cosa conta oggi {#what-matters-now}
 
