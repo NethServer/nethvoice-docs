@@ -46,22 +46,21 @@ Encryption does two jobs:
 | What | Post-quantum protection | What to do |
 |---|---|---|
 | Web pages: administration, NethVoice CTI, phone setup, browser phones (port 443) | Yes, if the browser or the phone supports it. Current browsers do | Nothing |
-| Phones, gateways and the mobile app using encrypted SIP (SIP over TLS, [SIPS port](nethvoice_proxy.md#sip-ports) `5061` by default) | Yes, if the device supports it | [Update NethVoice Proxy](#update-proxy) |
-| Trunks using encrypted SIP | Yes, if the provider supports it | [Update NethVoice Proxy](#update-proxy) |
-| Call audio of phones (SRTP) | Yes, if the phones and, for external calls, the trunk provider support it. The audio key travels inside encrypted SIP. Between NethVoice Proxy and NethVoice the audio is not encrypted: if they run on different servers, it is protected by the cluster network (VPN) | Use encrypted SIP and encrypted audio on phones and trunks |
+| Phones, gateways and the mobile app using encrypted SIP (SIP over TLS, [SIPS port](nethvoice_proxy.md#sip-ports) `5061` by default) | Not yet | Coming soon: see [Phones and encrypted SIP](#update-proxy) |
+| Trunks using encrypted SIP | Not yet | Coming soon: see [Phones and encrypted SIP](#update-proxy) |
+| Call audio of phones (SRTP) | Not yet: the audio key travels inside encrypted SIP, which gets it soon. Between NethVoice Proxy and NethVoice the audio is not encrypted: if they run on different servers, it is protected by the cluster network (VPN) | Coming soon. Meanwhile, use encrypted SIP and encrypted audio on phones and trunks |
 | Call audio and video in the browser (WebRTC) | Not yet: browsers and NethVoice must first support it | Nothing for now |
 | Call recordings downloaded over SFTP | Yes, if the SFTP client supports it. Recent OpenSSH clients do | Nothing |
 | Phonebook read by phones (LDAPS) | Yes, if the phone supports it | Nothing |
-| Connections to AI services, like OpenAI and xAI | Yes, if the service supports it. Voice agents connect over encrypted SIP through NethVoice Proxy, like trunks | For voice agents, [update NethVoice Proxy](#update-proxy) |
+| Connections to AI services, like OpenAI and xAI | Yes, if the service supports it. Voice agents connect over encrypted SIP through NethVoice Proxy, like trunks: coming soon | Nothing for now |
 | User domain or NethVoice Proxy on another server of the cluster | Not yet: the cluster network (VPN) needs an extra key, which NethServer 8 does not provide yet | Nothing for now |
 
 ## Phones and encrypted SIP {#update-proxy}
 
-All phones reach NethVoice through [NethVoice Proxy](nethvoice_proxy.md). Its
-release 1.8.2 and later support post-quantum encryption for phones, trunks and
-voice agents that use encrypted SIP. To get it, update NethVoice Proxy to 1.8.2
-or later from the **Software Center**. You do not need to change anything on
-phones or trunks.
+All phones reach NethVoice through [NethVoice Proxy](nethvoice_proxy.md).
+Post-quantum encryption for phones, trunks and voice agents that use encrypted
+SIP is coming soon, with a new release of NethVoice Proxy. You will not need to
+change anything on phones or trunks.
 
 A phone uses post-quantum encryption only if its firmware supports it. Many
 phones do not support it yet: they keep working with classic encryption, as
@@ -86,13 +85,6 @@ NethVoice.
 
 ```bash
 openssl s_client -connect voice.example.com:443 -groups X25519MLKEM768 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'
-```
-
-**Encrypted SIP** (port 5061): replace `proxy.example.com` with the host name
-of NethVoice Proxy, and `5061` with its SIPS port, if you changed it.
-
-```bash
-openssl s_client -connect proxy.example.com:5061 -groups X25519MLKEM768 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'
 ```
 
 ## Post-quantum certificates {#post-quantum-certificates}
