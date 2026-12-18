@@ -20,10 +20,13 @@ NethLink is available for download from the official website: [nethserver.github
 
 - **Windows**: Windows 10 or later
 - **macOS**: macOS 13 (Ventura) or later
-- **Linux**: a distribution still supported by its maker, for example a current Ubuntu LTS (AppImage)
+- **Linux**: a distribution still supported by its maker, for example a current Ubuntu LTS (AppImage). Linux is not officially supported.
 
 :::note
-macOS 13 is required from NethLink 1.8.0. On a Mac with an older macOS, NethLink 1.7 keeps working but newer versions are not offered: update macOS to get them.
+macOS 13 is required from NethLink 1.8.0. On a Mac with an older macOS:
+
+- NethLink 1.7 keeps working and does not offer the newer versions: update macOS to get them.
+- An older NethLink, or a new download from NethVoice CTI, gives NethLink 1.8.0, which does not start. Install NethLink 1.7.0 instead: download the `.dmg` for your Mac (`arm64` for Apple silicon, `x64` for Intel) from the [NethLink 1.7.0 release page](https://github.com/NethServer/nethlink/releases/tag/v1.7.0).
 :::
 
 ## Installation Steps by Operating System {#installation-steps-by-operating-system}
@@ -45,6 +48,8 @@ macOS 13 is required from NethLink 1.8.0. On a Mac with an older macOS, NethLink
 ### Linux {#linux}
 
 1. Download the `.AppImage` file
-2. Make it executable: `chmod +x NethLink-*.AppImage`
+2. Make it executable: `chmod +x nethlink-*.AppImage`
 3. Run the application or integrate it into your application menu
+
+In a Wayland session NethLink runs through XWayland.
 
