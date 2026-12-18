@@ -23,3 +23,4 @@ This section covers:
 - [**Call forwarding**](./call_forwarding.md) - Profile routing permissions and upgrade checks
 - [**Queues alarm configuration**](./queue_alarm.md) - Configuration of queues alarm in NethVoice CTI Queues Manager
 - [**Softphone codecs**](./softphone_codecs.md) - Codec list of the web client, NethLink and mobile app devices of an instance
+- [**Post-quantum cryptography**](./post_quantum.md) - Where NethVoice uses the post-quantum key exchange and how to check it

@@ -23,3 +23,4 @@ Questa sezione copre:
 - [**Inoltro di chiamata**](./call_forwarding.md) - Permessi di instradamento dei profili e verifiche per l’aggiornamento
 - [**Configurazione allarmi code**](./queue_alarm.md) - Configurazione allarmi in NethVoice CTI Gestore Code
 - [**Codec dei softphone**](./softphone_codecs.md) - Elenco dei codec dei dispositivi client web, NethLink e app mobile di un'istanza
+- [**Crittografia post-quantum**](./post_quantum.md) - Dove NethVoice usa lo scambio di chiavi post-quantum e come verificarlo
