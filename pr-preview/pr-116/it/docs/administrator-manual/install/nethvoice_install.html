@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-116/it/assets/css/styles.74857691.css">
-<script src="/pr-preview/pr-116/it/assets/js/runtime~main.3f05e0d4.js" defer="defer"></script>
+<script src="/pr-preview/pr-116/it/assets/js/runtime~main.709c96e3.js" defer="defer"></script>
 <script src="/pr-preview/pr-116/it/assets/js/main.77e5f80e.js" defer="defer"></script>
 </head>
 <body>
@@ -29,14 +29,29 @@
 </ol>
 <p>Per i limiti dell&#x27;applicazione <strong>Nethvoice</strong> fare riferimento a <a class="" href="/pr-preview/pr-116/it/docs/administrator-manual/install#nethvoice-limits">Limiti di scalabilità NethVoice</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recordings-storage">Storage delle registrazioni<a href="#recordings-storage" class="hash-link" aria-label="Link diretto a Storage delle registrazioni" title="Link diretto a Storage delle registrazioni" translate="no">​</a></h3>
-<p>Le registrazioni delle chiamate possono essere salvate su un disco aggiuntivo del nodo, di solito più capiente del disco predefinito. Se il nodo ha un disco aggiuntivo, durante l&#x27;installazione il Software Center chiede dove salvare i dati di NethVoice. La scelta riguarda il volume <code>spool</code>, che contiene:</p>
+<p>Le registrazioni delle chiamate possono essere salvate su un disco aggiuntivo del nodo, di solito più capiente del disco predefinito. Questa funzionalità è disponibile da NethVoice 1.8.8. Se il nodo ha un disco aggiuntivo, durante l&#x27;installazione il Software Center chiede dove salvare i dati di NethVoice. La scelta riguarda il volume <code>spool</code>, che contiene:</p>
 <ul>
 <li class="">le registrazioni delle chiamate</li>
 <li class="">i messaggi della segreteria telefonica</li>
 <li class="">altri file del centralino, come i file delle chiamate in uscita e i file temporanei</li>
 </ul>
-<p>Tutti gli altri dati di NethVoice, come i database e la configurazione, restano sul disco predefinito. La stessa scelta viene proposta quando NethVoice viene ripristinato da un backup, oppure clonato o spostato su un altro nodo. Dopo l&#x27;installazione, il disco può essere cambiato solo dalla riga di comando del nodo: consulta <a href="https://docs.nethserver.org/it/docs/tutorial/disk_usage#move-volume" target="_blank" rel="noopener noreferrer" class="">Spostare i dati di un named volume su un altro disco</a> nella documentazione di NethServer 8.</p>
-<p>La scheda <strong>Storage delle registrazioni</strong> nella pagina <strong>Stato</strong> di NethVoice mostra il disco che contiene il volume <code>spool</code> e il suo spazio libero.</p>
+<p>Tutti gli altri dati di NethVoice, come i database e la configurazione, restano sul disco predefinito. La stessa scelta viene proposta quando NethVoice viene ripristinato da un backup, oppure clonato o spostato su un altro nodo. Dopo l&#x27;installazione, il disco può essere cambiato solo dalla riga di comando del nodo, con il core di NethServer 8 3.26.0 o successivo. Lo spostamento avviene in due passaggi. Ad esempio, per spostare il volume <code>spool</code> di <code>nethvoice1</code> sul disco montato in <code>/mnt/disk00</code>:</p>
+<ol>
+<li class="">
+<p>Copia i dati mentre NethVoice è in esecuzione. La prima copia può richiedere molto tempo, e puoi eseguire di nuovo il comando per copiare solo le ultime modifiche:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">volumectl move-volume spool --for nethvoice1 --target /mnt/disk00 --sync</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Completa lo spostamento. Il comando arresta per poco tempo tutti i servizi di NethVoice, copia le ultime modifiche e avvia di nuovo NethVoice:</p>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">volumectl move-volume spool --for nethvoice1 --target /mnt/disk00</span><br></div></code></pre></div></div>
+</li>
+</ol>
+<p>Esegui <code>volumectl list-base-paths</code> per elencare i dischi che puoi usare come destinazione. Per tutti i dettagli, consulta <a href="https://docs.nethserver.org/it/docs/tutorial/disk_usage#move-volume" target="_blank" rel="noopener noreferrer" class="">Spostare i dati di un named volume su un altro disco</a> nella documentazione di NethServer 8.</p>
+<p>La scheda <strong>Storage delle registrazioni</strong> nella pagina <strong>Stato</strong> di NethVoice mostra il disco che contiene il volume <code>spool</code> e il suo spazio libero. La scheda può mostrare un errore:</p>
+<ul>
+<li class=""><em>Il disco che contiene le registrazioni non è disponibile. Verifica che sia montato.</em>: il disco aggiuntivo non è montato. Montalo, poi riavvia NethVoice.</li>
+<li class=""><em>Il disco che contiene le registrazioni è stato montato dopo l&#x27;avvio di NethVoice. Riavvia l&#x27;applicazione.</em>: NethVoice scrive ancora sul disco predefinito, sotto il punto di mount del disco aggiuntivo. Riavvia NethVoice, in modo che usi il disco aggiuntivo.</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="setup-wizard">Procedura guidata di configurazione iniziale<a href="#setup-wizard" class="hash-link" aria-label="Link diretto a Procedura guidata di configurazione iniziale" title="Link diretto a Procedura guidata di configurazione iniziale" translate="no">​</a></h2>
 <p>Apri l&#x27;applicazione NethVoice dalla pagina <strong>Applicazioni</strong> oppure dal <strong>Menu Applicazioni</strong> (icona a 9 punti in alto a destra, oppure premi <strong>Ctrl + Shift + A</strong>) in NethServer 8. Apparirà una procedura guidata di configurazione iniziale che ti guiderà attraverso:</p>
 <ul>
