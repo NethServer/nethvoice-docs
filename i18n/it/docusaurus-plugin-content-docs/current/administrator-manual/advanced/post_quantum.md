@@ -46,21 +46,22 @@ La cifratura fa due lavori:
 | Cosa | Protezione post-quantum | Cosa fare |
 |---|---|---|
 | Pagine web: amministrazione, NethVoice CTI, configurazione dei telefoni, telefoni nel browser (porta 443) | Sì, se la supporta il browser o il telefono. I browser attuali la supportano | Niente |
-| Telefoni, gateway e app mobile con SIP cifrato (SIP over TLS, [porta SIPS](nethvoice_proxy.md#sip-ports) `5061` di default) | Non ancora | In arrivo: vedi [Telefoni e SIP cifrato](#update-proxy) |
-| Trunk con SIP cifrato | Non ancora | In arrivo: vedi [Telefoni e SIP cifrato](#update-proxy) |
-| Audio delle chiamate dei telefoni (SRTP) | Non ancora: la chiave dell'audio viaggia dentro il SIP cifrato, che la riceverà a breve. Tra NethVoice Proxy e NethVoice l'audio non è cifrato: se sono su server diversi, lo protegge la rete del cluster (VPN) | In arrivo. Nel frattempo, usa SIP cifrato e audio cifrato su telefoni e trunk |
+| Telefoni, gateway e app mobile con SIP cifrato (SIP over TLS, [porta SIPS](nethvoice_proxy.md#sip-ports) `5061` di default) | Sì, se il dispositivo la supporta | [Aggiorna NethVoice Proxy](#update-proxy) |
+| Trunk con SIP cifrato | Sì, se il provider la supporta | [Aggiorna NethVoice Proxy](#update-proxy) |
+| Audio delle chiamate dei telefoni (SRTP) | Sì, se la supportano i telefoni e, per le chiamate esterne, il provider del trunk. La chiave dell'audio viaggia dentro il SIP cifrato. Tra NethVoice Proxy e NethVoice l'audio non è cifrato: se sono su server diversi, lo protegge la rete del cluster (VPN) | Usa SIP cifrato e audio cifrato su telefoni e trunk |
 | Audio e video delle chiamate nel browser (WebRTC) | Non ancora: prima devono supportarla i browser e NethVoice | Niente per ora |
 | Registrazioni delle chiamate scaricate via SFTP | Sì, se la supporta il client SFTP. I client OpenSSH recenti la supportano | Niente |
 | Rubrica letta dai telefoni (LDAPS) | Sì, se il telefono la supporta | Niente |
-| Connessioni ai servizi di intelligenza artificiale, come OpenAI e xAI | Sì, se il servizio la supporta. Gli agenti vocali si collegano con SIP cifrato tramite NethVoice Proxy, come i trunk: in arrivo | Niente per ora |
+| Connessioni ai servizi di intelligenza artificiale, come OpenAI e xAI | Sì, se il servizio la supporta. Gli agenti vocali si collegano con SIP cifrato tramite NethVoice Proxy, come i trunk | Per gli agenti vocali, [aggiorna NethVoice Proxy](#update-proxy) |
 | Dominio utenti o NethVoice Proxy su un altro server del cluster | Non ancora: la rete del cluster (VPN) richiede una chiave aggiuntiva, che NethServer 8 non fornisce ancora | Niente per ora |
 
 ## Telefoni e SIP cifrato {#update-proxy}
 
 Tutti i telefoni raggiungono NethVoice tramite
-[NethVoice Proxy](nethvoice_proxy.md). La cifratura post-quantum per telefoni,
-trunk e agenti vocali che usano SIP cifrato è in arrivo, con una nuova release
-di NethVoice Proxy. Non servirà cambiare nulla su telefoni e trunk.
+[NethVoice Proxy](nethvoice_proxy.md). Dalla release 1.8.2 supporta la
+cifratura post-quantum per telefoni, trunk e agenti vocali che usano SIP
+cifrato. Per averla, aggiorna NethVoice Proxy alla 1.8.2 o successiva dal
+**Software Center**. Non serve cambiare nulla su telefoni e trunk.
 
 Un telefono usa la cifratura post-quantum solo se il suo firmware la supporta.
 Molti telefoni non la supportano ancora: continuano a funzionare con la
@@ -86,6 +87,13 @@ NethVoice.
 
 ```bash
 openssl s_client -connect voice.example.com:443 -groups X25519MLKEM768 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'
+```
+
+**SIP cifrato** (porta 5061): sostituisci `proxy.example.com` con il nome host
+di NethVoice Proxy, e `5061` con la sua porta SIPS, se l'hai cambiata.
+
+```bash
+openssl s_client -connect proxy.example.com:5061 -groups X25519MLKEM768 </dev/null 2>&1 | grep 'Negotiated TLS1.3 group'
 ```
 
 ## Certificati post-quantum {#post-quantum-certificates}
