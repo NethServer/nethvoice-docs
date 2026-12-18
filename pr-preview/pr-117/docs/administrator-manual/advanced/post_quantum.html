@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-117/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-117/assets/js/runtime~main.c42ad267.js" defer="defer"></script>
+<script src="/pr-preview/pr-117/assets/js/runtime~main.c2ef7425.js" defer="defer"></script>
 <script src="/pr-preview/pr-117/assets/js/main.c1356603.js" defer="defer"></script>
 </head>
 <body>
@@ -28,8 +28,8 @@ keep working as before.</p>
 <li class="">Use encrypted SIP (SIP over TLS) on phones and trunks where you can.</li>
 <li class="">Keep phone firmware up to date.</li>
 </ul></div></div>
-<p>This page covers NethVoice only. For the server itself, see the post-quantum
-page of the <a href="https://docs.nethserver.org/projects/ns8/" target="_blank" rel="noopener noreferrer" class="">NethServer 8 documentation</a>.</p>
+<p>This page covers NethVoice only. For the server itself, see the
+<a href="https://docs.nethserver.org/projects/ns8/" target="_blank" rel="noopener noreferrer" class="">NethServer 8 documentation</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-matters-now">What matters now<a href="#what-matters-now" class="hash-link" aria-label="Direct link to What matters now" title="Direct link to What matters now" translate="no">​</a></h2>
 <p>Encryption does two jobs:</p>
 <ul>
@@ -44,12 +44,13 @@ recorded traffic is not at risk. Post-quantum certificates are not available
 yet.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="status">What is protected<a href="#status" class="hash-link" aria-label="Direct link to What is protected" title="Direct link to What is protected" translate="no">​</a></h2>
-<table><thead><tr><th>What</th><th>Post-quantum protection</th><th>What to do</th></tr></thead><tbody><tr><td>Web pages: administration, NethVoice CTI, phone setup, browser phones (port 443)</td><td>Yes</td><td>Nothing</td></tr><tr><td>Phones, gateways and the mobile app using encrypted SIP (SIP over TLS, <a class="" href="/pr-preview/pr-117/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports">SIPS port</a> <code>5061</code> by default)</td><td>Yes, if the device supports it</td><td><a href="#update-proxy" class="">Update NethVoice Proxy</a></td></tr><tr><td>Trunks using encrypted SIP</td><td>Yes, if the provider supports it</td><td><a href="#update-proxy" class="">Update NethVoice Proxy</a></td></tr><tr><td>Call audio of phones (SRTP)</td><td>Yes, if the phones and, for external calls, the trunk provider support it. The audio key travels inside encrypted SIP</td><td>Use encrypted SIP and encrypted audio on phones and trunks</td></tr><tr><td>Call audio and video in the browser (WebRTC)</td><td>Not yet: browsers and NethVoice must first support it</td><td>Nothing for now</td></tr><tr><td>Call recordings downloaded over SFTP</td><td>Yes</td><td>Nothing</td></tr><tr><td>Phonebook read by phones (LDAPS)</td><td>Yes, if the phone supports it</td><td>Nothing</td></tr><tr><td>Connections to AI services, like OpenAI and xAI</td><td>Yes, if the service supports it</td><td>Nothing</td></tr><tr><td>User domain or NethVoice Proxy on another server of the cluster</td><td>Yes, if the cluster network (VPN) has its extra key</td><td>Add the VPN key, see the NethServer 8 documentation</td></tr></tbody></table>
+<table><thead><tr><th>What</th><th>Post-quantum protection</th><th>What to do</th></tr></thead><tbody><tr><td>Web pages: administration, NethVoice CTI, phone setup, browser phones (port 443)</td><td>Yes, if the browser or the phone supports it. Current browsers do</td><td>Nothing</td></tr><tr><td>Phones, gateways and the mobile app using encrypted SIP (SIP over TLS, <a class="" href="/pr-preview/pr-117/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports">SIPS port</a> <code>5061</code> by default)</td><td>Yes, if the device supports it</td><td><a href="#update-proxy" class="">Update NethVoice Proxy</a></td></tr><tr><td>Trunks using encrypted SIP</td><td>Yes, if the provider supports it</td><td><a href="#update-proxy" class="">Update NethVoice Proxy</a></td></tr><tr><td>Call audio of phones (SRTP)</td><td>Yes, if the phones and, for external calls, the trunk provider support it. The audio key travels inside encrypted SIP. Between NethVoice Proxy and NethVoice the audio is not encrypted: if they run on different servers, it is protected by the cluster network (VPN)</td><td>Use encrypted SIP and encrypted audio on phones and trunks</td></tr><tr><td>Call audio and video in the browser (WebRTC)</td><td>Not yet: browsers and NethVoice must first support it</td><td>Nothing for now</td></tr><tr><td>Call recordings downloaded over SFTP</td><td>Yes, if the SFTP client supports it. Recent OpenSSH clients do</td><td>Nothing</td></tr><tr><td>Phonebook read by phones (LDAPS)</td><td>Yes, if the phone supports it</td><td>Nothing</td></tr><tr><td>Connections to AI services, like OpenAI and xAI</td><td>Yes, if the service supports it. Voice agents connect over encrypted SIP through NethVoice Proxy, like trunks</td><td>For voice agents, <a href="#update-proxy" class="">update NethVoice Proxy</a></td></tr><tr><td>User domain or NethVoice Proxy on another server of the cluster</td><td>Not yet: the cluster network (VPN) needs an extra key, which NethServer 8 does not provide yet</td><td>Nothing for now</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="update-proxy">Phones and encrypted SIP<a href="#update-proxy" class="hash-link" aria-label="Direct link to Phones and encrypted SIP" title="Direct link to Phones and encrypted SIP" translate="no">​</a></h2>
 <p>All phones reach NethVoice through <a class="" href="/pr-preview/pr-117/docs/administrator-manual/advanced/nethvoice_proxy">NethVoice Proxy</a>. Its
-latest release supports post-quantum encryption for phones and trunks that use
-encrypted SIP. To get it, update NethVoice Proxy from the <strong>Software Center</strong>.
-You do not need to change anything on phones or trunks.</p>
+release 1.8.2 and later support post-quantum encryption for phones, trunks and
+voice agents that use encrypted SIP. To get it, update NethVoice Proxy to 1.8.2
+or later from the <strong>Software Center</strong>. You do not need to change anything on
+phones or trunks.</p>
 <p>A phone uses post-quantum encryption only if its firmware supports it. Many
 phones do not support it yet: they keep working with classic encryption, as
 before.</p>
@@ -59,8 +60,10 @@ secret key of the proxy certificate is ever stolen, calls recorded from these
 phones could be decrypted. Keep phone firmware up to date.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-key-exchange">Check the key exchange<a href="#check-key-exchange" class="hash-link" aria-label="Direct link to Check the key exchange" title="Direct link to Check the key exchange" translate="no">​</a></h2>
 <p>This check is for technicians. Run the commands from a computer with OpenSSL
-3.5 or later. The output must show <code>X25519MLKEM768</code>. If it shows nothing, the
-server does not use post-quantum encryption.</p>
+3.5 or later. On macOS the <code>openssl</code> command of the system is LibreSSL, which
+does not support this check: install OpenSSL 3.5, for example with Homebrew.</p>
+<p>The output must show <code>X25519MLKEM768</code>. If it shows anything else, such as
+<code>&lt;NULL&gt;</code>, or nothing at all, the server does not use post-quantum encryption.</p>
 <p><strong>Web pages</strong> (port 443): replace <code>voice.example.com</code> with the host name of
 NethVoice.</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect voice.example.com:443 -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div></code></pre></div></div>

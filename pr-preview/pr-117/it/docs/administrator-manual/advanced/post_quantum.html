@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-117/it/assets/css/styles.74857691.css">
-<script src="/pr-preview/pr-117/it/assets/js/runtime~main.2de7df88.js" defer="defer"></script>
+<script src="/pr-preview/pr-117/it/assets/js/runtime~main.a44ed682.js" defer="defer"></script>
 <script src="/pr-preview/pr-117/it/assets/js/main.4fef546b.js" defer="defer"></script>
 </head>
 <body>
@@ -28,8 +28,7 @@ dispositivi vecchi continuano a funzionare come prima.</p>
 <li class="">Usa SIP cifrato (SIP over TLS) su telefoni e trunk dove puoi.</li>
 <li class="">Tieni aggiornato il firmware dei telefoni.</li>
 </ul></div></div>
-<p>Questa pagina riguarda solo NethVoice. Per il server, vedi la pagina
-post-quantum della
+<p>Questa pagina riguarda solo NethVoice. Per il server, vedi la
 <a href="https://docs.nethserver.org/projects/ns8/" target="_blank" rel="noopener noreferrer" class="">documentazione di NethServer 8</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-matters-now">Cosa conta oggi<a href="#what-matters-now" class="hash-link" aria-label="Link diretto a Cosa conta oggi" title="Link diretto a Cosa conta oggi" translate="no">​</a></h2>
 <p>La cifratura fa due lavori:</p>
@@ -45,13 +44,13 @@ durante la chiamata, quindi il traffico registrato non è a rischio. I
 certificati post-quantum non sono ancora disponibili.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="status">Cosa è protetto<a href="#status" class="hash-link" aria-label="Link diretto a Cosa è protetto" title="Link diretto a Cosa è protetto" translate="no">​</a></h2>
-<table><thead><tr><th>Cosa</th><th>Protezione post-quantum</th><th>Cosa fare</th></tr></thead><tbody><tr><td>Pagine web: amministrazione, NethVoice CTI, configurazione dei telefoni, telefoni nel browser (porta 443)</td><td>Sì</td><td>Niente</td></tr><tr><td>Telefoni, gateway e app mobile con SIP cifrato (SIP over TLS, <a class="" href="/pr-preview/pr-117/it/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports">porta SIPS</a> <code>5061</code> di default)</td><td>Sì, se il dispositivo la supporta</td><td><a href="#update-proxy" class="">Aggiorna NethVoice Proxy</a></td></tr><tr><td>Trunk con SIP cifrato</td><td>Sì, se il provider la supporta</td><td><a href="#update-proxy" class="">Aggiorna NethVoice Proxy</a></td></tr><tr><td>Audio delle chiamate dei telefoni (SRTP)</td><td>Sì, se la supportano i telefoni e, per le chiamate esterne, il provider del trunk. La chiave dell&#x27;audio viaggia dentro il SIP cifrato</td><td>Usa SIP cifrato e audio cifrato su telefoni e trunk</td></tr><tr><td>Audio e video delle chiamate nel browser (WebRTC)</td><td>Non ancora: prima devono supportarla i browser e NethVoice</td><td>Niente per ora</td></tr><tr><td>Registrazioni delle chiamate scaricate via SFTP</td><td>Sì</td><td>Niente</td></tr><tr><td>Rubrica letta dai telefoni (LDAPS)</td><td>Sì, se il telefono la supporta</td><td>Niente</td></tr><tr><td>Connessioni ai servizi di intelligenza artificiale, come OpenAI e xAI</td><td>Sì, se il servizio la supporta</td><td>Niente</td></tr><tr><td>Dominio utenti o NethVoice Proxy su un altro server del cluster</td><td>Sì, se la rete del cluster (VPN) ha la sua chiave aggiuntiva</td><td>Aggiungi la chiave della VPN, vedi la documentazione di NethServer 8</td></tr></tbody></table>
+<table><thead><tr><th>Cosa</th><th>Protezione post-quantum</th><th>Cosa fare</th></tr></thead><tbody><tr><td>Pagine web: amministrazione, NethVoice CTI, configurazione dei telefoni, telefoni nel browser (porta 443)</td><td>Sì, se la supporta il browser o il telefono. I browser attuali la supportano</td><td>Niente</td></tr><tr><td>Telefoni, gateway e app mobile con SIP cifrato (SIP over TLS, <a class="" href="/pr-preview/pr-117/it/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports">porta SIPS</a> <code>5061</code> di default)</td><td>Sì, se il dispositivo la supporta</td><td><a href="#update-proxy" class="">Aggiorna NethVoice Proxy</a></td></tr><tr><td>Trunk con SIP cifrato</td><td>Sì, se il provider la supporta</td><td><a href="#update-proxy" class="">Aggiorna NethVoice Proxy</a></td></tr><tr><td>Audio delle chiamate dei telefoni (SRTP)</td><td>Sì, se la supportano i telefoni e, per le chiamate esterne, il provider del trunk. La chiave dell&#x27;audio viaggia dentro il SIP cifrato. Tra NethVoice Proxy e NethVoice l&#x27;audio non è cifrato: se sono su server diversi, lo protegge la rete del cluster (VPN)</td><td>Usa SIP cifrato e audio cifrato su telefoni e trunk</td></tr><tr><td>Audio e video delle chiamate nel browser (WebRTC)</td><td>Non ancora: prima devono supportarla i browser e NethVoice</td><td>Niente per ora</td></tr><tr><td>Registrazioni delle chiamate scaricate via SFTP</td><td>Sì, se la supporta il client SFTP. I client OpenSSH recenti la supportano</td><td>Niente</td></tr><tr><td>Rubrica letta dai telefoni (LDAPS)</td><td>Sì, se il telefono la supporta</td><td>Niente</td></tr><tr><td>Connessioni ai servizi di intelligenza artificiale, come OpenAI e xAI</td><td>Sì, se il servizio la supporta. Gli agenti vocali si collegano con SIP cifrato tramite NethVoice Proxy, come i trunk</td><td>Per gli agenti vocali, <a href="#update-proxy" class="">aggiorna NethVoice Proxy</a></td></tr><tr><td>Dominio utenti o NethVoice Proxy su un altro server del cluster</td><td>Non ancora: la rete del cluster (VPN) richiede una chiave aggiuntiva, che NethServer 8 non fornisce ancora</td><td>Niente per ora</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="update-proxy">Telefoni e SIP cifrato<a href="#update-proxy" class="hash-link" aria-label="Link diretto a Telefoni e SIP cifrato" title="Link diretto a Telefoni e SIP cifrato" translate="no">​</a></h2>
 <p>Tutti i telefoni raggiungono NethVoice tramite
-<a class="" href="/pr-preview/pr-117/it/docs/administrator-manual/advanced/nethvoice_proxy">NethVoice Proxy</a>. La sua ultima release supporta la
-cifratura post-quantum per telefoni e trunk che usano SIP cifrato. Per averla,
-aggiorna NethVoice Proxy dal <strong>Software Center</strong>. Non serve cambiare nulla su
-telefoni e trunk.</p>
+<a class="" href="/pr-preview/pr-117/it/docs/administrator-manual/advanced/nethvoice_proxy">NethVoice Proxy</a>. Dalla release 1.8.2 supporta la
+cifratura post-quantum per telefoni, trunk e agenti vocali che usano SIP
+cifrato. Per averla, aggiorna NethVoice Proxy alla 1.8.2 o successiva dal
+<strong>Software Center</strong>. Non serve cambiare nulla su telefoni e trunk.</p>
 <p>Un telefono usa la cifratura post-quantum solo se il suo firmware la supporta.
 Molti telefoni non la supportano ancora: continuano a funzionare con la
 cifratura classica, come prima.</p>
@@ -62,8 +61,10 @@ venisse rubata, le chiamate registrate di questi telefoni potrebbero essere
 decifrate. Tieni aggiornato il firmware dei telefoni.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-key-exchange">Verificare lo scambio di chiavi<a href="#check-key-exchange" class="hash-link" aria-label="Link diretto a Verificare lo scambio di chiavi" title="Link diretto a Verificare lo scambio di chiavi" translate="no">​</a></h2>
 <p>Questa verifica è per i tecnici. Esegui i comandi da un computer con OpenSSL
-3.5 o successivo. L&#x27;output deve mostrare <code>X25519MLKEM768</code>. Se non mostra nulla,
-il server non usa la cifratura post-quantum.</p>
+3.5 o successivo. Su macOS il comando <code>openssl</code> di sistema è LibreSSL, che non
+supporta questa verifica: installa OpenSSL 3.5, per esempio con Homebrew.</p>
+<p>L&#x27;output deve mostrare <code>X25519MLKEM768</code>. Se mostra altro, come <code>&lt;NULL&gt;</code>, o non
+mostra nulla, il server non usa la cifratura post-quantum.</p>
 <p><strong>Pagine web</strong> (porta 443): sostituisci <code>voice.example.com</code> con il nome host di
 NethVoice.</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect voice.example.com:443 -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div></code></pre></div></div>
