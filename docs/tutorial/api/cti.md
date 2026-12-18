@@ -10,7 +10,7 @@ The legacy API paths `/webrest` and `/socket.io` were removed in NethVoice 1.8.8
 New features and improvements are only available in the new API.
 
 Full API specification is available at:
-- [NethVoice CTI Server full reference](https://documenter.getpostman.com/view/15699632/TzRRC88p#41f9b8cc-bea8-4917-a293-84eaedcaed08)
+- [NethVoice CTI Server full reference](https://documenter.getpostman.com/view/15699632/TzRRC88p#41f9b8cc-bea8-4917-a293-84eaedcaed08): it shows the legacy `/webrest` paths. Call them under `/api` with `Authorization: Bearer <jwt-token>`
 - [NethVoice CTI Middleware reference](https://bump.sh/nethesis/doc/nethcti-middleware/)
 - see also [API Migration Status dashboard](/migration-status) for an overview of which endpoints have already been migrated and which are still proxied to the legacy server.
 
@@ -247,9 +247,9 @@ The legacy authentication with HMAC-SHA1 tokens (`POST /webrest/authentication/l
 Integrations and scripts that still use them must move to the new API described above, following the [migration guide](#migration-guide-legacy-to-new-method).
 :::
 
-The endpoints of the legacy CTI server that have not been migrated yet are still available through the middleware: call them on `/api` with a JWT token, for example `/api/user/me` instead of `/webrest/user/me`.
+The endpoints of the legacy CTI server that have not been migrated yet are still available through the middleware: call them on `/api` with the JWT token returned by `/api/login`, for example `/api/user/me` instead of `/webrest/user/me`.
 
-NethLink and Phone Island must be updated to their latest versions, which use the new API.
+Update NethLink to version 1.7.0 or later. Integrations that embed Phone Island need version 1.1.9 or later.
 
 ---
 
@@ -260,8 +260,7 @@ For a full overview of which endpoints have already been migrated and which are 
 To migrate from the legacy authentication to the new JWT-based method:
 
 1. **Replace login endpoint**: Change from `/webrest/authentication/login` to `/api/login`
-2. **Update token format**: Replace `username:token_hex` with `Bearer <jwt-token>`
+2. **Update the Authorization header**: Use `Authorization: Bearer <jwt-token>` instead of `Authorization: username:token`
 3. **Update WebSocket path**: Change from `/socket.io/` to `/api/ws/`
-4. **Adapt headers**: Use `Authorization: Bearer <jwt-token>` instead of `Authorization: username:token`
-5. **Handle JWT expiration**: Monitor token `expire` field and refresh as needed
-6. **Update the other paths**: Replace the `/webrest` prefix with `/api` (for example `/webrest/user/me` becomes `/api/user/me`)
+4. **Handle JWT expiration**: Monitor token `expire` field and refresh as needed
+5. **Update the other paths**: Replace the `/webrest` prefix with `/api` (for example `/webrest/user/me` becomes `/api/user/me`). This does not apply to the authentication endpoints: use `/api/login` (step 1) and `/api/logout` instead of `/webrest/authentication/login` and `/webrest/authentication/logout`
