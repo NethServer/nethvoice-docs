@@ -23,8 +23,6 @@ sidebar_position: 5
 - `Opensolution Voip`
 - `OVAL`
 - `Plink`
-- `ReteTel`
-- `ReteTel GNR`
 - `Six Comm Group`
 - `Talkho`
 - `Terrecablate`
