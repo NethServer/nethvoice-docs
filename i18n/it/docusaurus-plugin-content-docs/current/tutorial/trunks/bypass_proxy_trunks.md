@@ -64,28 +64,31 @@ Usare con attenzione!
 
 Il bypass si configura nelle impostazioni dell'applicazione NethVoice Proxy in esecuzione sullo stesso nodo di NethVoice:
 
-1. Aprire la pagina **Settings** dell'applicazione NethVoice Proxy e selezionare la scheda **Advanced**.
-2. Sotto **Proxy bypass**, fare clic su **Add IP address**.
-3. Inserire l'indirizzo IP del dispositivo, per esempio `192.168.1.245`.
+1. Aprire la pagina **Impostazioni** dell'applicazione NethVoice Proxy e selezionare la scheda **Avanzato**.
+2. Sotto **Bypass del proxy**, fare clic su **Aggiungi indirizzo IP**.
+3. Inserire l'indirizzo IPv4 del dispositivo, per esempio `192.168.1.245`.
 4. Selezionare l'istanza NethVoice che riceve le sue chiamate. Sono elencate solo le istanze in esecuzione sul nodo del proxy.
-5. Fare clic su **Save**.
+5. Fare clic su **Salva**.
 
-Se la lista **Proxy bypass** non è presente, aggiornare l'applicazione NethVoice Proxy.
+La lista **Bypass del proxy** è disponibile da NethVoice Proxy 1.8.2. Se non è presente, aggiornare l'applicazione NethVoice Proxy.
 
 Per ogni indirizzo il proxy crea da solo le regole del firewall:
 
 - Il traffico SIP su UDP inviato dal dispositivo alla porta SIP del proxy viene rediretto all'istanza NethVoice. La regola ha la precedenza su quelle delle [reti locali](/docs/administrator-manual/advanced/nethvoice_proxy#local-networks), quindi il bypass vale anche per un dispositivo dentro una rete locale.
 - La porta SIP dell'istanza NethVoice viene aperta per il dispositivo. Senza questa apertura le chiamate in ingresso vengono chiuse dopo circa 30 secondi.
-- Le regole seguono la [porta SIP](/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports) del proxy e vengono rimosse quando l'indirizzo viene tolto dalla lista.
+- Le regole seguono la [porta SIP](/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports) del proxy e la porta SIP dell'istanza NethVoice, e vengono rimosse quando l'indirizzo viene tolto dalla lista.
+- Se l'istanza NethVoice viene rimossa o non è più sul nodo del proxy, le sue voci vengono tolte dalla lista insieme alle loro regole.
 
-Lato NethVoice, configurare il trunk del dispositivo come descritto in [Trunk con registrazione](#trunks-with-registration): nessun **Outbound proxy** e il suffisso `Custom-` nel nome del trunk.
+Lato NethVoice, con o senza registrazione, rimuovere l'**Outbound proxy** dal trunk del dispositivo e aggiungere il suffisso `Custom-` al suo nome, come spiegato in [Trunk con registrazione](#trunks-with-registration).
 
 ### Limitazioni e prerequisiti {#proxy-bypass-limitations}
 
 - Il bypass riguarda solo il SIP su UDP.
+- Ogni voce è un singolo indirizzo IPv4: reti e indirizzi IPv6 non sono accettati. Gli indirizzi di loopback, link-local, multicast e riservati sono rifiutati, e un indirizzo può comparire una sola volta.
+- Usare il bypass solo per dispositivi della rete locale, come un gateway nella stessa sede.
 - L'istanza NethVoice deve essere in esecuzione sullo stesso nodo del proxy.
 - Un dispositivo che sta già inviando traffico SIP al proxy continua a raggiungerlo finché non resta in silenzio per circa due minuti. Per applicare subito una modifica, fermare il dispositivo per quel tempo oppure riavviare il nodo.
-- I settaggi NAT di FreePBX devono essere aggiornati: impostare l'IP pubblico, i network locali e includere la rete di NethServer tra le local nets. Vedi la [guida alla risoluzione dei problemi audio](../troubleshooting/audio_problems.md#nat-settings).
+- I settaggi NAT di FreePBX devono essere aggiornati: impostare l'IP pubblico e le reti locali, come spiegato nella [guida alla risoluzione dei problemi audio](../troubleshooting/audio_problems.md#nat-settings). Le reti locali devono includere la rete del cluster di NethServer 8, da cui il proxy raggiunge NethVoice (`10.5.4.0/24` di default): altrimenti le chiamate che passano dal proxy non hanno audio.
 - In alternativa al bypass, la porta SIP del proxy può essere spostata (per esempio su 5070) per lasciare libera la 5060: vedi [Porte SIP](/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports). Telefoni, gateway e app mobile con provisioning di NethVoice seguono le nuove porte.
 
 ### Verifica {#proxy-bypass-verification}
@@ -102,7 +105,7 @@ Per ogni indirizzo sono elencate due regole con `priority="-10"`: una con `forwa
 
 Le versioni precedenti di questa pagina aggiungevano il port forward con comandi `firewall-cmd`. Quelle regole non sono gestite dal proxy: non seguono le sue porte SIP, vengono ignorate quando il dispositivo appartiene a una rete locale del proxy e non aprono la porta SIP di NethVoice.
 
-Prima di aggiungere un dispositivo alla lista **Proxy bypass**, rimuovere le regole aggiunte a mano per quel dispositivo. Elencarle, poi rimuoverle una alla volta passando il testo così come viene stampato:
+Prima di aggiungere un dispositivo alla lista **Bypass del proxy**, rimuovere le regole aggiunte a mano per quel dispositivo. Elencarle, poi rimuoverle una alla volta passando il testo così come viene stampato:
 
 ```bash
 firewall-cmd --list-rich-rules

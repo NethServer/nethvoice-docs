@@ -169,7 +169,7 @@ api-cli run module/nethvoice-proxy1/configure-module --data \
 
 Some local gateways and trunks do not work through the proxy. The **Proxy bypass** list, in the **Advanced** tab of the proxy settings, sends the SIP traffic of a device directly to a NethVoice instance running on the same node as the proxy.
 
-Each item has the IP address of the device and the NethVoice instance that receives its calls. The proxy creates the firewall rules when the settings are saved and removes them when the item is removed.
+Each item has the IPv4 address of the device and the NethVoice instance that receives its calls. The proxy creates the firewall rules when the settings are saved and removes them when the item is removed. The list is available from NethVoice Proxy 1.8.2.
 
 Use it only when the trunk or the device cannot be adjusted: see [Bypass proxy for unsupported trunks](/docs/tutorial/trunks/bypass_proxy_trunks#proxy-bypass) for the procedure and its limitations.
 
@@ -229,7 +229,7 @@ To declare additional subnets:
 2. In **Local networks**, write one subnet per line in CIDR notation, for example `192.168.5.0/24`.
 3. Click **Save**.
 
-The field is enabled only when the **Public IP address** is set and differs from the address of the interface. The network of the interface is always part of the list: if it is removed, it is added again when the settings are saved.
+The field is shown only when the **Public IP address** is set and differs from the address of the interface. Otherwise the tab shows the notice **Local networks are not used**. The network of the interface is always part of the list: if it is removed, it is added again when the settings are saved.
 
 The same can be done from the command line (in this example the additional subnet is `192.168.5.0/24`; replace `nethvoice-proxy1` with the instance name and preserve the current values of `fqdn`, `addresses`, and `public_address`):
 
