@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-114/it/assets/css/styles.74857691.css">
-<script src="/pr-preview/pr-114/it/assets/js/runtime~main.dd1e581f.js" defer="defer"></script>
+<script src="/pr-preview/pr-114/it/assets/js/runtime~main.67999821.js" defer="defer"></script>
 <script src="/pr-preview/pr-114/it/assets/js/main.fd65ddcb.js" defer="defer"></script>
 </head>
 <body>
@@ -23,12 +23,12 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="set-the-softphone-codecs">Impostare i codec dei softphone<a href="#set-the-softphone-codecs" class="hash-link" aria-label="Link diretto a Impostare i codec dei softphone" title="Link diretto a Impostare i codec dei softphone" translate="no">​</a></h2>
 <p>L&#x27;interfaccia utente non ha un&#x27;impostazione per questa funzione. Esegui il comando seguente sul nodo dell&#x27;istanza NethVoice (sostituisci <code>nethvoice1</code> con il nome dell&#x27;istanza):</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">api-cli run module/nethvoice1/set-softphone-codecs --data &#x27;{&quot;softphone_codecs&quot;: &quot;alaw,h264,vp8&quot;}&#x27;</span><br></div></code></pre></div></div>
-<p>Scrivi i codec separati da virgole, in minuscolo, in ordine di preferenza:</p>
+<p>Scrivi i codec separati da virgole, senza spazi, in minuscolo, in ordine di preferenza:</p>
 <ul>
 <li class="">audio: <code>opus</code>, <code>g722</code>, <code>ulaw</code>, <code>alaw</code>;</li>
 <li class="">video: <code>h264</code>, <code>vp8</code>.</li>
 </ul>
-<p>Sono i codec supportati da client web, NethLink e app mobile. L&#x27;elenco deve contenere almeno un codec audio: un elenco senza codec audio, o con qualsiasi altro nome di codec, viene rifiutato.</p>
+<p>Sono i codec supportati da client web, NethLink e app mobile. L&#x27;elenco deve contenere almeno un codec audio: un elenco senza codec audio, o con qualsiasi altro nome di codec, viene rifiutato. L&#x27;elenco può essere lungo al massimo 64 caratteri.</p>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Un solo codec audio</div><div class="admonitionContent_BuS1"><p>Inserisci nell&#x27;elenco un solo codec audio, seguito dai codec video. All&#x27;inizio di una chiamata Asterisk usa il primo codec nell&#x27;ordine della parte che avvia la chiamata, e i softphone propongono sempre Opus per primo. Con un elenco come <code>alaw,opus,h264,vp8</code>, le chiamate avviate da un softphone usano comunque Opus.</p></div></div>
 <p>Dopo il comando:</p>
 <ul>
