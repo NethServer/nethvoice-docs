@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-109/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-109/assets/js/runtime~main.f751193e.js" defer="defer"></script>
+<script src="/pr-preview/pr-109/assets/js/runtime~main.4de7c0a1.js" defer="defer"></script>
 <script src="/pr-preview/pr-109/assets/js/main.bf214c6b.js" defer="defer"></script>
 </head>
 <body>
@@ -76,24 +76,27 @@
 <ol>
 <li class="">Open the <strong>Settings</strong> page of the NethVoice Proxy application and select the <strong>Advanced</strong> tab.</li>
 <li class="">Under <strong>Proxy bypass</strong>, click <strong>Add IP address</strong>.</li>
-<li class="">Enter the IP address of the device, for example <code>192.168.1.245</code>.</li>
+<li class="">Enter the IPv4 address of the device, for example <code>192.168.1.245</code>.</li>
 <li class="">Select the NethVoice instance that receives its calls. Only the instances running on the node of the proxy are listed.</li>
 <li class="">Click <strong>Save</strong>.</li>
 </ol>
-<p>If the <strong>Proxy bypass</strong> list is missing, update the NethVoice Proxy application.</p>
+<p>The <strong>Proxy bypass</strong> list is available from NethVoice Proxy 1.8.2. If it is missing, update the NethVoice Proxy application.</p>
 <p>For each address the proxy creates the firewall rules by itself:</p>
 <ul>
 <li class="">SIP traffic over UDP sent by the device to the SIP port of the proxy is redirected to the NethVoice instance. The rule takes precedence over the ones of the <a class="" href="/pr-preview/pr-109/docs/administrator-manual/advanced/nethvoice_proxy#local-networks">local networks</a>, so a device inside a local network is bypassed too.</li>
 <li class="">The SIP port of the NethVoice instance is opened for the device. Without it, incoming calls are closed after about 30 seconds.</li>
-<li class="">The rules follow the <a class="" href="/pr-preview/pr-109/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports">SIP port</a> of the proxy, and they are removed when the address is removed from the list.</li>
+<li class="">The rules follow the <a class="" href="/pr-preview/pr-109/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports">SIP port</a> of the proxy and the SIP port of the NethVoice instance, and they are removed when the address is removed from the list.</li>
+<li class="">If the NethVoice instance is removed or is no longer on the node of the proxy, its items are removed from the list together with their rules.</li>
 </ul>
-<p>On the NethVoice side, configure the trunk of the device as described in <a href="#trunks-with-registration" class="">Trunks with registration</a>: no <strong>Outbound proxy</strong>, and the <code>Custom-</code> suffix in the trunk name.</p>
+<p>On the NethVoice side, with or without registration, remove the <strong>Outbound proxy</strong> of the trunk of the device and add the <code>Custom-</code> suffix to its name, as explained in <a href="#trunks-with-registration" class="">Trunks with registration</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="proxy-bypass-limitations">Limitations and requirements<a href="#proxy-bypass-limitations" class="hash-link" aria-label="Direct link to Limitations and requirements" title="Direct link to Limitations and requirements" translate="no">​</a></h3>
 <ul>
 <li class="">Only SIP over UDP is bypassed.</li>
+<li class="">Each item is a single IPv4 address: networks and IPv6 addresses are not accepted. Loopback, link-local, multicast and reserved addresses are refused, and an address can be listed only once.</li>
+<li class="">Use the bypass only for devices in the local network, such as a gateway in the same office.</li>
 <li class="">The NethVoice instance must run on the same node as the proxy.</li>
 <li class="">A device that is already sending SIP traffic to the proxy keeps reaching it until it stays silent for about two minutes. To apply a change at once, stop the device for that time or restart the node.</li>
-<li class="">FreePBX NAT settings must be updated: set public IP, local networks and include the NethServer network in local nets. See the <a class="" href="/pr-preview/pr-109/docs/tutorial/troubleshooting/audio_problems#nat-settings">audio problems troubleshooting guide</a>.</li>
+<li class="">FreePBX NAT settings must be updated: set the public IP and the local networks, as explained in the <a class="" href="/pr-preview/pr-109/docs/tutorial/troubleshooting/audio_problems#nat-settings">audio problems troubleshooting guide</a>. The local networks must include the cluster network of NethServer 8, from which the proxy reaches NethVoice (<code>10.5.4.0/24</code> by default): otherwise the calls that pass through the proxy have no audio.</li>
 <li class="">As an alternative to the bypass, the proxy SIP port can be moved (for example to 5070) to leave 5060 free: see <a class="" href="/pr-preview/pr-109/docs/administrator-manual/advanced/nethvoice_proxy#sip-ports">SIP ports</a>. Phones, gateways and the mobile app provisioned by NethVoice follow the new ports.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="proxy-bypass-verification">Verification<a href="#proxy-bypass-verification" class="hash-link" aria-label="Direct link to Verification" title="Direct link to Verification" translate="no">​</a></h3>
