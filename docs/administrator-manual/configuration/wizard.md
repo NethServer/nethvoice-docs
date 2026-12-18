@@ -286,6 +286,7 @@ All configured outbound routes in NethVoice are displayed, and you can enable/di
 ##### NethVoice CTI {#nethvoice-cti}
 
 - `NethVoice CTI`: Enables all the underlying permissions by activating the following functionalities on NethVoice CTI.
+- `Text to Speech`: Allows the user to [generate announcements and voicemail messages from a text](../../user-manual/nethcti/other.md#generate-from-text). Disabled by default. It requires the Deepgram API key, set on the **Integrations** page of the NethVoice module in the NethServer 8 administration, and every generation uses Deepgram credits. In the new NethVoice administration the permission is **Generate audio messages (text-to-speech)**, in the **AI** group of the profile. To limit the cost, set the monthly limits of characters on the **Integrations** > **AI** page of the new NethVoice administration. **Monthly limit of the PBX** counts the characters of all users together. **Monthly limit per user** is a single value that applies to every user. Both limits are empty by default, which means no limit, and accept a whole number from 1 to 100,000,000. The usage restarts at the beginning of each calendar month.
 
 ##### Address Book {#address-book}
 
