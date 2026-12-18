@@ -22,6 +22,35 @@ If you want a ready-to-use NethVoice installation, please consider:
 
 For the limits of the **Nethvoice** application, please refer to [NethVoice scalability limits](/docs/administrator-manual/install#nethvoice-limits).
 
+### Call recordings storage {#recordings-storage}
+
+Call recordings can be stored on an additional disk of the node, usually bigger than the default disk. This is available from NethVoice 1.8.8. When the node has an additional disk, the Software Center asks where to store the NethVoice data during the installation. The choice applies to the `spool` volume, which holds:
+
+- call recordings
+- voicemail messages
+- other PBX files, such as outgoing call files and temporary files
+
+All other NethVoice data, such as databases and configuration, stays on the default disk. The same choice is offered when NethVoice is restored from a backup, or cloned or moved to another node. After the installation, the disk can be changed only from the command line of the node, with NethServer 8 core 3.26.0 or later. The move has two steps. For example, to move the `spool` volume of `nethvoice1` to the disk mounted on `/mnt/disk00`:
+
+1. Copy the data while NethVoice is running. The first copy can take a long time, and you can run the command again to copy only the latest changes:
+
+   ```
+   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00 --sync
+   ```
+
+2. Complete the move. The command stops all NethVoice services for a short time, copies the latest changes and starts NethVoice again:
+
+   ```
+   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00
+   ```
+
+Run `volumectl list-base-paths` to list the disks that can be used as target. For all the details, see [Move named volume data to another disk](https://docs.nethserver.org/docs/tutorial/disk_usage#move-volume) in the NethServer 8 documentation.
+
+The **Recordings storage** card on the **Status** page of NethVoice shows the disk that stores the `spool` volume and its free space. The card can show an error:
+
+- *The disk that stores the recordings is not available. Check that it is mounted.*: the additional disk is not mounted. Mount it, then restart NethVoice.
+- *The disk that stores the recordings was mounted after NethVoice started. Restart the application.*: NethVoice still writes to the default disk, under the mount point of the additional disk. Restart NethVoice, so that it uses the additional disk.
+
 ## First-time setup wizard {#setup-wizard}
 
 Open the NethVoice application from the **Applications** page or the **Application Launcher** (the 9-dot icon in the top-right corner, or press **Ctrl + Shift + A**) in NethServer 8. A first-time configuration wizard will appear and guide you through:
