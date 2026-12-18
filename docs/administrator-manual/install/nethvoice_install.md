@@ -195,12 +195,15 @@ For user-facing details about live transcription, post-call transcription, summa
 
 On the **Rebranding** page you can customize the NethVoice user interface with the brand identity of your company. To enable this feature, you have to contact Nethesis sales team and have an active Enterprise subscription.
 
-Rebranding is organized in tabs, one for each interface:
+In the **Product name** section, set the name that replaces NethVoice in NethVoice CTI, in the wizard and in NethVoice Reports. The FreePBX admin interface shows the same name. This section has its own **Save** button.
 
-- **CTI**: brand name, logos, favicon and background of the NethVoice CTI login page.
-- **Admin**: brand name, logos, favicon and background of the wizard login page, plus the **FreePBX admin interface** section, where you can set the top-left logo and the favicon of the FreePBX administration GUI. The brand name shown in the FreePBX admin interface follows the wizard brand name.
-- **Report**: brand name, logo and favicon of the NethVoice Reports login page.
+The rest of the rebranding is organized in tabs, one for each interface:
+
+- **CTI**: logos, favicon and background of the NethVoice CTI login page.
+- **Admin**: logo, favicon and background of the wizard login page, plus the **FreePBX admin interface** section, where you can set the top-left logo and the favicon of the FreePBX administration GUI.
+- **Report**: logo, favicon and background of the NethVoice Reports login page.
 - **NethLink**: company name and company URL shown in the *About* window of the NethLink desktop client.
+- **Mobile App**: which mobile app opens the QR codes that users generate in NethVoice CTI to log in to the [mobile app](../../user-manual/mobile_app.md). With **Rebranded mobile app** disabled (default), QR codes open the NethVoice app. Enable it only when an app with your brand is available: QR codes then open the app whose Acrobits Cloud ID is the **Product name** in upper case without spaces, for example `ACMEVOICE` for `ACME Voice`. If that app does not exist, users see *Invalid QR Code* when they scan the code. The Cloud ID follows the **Product name**, so changing the name also changes the app that opens the QR codes. On installations that already had a product name other than NethVoice before this option existed, the update enables it to keep the QR codes unchanged. Restoring a backup taken before this option existed does the same. If users scan with the NethVoice app, disable it.
 
 All images must be reachable at a public URL, and SVG is the recommended format. Fields left empty fall back to the default assets. Saving applies the pending changes of all tabs at once.
 
