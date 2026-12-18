@@ -23,8 +23,7 @@ dispositivi vecchi continuano a funzionare come prima.
 
 :::
 
-Questa pagina riguarda solo NethVoice. Per il server, vedi la pagina
-post-quantum della
+Questa pagina riguarda solo NethVoice. Per il server, vedi la
 [documentazione di NethServer 8](https://docs.nethserver.org/projects/ns8/).
 
 ## Cosa conta oggi {#what-matters-now}
@@ -45,25 +44,23 @@ La cifratura fa due lavori:
 
 | Cosa | Protezione post-quantum | Cosa fare |
 |---|---|---|
-| Pagine web: amministrazione, NethVoice CTI, configurazione dei telefoni, telefoni nel browser (porta 443) | Sì | Niente |
+| Pagine web: amministrazione, NethVoice CTI, configurazione dei telefoni, telefoni nel browser (porta 443) | Sì, se la supporta il browser o il telefono. I browser attuali la supportano | Niente |
 | Telefoni, gateway e app mobile con SIP cifrato (SIP over TLS, [porta SIPS](nethvoice_proxy.md#sip-ports) `5061` di default) | Sì, se il dispositivo la supporta | [Aggiorna NethVoice Proxy](#update-proxy) |
 | Trunk con SIP cifrato | Sì, se il provider la supporta | [Aggiorna NethVoice Proxy](#update-proxy) |
-| Audio delle chiamate dei telefoni (SRTP) | Sì, se la supportano i telefoni e, per le chiamate esterne, il provider del trunk. La chiave dell'audio viaggia dentro il SIP cifrato | Usa SIP cifrato e audio cifrato su telefoni e trunk |
+| Audio delle chiamate dei telefoni (SRTP) | Sì, se la supportano i telefoni e, per le chiamate esterne, il provider del trunk. La chiave dell'audio viaggia dentro il SIP cifrato. Tra NethVoice Proxy e NethVoice l'audio non è cifrato: se sono su server diversi, lo protegge la rete del cluster (VPN) | Usa SIP cifrato e audio cifrato su telefoni e trunk |
 | Audio e video delle chiamate nel browser (WebRTC) | Non ancora: prima devono supportarla i browser e NethVoice | Niente per ora |
-| Registrazioni delle chiamate scaricate via SFTP | Sì | Niente |
+| Registrazioni delle chiamate scaricate via SFTP | Sì, se la supporta il client SFTP. I client OpenSSH recenti la supportano | Niente |
 | Rubrica letta dai telefoni (LDAPS) | Sì, se il telefono la supporta | Niente |
-| Connessioni ai servizi di intelligenza artificiale, come OpenAI e xAI | Sì, se il servizio la supporta | Niente |
-| Dominio utenti o NethVoice Proxy su un altro server del cluster | Sì, se la rete del cluster (VPN) ha la sua chiave aggiuntiva | Aggiungi la chiave della VPN, vedi la documentazione di NethServer 8 |
+| Connessioni ai servizi di intelligenza artificiale, come OpenAI e xAI | Sì, se il servizio la supporta. Gli agenti vocali si collegano con SIP cifrato tramite NethVoice Proxy, come i trunk | Per gli agenti vocali, [aggiorna NethVoice Proxy](#update-proxy) |
+| Dominio utenti o NethVoice Proxy su un altro server del cluster | Non ancora: la rete del cluster (VPN) richiede una chiave aggiuntiva, che NethServer 8 non fornisce ancora | Niente per ora |
 
 ## Telefoni e SIP cifrato {#update-proxy}
 
 Tutti i telefoni raggiungono NethVoice tramite
-[NethVoice Proxy](nethvoice_proxy.md). La sua ultima release supporta la
-cifratura post-quantum per telefoni e trunk che usano SIP cifrato. Per averla,
-aggiorna NethVoice Proxy dal **Software Center**. Non serve cambiare nulla su
-telefoni e trunk.
-
-<!-- TODO: name the NethVoice Proxy release with Kamailio 6.0 (nethesis/ns8-nethvoice-proxy#268) before merging -->
+[NethVoice Proxy](nethvoice_proxy.md). Dalla release 1.8.2 supporta la
+cifratura post-quantum per telefoni, trunk e agenti vocali che usano SIP
+cifrato. Per averla, aggiorna NethVoice Proxy alla 1.8.2 o successiva dal
+**Software Center**. Non serve cambiare nulla su telefoni e trunk.
 
 Un telefono usa la cifratura post-quantum solo se il suo firmware la supporta.
 Molti telefoni non la supportano ancora: continuano a funzionare con la
@@ -78,8 +75,11 @@ decifrate. Tieni aggiornato il firmware dei telefoni.
 ## Verificare lo scambio di chiavi {#check-key-exchange}
 
 Questa verifica è per i tecnici. Esegui i comandi da un computer con OpenSSL
-3.5 o successivo. L'output deve mostrare `X25519MLKEM768`. Se non mostra nulla,
-il server non usa la cifratura post-quantum.
+3.5 o successivo. Su macOS il comando `openssl` di sistema è LibreSSL, che non
+supporta questa verifica: installa OpenSSL 3.5, per esempio con Homebrew.
+
+L'output deve mostrare `X25519MLKEM768`. Se mostra altro, come `<NULL>`, o non
+mostra nulla, il server non usa la cifratura post-quantum.
 
 **Pagine web** (porta 443): sostituisci `voice.example.com` con il nome host di
 NethVoice.

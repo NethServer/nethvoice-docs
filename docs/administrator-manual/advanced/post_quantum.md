@@ -23,8 +23,8 @@ keep working as before.
 
 :::
 
-This page covers NethVoice only. For the server itself, see the post-quantum
-page of the [NethServer 8 documentation](https://docs.nethserver.org/projects/ns8/).
+This page covers NethVoice only. For the server itself, see the
+[NethServer 8 documentation](https://docs.nethserver.org/projects/ns8/).
 
 ## What matters now {#what-matters-now}
 
@@ -44,24 +44,23 @@ Encryption does two jobs:
 
 | What | Post-quantum protection | What to do |
 |---|---|---|
-| Web pages: administration, NethVoice CTI, phone setup, browser phones (port 443) | Yes | Nothing |
+| Web pages: administration, NethVoice CTI, phone setup, browser phones (port 443) | Yes, if the browser or the phone supports it. Current browsers do | Nothing |
 | Phones, gateways and the mobile app using encrypted SIP (SIP over TLS, [SIPS port](nethvoice_proxy.md#sip-ports) `5061` by default) | Yes, if the device supports it | [Update NethVoice Proxy](#update-proxy) |
 | Trunks using encrypted SIP | Yes, if the provider supports it | [Update NethVoice Proxy](#update-proxy) |
-| Call audio of phones (SRTP) | Yes, if the phones and, for external calls, the trunk provider support it. The audio key travels inside encrypted SIP | Use encrypted SIP and encrypted audio on phones and trunks |
+| Call audio of phones (SRTP) | Yes, if the phones and, for external calls, the trunk provider support it. The audio key travels inside encrypted SIP. Between NethVoice Proxy and NethVoice the audio is not encrypted: if they run on different servers, it is protected by the cluster network (VPN) | Use encrypted SIP and encrypted audio on phones and trunks |
 | Call audio and video in the browser (WebRTC) | Not yet: browsers and NethVoice must first support it | Nothing for now |
-| Call recordings downloaded over SFTP | Yes | Nothing |
+| Call recordings downloaded over SFTP | Yes, if the SFTP client supports it. Recent OpenSSH clients do | Nothing |
 | Phonebook read by phones (LDAPS) | Yes, if the phone supports it | Nothing |
-| Connections to AI services, like OpenAI and xAI | Yes, if the service supports it | Nothing |
-| User domain or NethVoice Proxy on another server of the cluster | Yes, if the cluster network (VPN) has its extra key | Add the VPN key, see the NethServer 8 documentation |
+| Connections to AI services, like OpenAI and xAI | Yes, if the service supports it. Voice agents connect over encrypted SIP through NethVoice Proxy, like trunks | For voice agents, [update NethVoice Proxy](#update-proxy) |
+| User domain or NethVoice Proxy on another server of the cluster | Not yet: the cluster network (VPN) needs an extra key, which NethServer 8 does not provide yet | Nothing for now |
 
 ## Phones and encrypted SIP {#update-proxy}
 
 All phones reach NethVoice through [NethVoice Proxy](nethvoice_proxy.md). Its
-latest release supports post-quantum encryption for phones and trunks that use
-encrypted SIP. To get it, update NethVoice Proxy from the **Software Center**.
-You do not need to change anything on phones or trunks.
-
-<!-- TODO: name the NethVoice Proxy release with Kamailio 6.0 (nethesis/ns8-nethvoice-proxy#268) before merging -->
+release 1.8.2 and later support post-quantum encryption for phones, trunks and
+voice agents that use encrypted SIP. To get it, update NethVoice Proxy to 1.8.2
+or later from the **Software Center**. You do not need to change anything on
+phones or trunks.
 
 A phone uses post-quantum encryption only if its firmware supports it. Many
 phones do not support it yet: they keep working with classic encryption, as
@@ -75,8 +74,11 @@ phones could be decrypted. Keep phone firmware up to date.
 ## Check the key exchange {#check-key-exchange}
 
 This check is for technicians. Run the commands from a computer with OpenSSL
-3.5 or later. The output must show `X25519MLKEM768`. If it shows nothing, the
-server does not use post-quantum encryption.
+3.5 or later. On macOS the `openssl` command of the system is LibreSSL, which
+does not support this check: install OpenSSL 3.5, for example with Homebrew.
+
+The output must show `X25519MLKEM768`. If it shows anything else, such as
+`<NULL>`, or nothing at all, the server does not use post-quantum encryption.
 
 **Web pages** (port 443): replace `voice.example.com` with the host name of
 NethVoice.
