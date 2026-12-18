@@ -25,12 +25,12 @@ There is no setting in the user interface. Run the following command on the node
 api-cli run module/nethvoice1/set-softphone-codecs --data '{"softphone_codecs": "alaw,h264,vp8"}'
 ```
 
-Write the codecs separated by commas, in lowercase, in order of preference:
+Write the codecs separated by commas, without spaces, in lowercase, in order of preference:
 
 - audio: `opus`, `g722`, `ulaw`, `alaw`;
 - video: `h264`, `vp8`.
 
-These are the codecs supported by the web client, NethLink and the mobile app. The list must contain at least one audio codec: a list without one, or with any other codec name, is refused.
+These are the codecs supported by the web client, NethLink and the mobile app. The list must contain at least one audio codec: a list without one, or with any other codec name, is refused. The list can be at most 64 characters long.
 
 :::warning List only one audio codec
 Put a single audio codec in the list, followed by the video codecs. When a call starts, Asterisk uses the first codec in the order of the side that starts the call, and softphones always offer Opus first. With a list like `alaw,opus,h264,vp8`, calls started from a softphone still use Opus.

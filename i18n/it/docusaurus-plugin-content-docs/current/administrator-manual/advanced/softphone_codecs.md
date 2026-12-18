@@ -25,12 +25,12 @@ L'interfaccia utente non ha un'impostazione per questa funzione. Esegui il coman
 api-cli run module/nethvoice1/set-softphone-codecs --data '{"softphone_codecs": "alaw,h264,vp8"}'
 ```
 
-Scrivi i codec separati da virgole, in minuscolo, in ordine di preferenza:
+Scrivi i codec separati da virgole, senza spazi, in minuscolo, in ordine di preferenza:
 
 - audio: `opus`, `g722`, `ulaw`, `alaw`;
 - video: `h264`, `vp8`.
 
-Sono i codec supportati da client web, NethLink e app mobile. L'elenco deve contenere almeno un codec audio: un elenco senza codec audio, o con qualsiasi altro nome di codec, viene rifiutato.
+Sono i codec supportati da client web, NethLink e app mobile. L'elenco deve contenere almeno un codec audio: un elenco senza codec audio, o con qualsiasi altro nome di codec, viene rifiutato. L'elenco può essere lungo al massimo 64 caratteri.
 
 :::warning Un solo codec audio
 Inserisci nell'elenco un solo codec audio, seguito dai codec video. All'inizio di una chiamata Asterisk usa il primo codec nell'ordine della parte che avvia la chiamata, e i softphone propongono sempre Opus per primo. Con un elenco come `alaw,opus,h264,vp8`, le chiamate avviate da un softphone usano comunque Opus.
