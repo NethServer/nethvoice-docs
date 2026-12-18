@@ -34,18 +34,19 @@ With a USB headset you can manage calls from the buttons of the headset, without
 - answer an incoming call and end the current one
 - mute and unmute the microphone
 - put the call on hold and resume it, if the headset has a button for it
+- reject an incoming call, if the headset has a busy button
 
 The headset also shows the state of the call on its lights, for example when it rings or when the microphone is muted.
 
-NethLink finds the headset by itself when you plug it in: there is nothing to choose. In the audio and video settings, the **Headset call controls** row shows the name of the headset in use. Turn the switch off and click **Save** if you prefer that the buttons of the headset do not act on calls.
+NethLink finds the headset by itself when you plug it in: there is nothing to choose. The controls work when NethLink is your main device. In the audio and video settings, the **Headset call controls** row shows the name of the headset in use. Turn the switch off and click **Save** if you prefer that the buttons of the headset do not act on calls.
 
 With more than one headset plugged in, the controls follow the audio: only the headset chosen as microphone or speaker is used, and the others stay off. A device without audio, such as a button box or a status light, is always used. If the audio is on a device without call controls, for example Bluetooth earphones or the speakers of the computer, all the connected headsets are used.
 
 :::note
-The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons do not control calls.
+The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons usually do not control calls.
 :::
 
-If the row shows **No headset with call controls found**, the headset is connected only with Bluetooth, or it does not follow the standard: connect it with its USB cable or USB receiver. This is a limit of the Bluetooth connection, not of NethLink: over Bluetooth the buttons are handled by the operating system, which does not pass them to applications.
+If the row shows **No headset with call controls found**, the headset is connected only with Bluetooth, or it does not follow the standard: connect it with its USB cable or USB receiver. This is a limit of the Bluetooth connection, not of NethLink: over Bluetooth the buttons are usually handled by the operating system, which does not pass them to applications.
 
 ## Incoming Calls {#incoming-calls-configuration}
 
