@@ -193,13 +193,15 @@ Per informazioni utente su trascrizione live, trascrizione post-chiamata, riassu
 
 Nella pagina **Rebranding** puoi personalizzare l'interfaccia utente di NethVoice con l'identità del marchio della tua azienda. Per abilitare questa funzionalità, devi contattare il team commerciale di Nethesis e avere un abbonamento Enterprise attivo.  
 
-Il rebranding è organizzato in schede, una per ogni interfaccia:
+Nella sezione **Nome del prodotto**, imposta il nome che sostituisce NethVoice in NethVoice CTI, nel wizard e in NethVoice Reports. Anche l'interfaccia di amministrazione FreePBX mostra lo stesso nome. Questa sezione ha un proprio pulsante **Salva**.
 
-- **CTI**: nome del brand, loghi, favicon e sfondo della pagina di login di NethVoice CTI.
-- **Admin**: nome del brand, loghi, favicon e sfondo della pagina di login del wizard, più la sezione **Interfaccia di amministrazione FreePBX**, dove puoi impostare il logo in alto a sinistra e la favicon della GUI di amministrazione di FreePBX. Il nome del brand mostrato nell'interfaccia di amministrazione FreePBX segue il nome del brand del wizard.
-- **Report**: nome del brand, logo e favicon della pagina di login di NethVoice Reports.
+Il resto del rebranding è organizzato in schede, una per ogni interfaccia:
+
+- **CTI**: loghi, favicon e sfondo della pagina di login di NethVoice CTI.
+- **Admin**: logo, favicon e sfondo della pagina di login del wizard, più la sezione **Interfaccia di amministrazione FreePBX**, dove puoi impostare il logo in alto a sinistra e la favicon della GUI di amministrazione di FreePBX.
+- **Report**: logo, favicon e sfondo della pagina di login di NethVoice Reports.
 - **NethLink**: nome e URL dell'azienda mostrati nella finestra *Informazioni* del client desktop NethLink.
-- **App mobile**: quale app mobile apre i codici QR che gli utenti generano in NethVoice CTI per accedere all'[app mobile](../../user-manual/mobile_app.md). Con **App mobile con rebranding** disabilitato (predefinito), i codici QR aprono l'app NethVoice. Abilitalo solo quando è disponibile un'app con il tuo marchio: i codici QR aprono allora l'app il cui Cloud ID Acrobits è il nome del brand in maiuscolo e senza spazi, ad esempio `ACMEVOICE` per `ACME Voice`. Se quell'app non esiste, gli utenti vedono *Invalid QR Code* quando scansionano il codice. Il Cloud ID segue il nome del brand, quindi cambiando il nome cambia anche l'app che apre i codici QR. Sulle installazioni che avevano già un nome del brand prima che esistesse questa opzione, l'aggiornamento la abilita per lasciare invariati i codici QR: se gli utenti scansionano con l'app NethVoice, disabilitala.
+- **App mobile**: quale app mobile apre i codici QR che gli utenti generano in NethVoice CTI per accedere all'[app mobile](../../user-manual/mobile_app.md). Con **App mobile con rebranding** disabilitato (predefinito), i codici QR aprono l'app NethVoice. Abilitalo solo quando è disponibile un'app con il tuo marchio: i codici QR aprono allora l'app il cui Cloud ID Acrobits è il **Nome del prodotto** in maiuscolo e senza spazi, ad esempio `ACMEVOICE` per `ACME Voice`. Se quell'app non esiste, gli utenti vedono *Invalid QR Code* quando scansionano il codice. Il Cloud ID segue il **Nome del prodotto**, quindi cambiando il nome cambia anche l'app che apre i codici QR. Sulle installazioni che avevano già un nome del prodotto diverso da NethVoice prima che esistesse questa opzione, l'aggiornamento la abilita per lasciare invariati i codici QR. Il ripristino di un backup creato prima che esistesse questa opzione fa lo stesso. Se gli utenti scansionano con l'app NethVoice, disabilitala.
 
 Tutte le immagini devono essere raggiungibili a un URL pubblico e il formato consigliato è SVG. I campi lasciati vuoti usano gli asset predefiniti. Il salvataggio applica in una sola volta le modifiche in sospeso di tutte le schede.  
 
