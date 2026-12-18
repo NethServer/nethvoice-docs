@@ -233,9 +233,9 @@ With the **Text to Speech** permission you can create an announcement or a voice
 3. Select **Generate audio** and listen to the preview. Generation can take up to a minute. If you change the text, the language or the voice, select **Generate again** to update the preview.
 4. Fill in the remaining fields, such as the announcement name or the message type, and select **Create**. A new voicemail message replaces the custom message of the same type.
 
-When the administrator sets a monthly limit, the characters left this month are shown below the voice. Every generation uses the characters of its text, and **Generate audio** is disabled when the limit is reached.
+When the administrator sets a monthly limit, the characters left this month are shown below the **Voice** field. Every generation uses the characters of its text, also when you select **Generate again**. A generation that fails does not use characters. A text longer than the characters left cannot be generated, and **Generate audio** is disabled when the limit is reached.
 
-The option is shown disabled when the Deepgram integration is not configured on the PBX, or when text to speech is not available right now.
+Without the **Text to Speech** permission, **Generate from text** is not shown. The option is shown disabled when the Deepgram integration is not configured on the PBX, or when text to speech is not available right now.
 
 ### Video Sources {#video-sources}
 

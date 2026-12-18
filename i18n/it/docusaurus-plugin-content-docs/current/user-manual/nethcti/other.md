@@ -233,9 +233,9 @@ Con l'autorizzazione **Sintesi vocale** puoi creare un annuncio o un messaggio d
 3. Seleziona **Genera audio** e ascolta l'anteprima. La generazione può richiedere fino a un minuto. Se cambi il testo, la lingua o la voce, seleziona **Genera di nuovo** per aggiornare l'anteprima.
 4. Compila gli altri campi, come il nome dell'annuncio o il tipo di messaggio, e seleziona **Crea**. Un nuovo messaggio della casella vocale sostituisce il messaggio personalizzato dello stesso tipo.
 
-Se l'amministratore imposta un limite mensile, sotto il campo **Voce** sono indicati i caratteri rimasti nel mese. Ogni generazione consuma i caratteri del suo testo e **Genera audio** è disabilitato quando il limite è raggiunto.
+Se l'amministratore imposta un limite mensile, sotto il campo **Voce** sono indicati i caratteri rimasti nel mese. Ogni generazione consuma i caratteri del suo testo, anche quando selezioni **Genera di nuovo**. Una generazione non riuscita non consuma caratteri. Un testo più lungo dei caratteri rimasti non può essere generato, e **Genera audio** è disabilitato quando il limite è raggiunto.
 
-L'opzione è disabilitata quando l'integrazione Deepgram non è configurata sul centralino, o quando la sintesi vocale non è disponibile al momento.
+Senza l'autorizzazione **Sintesi vocale**, **Genera da testo** non viene mostrato. L'opzione è disabilitata quando l'integrazione Deepgram non è configurata sul centralino, o quando la sintesi vocale non è disponibile al momento.
 
 ### Sorgenti Video
 
