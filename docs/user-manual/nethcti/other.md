@@ -325,6 +325,21 @@ The Incoming Calls settings allow you to configure how the system handles extern
 5. Pop-Up Permissions: Your browser must allow pop-ups for this feature to work.
 6. URL Opening Trigger: Choose when the configured URL should be opened.
 
+#### Headset call controls {#headset-call-controls}
+With a USB headset you can answer, end and mute a call from the buttons of the headset, and put it on hold if the headset has a button for it. A busy button, if the headset has one, rejects an incoming call. The headset also shows the state of the call on its lights, for example when it rings or when the microphone is muted.
+
+1. Go to **Settings > Devices** and click the gear button **Settings** in the row of the **Web phone**: the **Web phone settings** panel opens. The button is available only when the Web phone is the main device and its status is Online.
+2. In the **Headset call controls** section, click **Connect headset** and choose your headset in the window of the browser. This is needed only the first time: the browser remembers the headset.
+3. The section shows the name of the headset in use. Click **Disconnect headset** to stop using it: the browser forgets it, and to use it again you click **Connect headset**. Use the switch to turn the controls off and on.
+
+The controls work when the main device is the Web phone, and only in browsers based on Chromium, such as Google Chrome and Microsoft Edge: in other browsers, such as Mozilla Firefox and Safari, the section is not shown.
+
+With more than one headset plugged in, the controls follow the audio: only the headset chosen as microphone or speaker is used, and the others stay off. A device without audio, such as a button box or a status light, is always used. If the audio is on a device without call controls, for example Bluetooth earphones or the speakers of the computer, all the headsets you connected are used.
+
+The headset must be connected with a USB cable or with its USB receiver, and must follow the standard for call controls, as most headsets for office use do. A headset connected directly with Bluetooth, without its USB receiver, works for audio but its buttons usually do not control calls.
+
+If the window of the browser lists no device after you click **Connect headset**, the headset is connected only with Bluetooth, or it does not follow the standard: connect it with its USB cable or USB receiver. This is a limit of the Bluetooth connection, not of NethVoice CTI: over Bluetooth the buttons are usually handled by the operating system, which does not pass them to applications.
+
 
 ## Supported Browsers {#supported-browsers}
 
