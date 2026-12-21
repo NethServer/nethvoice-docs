@@ -101,10 +101,6 @@ If the colleague accepts, the call is transferred. If the colleague declines, th
 
 With **Recent contacts** the agent can find the colleagues who recently called the caller's number or answered a call from it, so the caller can be put back in touch with them. Only extensions selected in **Manage destinations** and not excluded can be found.
 
-:::warning Privacy
-A caller who uses someone else's number can learn which colleagues called or spoke with that number. On a public route, consider turning off **Recent contacts** under **Tools** and publishing the agent again. Repeat for each agent reachable from that route.
-:::
-
 ### End the call {#end-call}
 
 **End the call** is off by default. When enabled, the agent can hang up after the caller says goodbye or the conversation is complete. Set **Maximum goodbye duration** from 1 to 10 seconds, then publish. Calls ended this way are shown as **Ended by agent** in **Monitoring**.

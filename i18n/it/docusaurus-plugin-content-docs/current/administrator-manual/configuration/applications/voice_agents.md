@@ -101,10 +101,6 @@ Se il collega accetta, la chiamata viene trasferita. Se rifiuta, l'agente inform
 
 Con **Contatti recenti** l'agente può trovare i colleghi che hanno chiamato di recente il numero del chiamante o che hanno risposto a una sua chiamata, così da rimetterli in contatto. Vengono considerati solo gli interni selezionati in **Gestisci destinazioni** e non esclusi.
 
-:::warning Privacy
-Chi chiama usando il numero di un'altra persona può sapere quali colleghi hanno chiamato o parlato con quel numero. Su una rotta pubblica valuta di disattivare **Contatti recenti** in **Strumenti** e pubblicare di nuovo l'agente. Ripeti per ogni agente raggiungibile da quella rotta.
-:::
-
 ### Chiudere la chiamata {#end-call}
 
 **Termina la chiamata** è disattivato per impostazione predefinita. Se attivo, l'agente può riagganciare quando il chiamante saluta o la conversazione è conclusa. Imposta **Durata massima del congedo** da 1 a 10 secondi, poi pubblica. Le chiamate chiuse in questo modo compaiono come **Terminata dall'agente** in **Monitoraggio**.
