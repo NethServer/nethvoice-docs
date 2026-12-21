@@ -150,7 +150,7 @@ Utilizza comodi filtri per cercare le chiamate dal tuo interno, gruppo o dall'in
 Quando le funzioni AI di call insights sono abilitate dall'amministratore, la Cronologia può mostrare anche la trascrizione e il riassunto post-chiamata.
 Dal menu azioni della chiamata puoi aprire direttamente il contenuto disponibile.
 
-## Gestore Code
+## Gestore Code {#gestore-code}
 
 Amministra le code configurate sul centralino telefonico (soggetto a autorizzazioni specifiche):
 
@@ -228,9 +228,9 @@ Utilizza il menu Annunci per caricare o registrare nuovi annunci. Puoi anche asc
 
 Guarda i tuoi videocitofoni e le telecamere IP, dal vivo o come immagini, e apri le porte (soggetto ad autorizzazioni specifiche). Vedi [Sorgenti video](./video_sources.md).
 
-### PBX Report
+### PBX Report {#pbx-report}
 
-Accedi alla [Reportistica Avanzata](https://docs.nethvoice.it/it/latest/pbxreport_manual.html) per il tuo centralino telefonico (soggetto a autorizzazioni specifiche).
+Se hai i permessi necessari, seleziona **PBX Report** per consultare i dati delle code, il registro chiamate e i costi. Per scegliere la vista e interpretare i conteggi, consulta la [guida a PBX Report](../pbx-report/index.md).
 
 ## Trascrizione vocale e riassunto chiamata {#voice-transcription}
 

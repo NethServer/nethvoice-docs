@@ -230,7 +230,7 @@ Watch your door intercoms and IP cameras, live or as pictures, and open doors (s
 
 ### PBX Report {#pbx-report}
 
-Access [Advanced Reporting](https://docs.nethvoice.it/it/latest/pbxreport_manual.html) for your phone system (subject to specific permissions).
+If you have the required permissions, select **PBX Report** to review queues, call records and costs. See the [PBX Report guide](../pbx-report/index.md) to choose a view and interpret the figures.
 
 ## Voice Transcription and Call Summary {#voice-transcription}
 
