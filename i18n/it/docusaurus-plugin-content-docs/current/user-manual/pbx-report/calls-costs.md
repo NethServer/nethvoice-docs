@@ -12,7 +12,7 @@ Apri **Report Chiamate & Costi** per trovare una chiamata nel registro di dettag
 **Dati Centralino** comprende le chiamate del centralino. **Dati personali** riguarda le tue chiamate. Le sezioni disponibili dipendono dai permessi del tuo utente. Ogni vista presenta un riepilogo e una tabella con il dettaglio delle singole chiamate.
 
 1. Scegli **Chiamate in entrata**, **Chiamate in uscita** o **Chiamate interne**. Le chiamate interne avvengono tra interni del centralino.
-2. Seleziona le date e, se serve, una fascia oraria. Inizia dal numero chiamante o chiamato. Nei dati personali cerca il chiamante per le chiamate ricevute e il chiamato per quelle effettuate.
+2. Seleziona le date e, se serve, una fascia oraria. In **Dati Centralino** puoi cercare per chiamante o chiamato. In **Dati personali** usa il chiamante per le chiamate ricevute e il chiamato per quelle effettuate. In **Dati personali → Chiamate interne** usa i filtri per data, orario, esito o durata.
 3. Restringi la ricerca per esito, ad esempio risposta, mancata risposta, occupato o chiamata fallita. Per **Durata chiamata massima** scegli un valore predefinito o digita la durata totale massima in secondi.
 4. Seleziona **Cerca**. Controlla data e ora, sorgente, destinazione e risultato. Le impostazioni di riservatezza possono oscurare parte del numero.
 
@@ -20,7 +20,7 @@ Per le chiamate in entrata il **DID** è il numero pubblico composto per raggiun
 
 ## Cercare per numero {#numbers}
 
-Nei campi **Chiamante** e **Chiamato** puoi cercare un contatto, un utente o un gruppo CTI oppure digitare un numero. Usa `*` per indicare una sequenza qualsiasi di cifre e `|` per combinare più alternative.
+Quando è disponibile il filtro **Chiamante** o **Chiamato**, puoi cercare un contatto, un utente o un gruppo CTI oppure digitare un numero. Usa `*` per indicare una sequenza qualsiasi di cifre e `|` per combinare più alternative.
 
 - `02*` trova i numeri che iniziano per `02`.
 - `*789` trova i numeri che terminano con `789`.

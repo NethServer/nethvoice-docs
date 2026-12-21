@@ -9,9 +9,9 @@ Use **Queue report → Dashboard** to locate a busy period. Open **Distribution*
 
 ## Read the dashboard {#dashboard}
 
-Select a completed period. Compare calls by queue, calls by agent, unique caller numbers and total arrivals. The hourly charts show arrivals, answers, missed calls, outbound calls by agent and IVR choices. Select a queue for the chart of calls waiting and an agent for the chart of outgoing calls.
+Select a completed period. Compare calls by queue, calls by agent and unique caller numbers. The hourly charts show arrivals, answers, missed calls, outbound calls by agent and IVR choices. Select an agent to see their outgoing calls.
 
-A chart of arrivals counts new calls over an interval. A chart of calls waiting shows how many callers were still in the queue. An increasing number of arrivals can coincide with a short queue if agents answer quickly.
+To see how many callers are waiting right now, open [Queue Manager in NethVoice CTI](../nethcti/other.md#queue-manager).
 
 ## Find the busiest time {#hourly}
 
@@ -27,13 +27,13 @@ Hourly views use the configured office hours. A daily total can include calls ou
 | View under **Graphs** | What to check |
 | --- | --- |
 | **Load** | Total arrivals over time. Select an origin to compare traffic from a particular area. |
-| **By Agent** | Answered and unanswered attempts by agent, outgoing calls and the number of agents logged in over time. |
-| **Queue position** | The caller’s place in the queue on arrival. |
-| **Average duration** | How long answered conversations lasted. |
+| **By Agent** | Answered and unanswered attempts by agent and outgoing calls. |
+| **Queue position** | Average recorded [queue position](queue-calls.md#by-call). Answered calls use the entry position. Abandoned and timed-out calls use the exit position. |
+| **Average duration** | Average of the recorded duration values, including the entry position stored as duration for abandoned and timed-out calls. For average conversation length, use **Duration** in **Performance** or the answered calls table in **Data → Summary**. |
 | **Average wait** | How long callers waited before an answer or an unsuccessful outcome. |
-| **Recall** | Successful callbacks and average time from the failed call to the callback. |
+| **Recall** | Successful callbacks and their average [recall time](queue-calls.md#by-call), measured from the start of the original call to the start of the first qualifying callback on the same calendar day. |
 
-For example, if average wait rises at midday, compare arrivals, entry positions and logged-in agents for the same time slot. Check [agent sessions](agents-ivr.md#sessions) before attributing the increase to a staffing change.
+If average wait rises at midday, compare arrivals for the same time slot. Check [agent sessions](agents-ivr.md#sessions) for login and pause activity during that period.
 
 ## Compare geographic areas {#area}
 

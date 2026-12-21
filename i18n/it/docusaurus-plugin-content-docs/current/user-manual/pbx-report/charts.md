@@ -9,9 +9,9 @@ Usa **Report Code → Dashboard** per individuare un periodo di traffico intenso
 
 ## Leggere la dashboard {#dashboard}
 
-Seleziona un periodo concluso. Confronta chiamate per coda, chiamate per agente, numeri chiamanti univoci e totale degli arrivi. I grafici orari mostrano arrivi, risposte, chiamate perse, chiamate effettuate dagli agenti e scelte IVR. Seleziona una coda per vedere il grafico delle chiamate in attesa e un agente per quello delle chiamate in uscita.
+Seleziona un periodo concluso. Confronta chiamate per coda, chiamate per agente e numeri chiamanti univoci. I grafici orari mostrano arrivi, risposte, chiamate perse, chiamate effettuate dagli agenti e scelte IVR. Seleziona un agente per vedere le sue chiamate in uscita.
 
-Il grafico degli arrivi conta le nuove chiamate nell’intervallo. Quello delle chiamate in attesa mostra quanti chiamanti sono ancora in coda. Anche con molti arrivi, la coda può restare breve se gli agenti rispondono rapidamente.
+Per vedere quanti chiamanti sono in attesa in questo momento, apri il [Gestore Code di NethVoice CTI](../nethcti/other.md#gestore-code).
 
 ## Individuare le ore di punta {#hourly}
 
@@ -27,13 +27,13 @@ Le viste orarie utilizzano l’orario lavorativo configurato. Il totale giornali
 | Vista in **Grafici** | Che cosa controllare |
 | --- | --- |
 | **Carico** | Totale degli arrivi nel tempo. Seleziona un’origine per confrontare il traffico da una zona specifica. |
-| **Per Agente** | Risposte e mancate risposte per agente, chiamate in uscita e numero di agenti collegati nel tempo. |
-| **Posizione Coda** | Posizione del chiamante all’ingresso in coda. |
-| **Durata Media** | Durata delle conversazioni con risposta. |
+| **Per Agente** | Risposte e mancate risposte per agente e chiamate in uscita. |
+| **Posizione Coda** | Media delle [posizioni registrate](queue-calls.md#by-call). Per le chiamate con risposta è la posizione all’ingresso. Per gli abbandoni e i timeout è la posizione all’uscita. |
+| **Durata Media** | Media dei valori registrati come durata, compresa la posizione all’ingresso memorizzata in quel campo per abbandoni e timeout. Per la durata media delle conversazioni, consulta **Durata** in **Performance** o la tabella **Chiamate Evase** in **Dati → Riepilogo**. |
 | **Attesa Media** | Tempo di attesa prima della risposta o di un esito negativo. |
-| **Richiamata** | Richiamate riuscite e tempo medio trascorso dal fallimento alla richiamata. |
+| **Richiamata** | Richiamate riuscite e [tempo medio di richiamata](queue-calls.md#by-call), misurato dall’inizio della chiamata originale all’inizio della prima richiamata valida nello stesso giorno di calendario. |
 
-Per esempio, se l’attesa media aumenta a mezzogiorno, confronta arrivi, posizioni all’ingresso e agenti collegati nella stessa fascia oraria. Verifica le [sessioni degli agenti](agents-ivr.md#sessions) prima di attribuire l’aumento a una variazione delle presenze.
+Se l’attesa media aumenta a mezzogiorno, confronta gli arrivi nella stessa fascia oraria. Consulta le [sessioni degli agenti](agents-ivr.md#sessions) per verificare accessi e pause in quel periodo.
 
 ## Confrontare le zone geografiche {#area}
 

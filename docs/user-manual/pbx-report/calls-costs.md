@@ -12,7 +12,7 @@ Open **CDR & cost report** to find a call in the call detail records (CDR), comp
 **PBX data** covers calls on the phone system. **Personal data** covers your calls. The available sections depend on your permissions. Each view provides a summary and a table of individual calls.
 
 1. Choose **Inbound calls**, **Outbound calls** or **Local calls**. Local calls are calls between extensions.
-2. Select the dates and, if useful, a time range. Start with the caller or called number. For personal inbound calls, search for the caller. For personal outbound calls, search for the called number.
+2. Select the dates and, if useful, a time range. In **PBX data**, you can search by caller or callee. In **Personal data**, search by caller for inbound calls and by callee for outbound calls. In **Personal data → Local calls**, use date, time, outcome or duration.
 3. Narrow the search by outcome, such as answered, unanswered, busy or failed. For **Max call duration**, choose a preset or enter the maximum total duration in seconds.
 4. Select **Search**. Match the timestamp, source, destination and result. The phone system may mask part of the number according to your privacy settings.
 
@@ -20,7 +20,7 @@ For inbound calls, the **DID** is the public number dialled to reach the PBX. Th
 
 ## Search by number {#numbers}
 
-In the caller or callee field, search for a contact, user or CTI group, or type a number. Use `*` for any sequence of digits and `|` to combine alternatives.
+Where the caller or callee filter is available, search for a contact, user or CTI group, or type a number. Use `*` for any sequence of digits and `|` to combine alternatives.
 
 - `02*` matches numbers starting with `02`.
 - `*789` matches numbers ending in `789`.

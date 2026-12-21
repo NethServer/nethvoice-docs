@@ -11,8 +11,10 @@ To count missed calls, open **Queue report → Performance** and read **Not proc
 
 1. Open **Data → By Call**. Select the day, time range and queue. Leave the agent filter empty to see all agents. When you select an agent, the table can still include unanswered calls with no assigned agent.
 2. Find the caller by number or contact. The name and company come from the phonebook when a match is available.
-3. Check the entry position, hold time and result. For an answered call, check the answering agent, other agents involved and talk time.
-4. For an unsuccessful call, check **Recalled** and **Recall time**. The report measures the time from the failed call to a successful callback by an agent.
+3. Check **Position**, hold time and result. For an answered call, **Position** shows the entry position. For abandoned and timed-out calls, it shows the exit position. If a caller enters fifth and abandons in second place, the table shows 2. For an answered call, you can also check who answered, which other agents were involved and how long the conversation lasted.
+4. For an unsuccessful call, check **Recalled** and **Recall time**. The report measures from the start of the original incoming call to the start of the first answered callback by a queue agent to the same number. It counts callbacks with a positive connected duration that start on the same calendar day as the original call.
+
+For example, a call starts and enters the queue at 10:00. The caller hangs up at 10:02 and an agent starts a successful callback at 10:05. **Recall time** shows five minutes.
 
 Use **Data → By Caller** to group the same number’s calls by queue and period. Compare the number of calls, outcomes, successful callbacks, queue positions, wait times and talk times. In **Data → Summary**, **Unique caller ID** counts each number once within the selected group and outcome. The same number can occur in several groups.
 

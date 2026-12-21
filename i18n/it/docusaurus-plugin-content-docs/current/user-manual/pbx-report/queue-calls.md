@@ -11,8 +11,10 @@ Per contare le chiamate perse apri **Report Code → Performance** e leggi **Non
 
 1. Apri **Dati → Per Chiamata**. Seleziona giorno, fascia oraria e coda. Lascia vuoto il filtro agente per vedere tutti gli agenti. Se selezioni un agente, la tabella può includere anche chiamate senza risposta prive di agente assegnato.
 2. Cerca il chiamante per numero o contatto. Nome e azienda provengono dalla rubrica, quando è disponibile una corrispondenza.
-3. Controlla la posizione all’ingresso, l’attesa e il risultato. Per una chiamata con risposta puoi verificare chi ha risposto, gli altri agenti coinvolti e la durata della conversazione.
-4. Se la chiamata non è andata a buon fine, controlla **Richiamata** e **Tempo di Richiamata**. Il report misura il tempo trascorso dal fallimento alla richiamata conclusa con successo da parte di un agente.
+3. Controlla **Posizione**, attesa e risultato. Per le chiamate con risposta, **Posizione** indica il posto all’ingresso in coda. Per gli abbandoni e i timeout indica il posto all’uscita. Se un chiamante entra quinto e riaggancia quando è secondo, la tabella mostra 2. Per una chiamata con risposta puoi verificare anche chi ha risposto, gli altri agenti coinvolti e la durata della conversazione.
+4. Se la chiamata non è andata a buon fine, controlla **Richiamata** e **Tempo di Richiamata**. Il report misura il tempo dall’inizio della chiamata in entrata all’inizio della prima richiamata con risposta da parte di un agente della coda verso lo stesso numero. Il report considera le richiamate con durata effettiva superiore a zero avviate nello stesso giorno di calendario della chiamata originale.
+
+Per esempio, una chiamata inizia ed entra in coda alle 10:00. Il chiamante riaggancia alle 10:02 e un agente avvia una richiamata con risposta alle 10:05. Il **Tempo di Richiamata** è di cinque minuti.
 
 Usa **Dati → Per Chiamante** per raggruppare le chiamate dello stesso numero per coda e periodo. Puoi confrontare il numero di chiamate, gli esiti, le richiamate riuscite, le posizioni in coda, le attese e le durate delle conversazioni. In **Dati → Riepilogo**, la voce **Chiamanti Univoci** conta ogni numero una volta per raggruppamento ed esito. Lo stesso numero può comparire in più gruppi.
 
