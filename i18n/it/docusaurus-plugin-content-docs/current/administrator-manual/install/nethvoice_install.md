@@ -22,6 +22,35 @@ Se desideri un'installazione di NethVoice pronta all'uso, prendi in considerazio
 
 Per i limiti dell'applicazione **Nethvoice** fare riferimento a [Limiti di scalabilità NethVoice](/docs/administrator-manual/install#nethvoice-limits).
 
+### Storage delle registrazioni {#recordings-storage}
+
+Le registrazioni delle chiamate possono essere salvate su un disco aggiuntivo del nodo, di solito più capiente del disco predefinito. Questa funzionalità è disponibile da NethVoice 1.8.8. Se il nodo ha un disco aggiuntivo, durante l'installazione il Software Center chiede dove salvare i dati di NethVoice. La scelta riguarda il volume `spool`, che contiene:
+
+- le registrazioni delle chiamate
+- i messaggi della segreteria telefonica
+- altri file del centralino, come i file delle chiamate in uscita e i file temporanei
+
+Tutti gli altri dati di NethVoice, come i database e la configurazione, restano sul disco predefinito. La stessa scelta viene proposta quando NethVoice viene ripristinato da un backup, oppure clonato o spostato su un altro nodo. Dopo l'installazione, il disco può essere cambiato solo dalla riga di comando del nodo, con il core di NethServer 8 3.26.0 o successivo. Lo spostamento avviene in due passaggi. Ad esempio, per spostare il volume `spool` di `nethvoice1` sul disco montato in `/mnt/disk00`:
+
+1. Copia i dati mentre NethVoice è in esecuzione. La prima copia può richiedere molto tempo, e puoi eseguire di nuovo il comando per copiare solo le ultime modifiche:
+
+   ```
+   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00 --sync
+   ```
+
+2. Completa lo spostamento. Il comando arresta per poco tempo tutti i servizi di NethVoice, copia le ultime modifiche e avvia di nuovo NethVoice:
+
+   ```
+   volumectl move-volume spool --for nethvoice1 --target /mnt/disk00
+   ```
+
+Esegui `volumectl list-base-paths` per elencare i dischi che puoi usare come destinazione. Per tutti i dettagli, consulta [Spostare i dati di un named volume su un altro disco](https://docs.nethserver.org/it/docs/tutorial/disk_usage#move-volume) nella documentazione di NethServer 8.
+
+La scheda **Storage delle registrazioni** nella pagina **Stato** di NethVoice mostra il disco che contiene il volume `spool` e il suo spazio libero. La scheda può mostrare un errore:
+
+- *Il disco che contiene le registrazioni non è disponibile. Verifica che sia montato.*: il disco aggiuntivo non è montato. Montalo, poi riavvia NethVoice.
+- *Il disco che contiene le registrazioni è stato montato dopo l'avvio di NethVoice. Riavvia l'applicazione.*: NethVoice scrive ancora sul disco predefinito, sotto il punto di mount del disco aggiuntivo. Riavvia NethVoice, in modo che usi il disco aggiuntivo.
+
 ## Procedura guidata di configurazione iniziale {#setup-wizard}
 
 Apri l'applicazione NethVoice dalla pagina **Applicazioni** oppure dal **Menu Applicazioni** (icona a 9 punti in alto a destra, oppure premi **Ctrl + Shift + A**) in NethServer 8. Apparirà una procedura guidata di configurazione iniziale che ti guiderà attraverso:

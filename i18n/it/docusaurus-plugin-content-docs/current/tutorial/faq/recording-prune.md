@@ -15,6 +15,8 @@ Lo scopo di questa guida è **spiegare come configurare l'eliminazione automatic
 
 NethVoice archivia le registrazioni di chiamate come file nel file system e mantiene i riferimenti ai metadati in un database MariaDB. Nel corso del tempo, le registrazioni possono consumare spazio su disco significativo. La **funzionalità di eliminazione delle registrazioni** consente di **eliminare automaticamente sia i file di registrazione che i loro metadati del database per le registrazioni più vecchie di un numero configurabile di giorni** (predefinito: 10 giorni) utilizzando i timer systemd e i servizi.
 
+Per conservare più registrazioni senza riempire il disco predefinito, salvale su un disco aggiuntivo: vedi [Storage delle registrazioni](../../administrator-manual/install/nethvoice_install.md#recordings-storage).
+
 ### Come funziona
 
 * Un timer systemd attiva un servizio ogni giorno a mezzanotte.

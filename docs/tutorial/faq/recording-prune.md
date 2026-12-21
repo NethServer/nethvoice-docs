@@ -15,6 +15,8 @@ The purpose of this guide is to **explain how to configure automatic call record
 
 NethVoice stores call recordings as files in the file system and maintains metadata references in a MariaDB database. Over time, recordings can consume significant disk space. The **recording pruning feature** allows you to **automatically delete both recording files and their database metadata for recordings older than a configurable number of days** (default: 10 days) using systemd timers and services.
 
+To keep more recordings without filling the default disk, store them on an additional disk: see [Call recordings storage](../../administrator-manual/install/nethvoice_install.md#recordings-storage).
+
 ### How it Works
 
 * A systemd timer triggers a service every day at midnight.
