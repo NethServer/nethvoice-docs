@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-120/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-120/assets/js/runtime~main.63fa5837.js" defer="defer"></script>
+<script src="/pr-preview/pr-120/assets/js/runtime~main.2798c077.js" defer="defer"></script>
 <script src="/pr-preview/pr-120/assets/js/main.6839ef52.js" defer="defer"></script>
 </head>
 <body>
@@ -46,6 +46,7 @@
 <li class="">Open <strong>Agents</strong> and follow the setup notice to complete the next missing step. Open <strong>Receptionist</strong> to configure the built-in agent, or select <strong>Create agent</strong>.</li>
 <li class="">For a new <strong>Basic voice</strong> agent, fill in <strong>General</strong>, <strong>Conversation</strong> and <strong>Tools</strong>: choose the provider trunk, the voice model, the voice and the language, and write the instructions for the conversation. The greeting is optional.</li>
 <li class="">To finish later, select <strong>Cancel</strong>, then <strong>Save draft</strong>. Give the draft a name before saving.</li>
+<li class="">If <strong>Transfer calls</strong> is on under <strong>Tools</strong>, select at least one extension or queue in <strong>Manage destinations</strong>, or turn <strong>Transfer calls</strong> off. The built-in <strong>Receptionist</strong> starts with <strong>Transfer calls</strong> on and no destination selected, so it cannot be published until you do this.</li>
 <li class="">Select <strong>Publish</strong>. If validation fails, correct the fields shown in the draft. If another administrator saved the agent while you were editing it, choose <strong>Save my changes</strong> or <strong>Discard my changes</strong>.</li>
 <li class="">Route the calls to the agent (see <a href="#route-calls" class="">Route calls to the agent</a>).</li>
 </ol>
@@ -62,9 +63,9 @@
 <p>To compare different settings, use the same call script and route. Check that the agent understands names and numbers, handles interruptions and uses the right tools.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="routing-permissions">Choose where the agent can transfer calls<a href="#routing-permissions" class="hash-link" aria-label="Direct link to Choose where the agent can transfer calls" title="Direct link to Choose where the agent can transfer calls" translate="no">​</a></h2>
 <p>Each agent has its own <strong>Tools</strong>. A tool that is turned off cannot be used, even if the instructions ask for it.</p>
-<p><strong>Transfer calls</strong> is off for a new agent and on for <strong>Receptionist</strong>. Select <strong>Manage destinations</strong> to choose the extensions (up to 100) and the queues the agent can transfer to.</p>
+<p><strong>Transfer calls</strong> is off for a new agent and on for <strong>Receptionist</strong>. Select <strong>Manage destinations</strong> to choose the extensions (up to 100) and the queues the agent can transfer to. An agent with <strong>Transfer calls</strong> on and no destination selected cannot be published.</p>
 <table><thead><tr><th>Destination</th><th>Default</th><th>How to change it</th></tr></thead><tbody><tr><td>Extensions</td><td>None selected</td><td>Select each allowed extension in <strong>Manage destinations</strong>.</td></tr><tr><td>Queues</td><td>None selected</td><td>Select each allowed queue in <strong>Manage destinations</strong>.</td></tr><tr><td>IVRs</td><td>Not available</td><td>IVRs can be used only as fallback destinations.</td></tr><tr><td>Recent contacts</td><td>On, last 7 days, only while <strong>Transfer calls</strong> is on</td><td>Set <strong>Lookback period</strong> from 1 to 90 days. To exclude some extensions, choose <strong>All extensions except the selected ones</strong>.</td></tr></tbody></table>
-<p>Publish the agent after changing its destinations. New extensions and queues are not available to the agent until you select them and publish again. The agent always asks the caller to confirm the destination before transferring. The agent cannot transfer calls to external numbers or to destinations that are not selected.</p>
+<p>Publish the agent after changing its destinations. New extensions and queues are not available to the agent until you select them and publish again. When the caller clearly asks for one exact, allowed destination, the agent transfers the call. The agent asks the caller to choose or confirm when the name is ambiguous, or when the agent inferred or suggested the destination itself. The agent cannot transfer calls to external numbers or to destinations that are not selected.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="transfer-consultation">Ask the colleague before transferring<a href="#transfer-consultation" class="hash-link" aria-label="Direct link to Ask the colleague before transferring" title="Direct link to Ask the colleague before transferring" translate="no">​</a></h3>
 <p>By default the agent transfers the caller directly. To ask the colleague first:</p>
 <ol>
@@ -72,10 +73,10 @@
 <li class="">Open the agent. Under <strong>Transfer calls</strong>, set <strong>Transfer to people</strong> to <strong>Consult before connecting</strong> and select the assistant.</li>
 <li class="">In <strong>Consult the colleague by</strong>, select <strong>Phone call</strong>, <strong>Chat message</strong> or both. Publish the agent.</li>
 </ol>
-<p>The caller is put on hold during the consultation, which lasts at most 60 seconds. Queues always use direct transfer. The colleague must be the main extension of a user with a CTI profile. Chat consultation requires the NethVoice chat enabled in <strong>Integrations</strong> and the chat permission in the colleague&#x27;s CTI profile.</p>
+<p>The caller is put on hold during the consultation. The chat and the phone consultation each have a 60-second limit: when the chat gets no reply within 20 seconds and the agent calls the colleague, the phone consultation starts with a new 60-second limit. No limit can exceed the remaining call time. Queues always use direct transfer. The colleague must be the main extension of a user with a CTI profile. Chat consultation requires the NethVoice chat enabled in <strong>Integrations</strong> and the chat permission in the colleague&#x27;s CTI profile.</p>
 <p>When both <strong>Chat message</strong> and <strong>Phone call</strong> are selected, the agent behaves as follows:</p>
 <table><thead><tr><th>Colleague&#x27;s status</th><th>What the agent does</th></tr></thead><tbody><tr><td>Online and idle</td><td>Sends a chat invitation. If there is no reply within 20 seconds, it calls the colleague.</td></tr><tr><td>Busy or ringing</td><td>Uses only the chat.</td></tr><tr><td>Do not disturb (DND)</td><td>Sends the chat invitation without ringing the phone.</td></tr><tr><td>Offline, unavailable or set to voicemail</td><td>Tries the chat without ringing the phone.</td></tr><tr><td>No chat permission</td><td>Calls the colleague only if they are online and idle.</td></tr></tbody></table>
-<p>If the colleague accepts, the call is transferred. If the colleague declines, the agent tells the caller that the colleague cannot be reached and relays any message left by the colleague.</p>
+<p>If the colleague accepts in chat, the agent rings their extension and connects the caller when they answer. A colleague who accepts while busy, ringing or on DND must become available, confirm again when prompted before the consultation expires, and then answer the phone. If the colleague declines, the agent tells the caller that the colleague cannot be reached and relays any message left by the colleague.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recent-contacts">Recent contacts<a href="#recent-contacts" class="hash-link" aria-label="Direct link to Recent contacts" title="Direct link to Recent contacts" translate="no">​</a></h3>
 <p>With <strong>Recent contacts</strong> the agent can find the colleagues who recently called the caller&#x27;s number or answered a call from it, so the caller can be put back in touch with them. Only extensions selected in <strong>Manage destinations</strong> and not excluded can be found.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="end-call">End the call<a href="#end-call" class="hash-link" aria-label="Direct link to End the call" title="Direct link to End the call" translate="no">​</a></h3>
@@ -86,7 +87,7 @@
 <p>Saving a route or an IVR that uses an agent as destination requires an administrator with full permissions (<code>*</code>).</p>
 <p>Test the route from an extension with the same CTI profile as the expected callers before sending real calls to the agent.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="capacity-and-fallback">Simultaneous calls and fallback<a href="#capacity-and-fallback" class="hash-link" aria-label="Direct link to Simultaneous calls and fallback" title="Direct link to Simultaneous calls and fallback" translate="no">​</a></h3>
-<p>In NethVoice <strong>Integrations</strong>, <strong>Concurrent GPT-Live calls</strong> sets how many agent calls can run at the same time. The default is 2, and you can set it from 0 to 32. With 0, all new calls go to the fallback. A consultation with a colleague also counts as a call.</p>
+<p>In NethVoice <strong>Integrations</strong>, <strong>Concurrent GPT-Live calls</strong> sets how many agent calls can run at the same time. The default is 2, and you can set it from 0 to 32. With 0, all new calls go to the fallback. A phone consultation with a colleague uses another slot. A chat consultation, and the call that connects the colleague after they accept in chat, do not. With a limit of 1, the caller uses the only slot: chat consultation still works, but a phone consultation cannot start.</p>
 <p>When all slots are in use, a new caller hears a busy message and goes to the fallback destination. Calls also go to the fallback when the OpenAI key is wrong or not valid anymore, or when the maximum call duration is reached: shortly before the limit, the agent tells the caller in the configured language.</p>
 <p>Each call uses CPU and memory of the NethVoice node. Before raising the limit, place the same number of calls at the same time on that node under normal load, and check that every caller hears the greeting and an answer, and that an extra caller reaches the fallback.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="monitoring">Monitoring<a href="#monitoring" class="hash-link" aria-label="Direct link to Monitoring" title="Direct link to Monitoring" translate="no">​</a></h2>
@@ -97,6 +98,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="data-handling">Data handled by voice agents<a href="#data-handling" class="hash-link" aria-label="Direct link to Data handled by voice agents" title="Direct link to Data handled by voice agents" translate="no">​</a></h3>
 <ul>
 <li class="">During a call, the caller&#x27;s audio and the conversation are sent to OpenAI.</li>
+<li class="">During a consultation, the context of the call, such as the colleague&#x27;s name and the reason for the call, and the colleague&#x27;s chat replies are sent to OpenAI, even with call transcription off.</li>
 <li class=""><strong>Monitoring</strong> stores call data, including the caller and called numbers, for 90 days.</li>
 <li class="">Recent contacts are searched in the PBX call history using the caller number.</li>
 <li class="">The optional transcription keeps encrypted text for 1 to 24 hours.</li>
