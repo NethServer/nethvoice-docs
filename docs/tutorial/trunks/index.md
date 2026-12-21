@@ -40,6 +40,7 @@ Following these best practices will help ensure your trunk connections are secur
 2.  **Consistent Codecs**:
     - Configure your trunk to use a limited set of codecs that are explicitly supported by your provider (e.g., G.711 A-law, G.711 U-law, G.729).
     - Ensure the codec priority in NethVoice matches the provider's preference to avoid unnecessary transcoding, which consumes system resources and can degrade audio quality.
+    - Softphones (web client, NethLink, mobile app) use Opus by default. On busy instances whose provider does not support Opus, see [Softphone codecs](../../administrator-manual/advanced/softphone_codecs.md).
 
 3.  **Use Clear Naming Conventions**:
     - Give your trunks descriptive names that are easy to identify, such as `ProviderName_Main_Office` or `Backup_Provider_VoIP`. This simplifies management and troubleshooting, especially in environments with multiple trunks.

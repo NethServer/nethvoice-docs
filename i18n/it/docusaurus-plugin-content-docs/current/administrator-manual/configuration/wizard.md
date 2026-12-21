@@ -120,6 +120,10 @@ Puoi creare trunk VoIP selezionando uno dei provider supportati e immettendo le 
 
 Premere **Salva** per creare la configurazione per quel trunk VoIP.
 
+:::tip
+Se il provider non supporta Opus e l'istanza gestisce molte chiamate contemporanee, consulta [Codec dei softphone](../advanced/softphone_codecs.md) per ridurre il carico di transcodifica delle chiamate da client web, NethLink e app mobile.
+:::
+
 Infine, fai clic sul pulsante **Avanti** per procedere alla sezione Percorsi.
 
 ## Percorsi
