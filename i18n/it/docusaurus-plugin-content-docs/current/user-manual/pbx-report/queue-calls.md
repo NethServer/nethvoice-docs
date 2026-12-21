@@ -37,8 +37,8 @@ L’amministratore può verificare **Impostazioni → Generali → Durata chiama
 
 ## Decidere chi richiamare {#callbacks}
 
-**Per Chiamate Non Gestite** elenca i chiamanti per i quali, alla fine della giornata lavorativa, l’ultima interazione relativa a quella coda ha avuto esito negativo. Controlla data, numero, direzione e motivo. L’ultima interazione può essere una chiamata in entrata o un tentativo di richiamata da parte di un agente.
+Durante l’aggiornamento notturno, **Per Chiamate Non Gestite** elenca i chiamanti per i quali l’ultima interazione relativa a quella coda nel periodo elaborato ha avuto esito negativo. Controlla data, numero, direzione e motivo. L’ultima interazione può essere una chiamata in entrata nella coda o qualsiasi chiamata in uscita verso lo stesso numero.
 
-Per esempio, uno stesso numero chiama due volte la stessa coda e in entrambi i casi riaggancia dopo la soglia. La coda registra due chiamate abbandonate. Se la seconda è l’ultima interazione della giornata, il numero compare una sola volta tra le **Non Gestite**. Se più tardi un agente richiama con successo e questa è l’ultima interazione, il numero esce dall’elenco. Le due chiamate abbandonate restano nel conteggio.
+Per esempio, uno stesso numero chiama due volte la stessa coda e in entrambi i casi riaggancia dopo la soglia. La coda registra due chiamate abbandonate. Se la seconda è l’ultima interazione del periodo elaborato, il numero compare una sola volta tra le **Non Gestite**. Se una successiva chiamata in uscita verso quel numero riceve risposta ed è l’ultima interazione nello stesso periodo, il numero non compare nell’elenco. Le due chiamate abbandonate restano nel conteggio.
 
 Se selezioni più giornate o più code, lo stesso numero può ricomparire. Prima di combinare i totali, verifica i [calcoli delle performance](performance.md#totals).

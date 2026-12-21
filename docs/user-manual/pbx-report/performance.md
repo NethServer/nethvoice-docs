@@ -42,6 +42,6 @@ The time thresholds are cumulative. A call answered after 4 seconds counts in bo
 
 ## Check callbacks {#recall}
 
-Expand **Not processed** to review successful callbacks, the recall percentage and average recall time. **Performance** calculates its average from positive recall times only. The **Recall time** table in **Data → Summary** includes zero values for unsuccessful calls without a callback when it calculates the minimum, average and maximum.
+Expand **Not processed** to review successful callbacks, the recall percentage and average recall time. The recall percentage divides the number of successful callbacks by the total number of unsuccessful queue calls, including null calls. **Performance** calculates its average from positive recall times only. The **Recall time** table in **Data → Summary** includes zero values for unsuccessful calls without a callback when it calculates the minimum, average and maximum.
 
 With one 120-second recall time and one unsuccessful call with no callback, **Performance** reports an average of 120 seconds. **Summary** reports a minimum of 0 seconds, an average of 60 seconds and a maximum of 120 seconds. For a particular number, check [Recall time in By Call](queue-calls.md#by-call).

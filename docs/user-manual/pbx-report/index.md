@@ -26,7 +26,7 @@ Use **Queue report** for activity within a queue. Use **CDR & cost report** for 
 3. Set the other filters and select **Search**. Check **Active filters** before comparing two results.
 4. To repeat the search, select **Save search**, give it a name and confirm. Use **Saved search** to retrieve it. Check the dates when you use it again.
 
-Both dashboards exclude today. For a daily report, choose a completed day. For current queue activity, open [Queue Manager in NethVoice CTI](../nethcti/other.md#queue-manager).
+On NS8, **Queue report** updates overnight. Today’s calls appear the next day in all views, including **Performance**, **Data** and **Graphs**. For current queue activity, open [Queue Manager in NethVoice CTI](../nethcti/other.md#queue-manager).
 
 ## Read and export results {#export}
 

@@ -37,8 +37,8 @@ An administrator can check **Settings → General → Null call time (seconds)**
 
 ## Decide whom to call back {#callbacks}
 
-**By Lost call** lists callers whose last interaction for that queue at the end of the working day was unsuccessful. Check the date, number, direction and reason. An incoming call or an outgoing attempt by an agent can be the last interaction.
+During the overnight update, **By Lost call** lists callers whose last interaction for that queue in the period being processed was unsuccessful. Check the date, number, direction and reason. The last interaction can be an incoming queue call or any outgoing call to the same number.
 
-For example, a caller rings the same queue twice from one number and abandons both calls after the threshold. The queue records two abandoned calls. If the second call is the last interaction that day, the number appears once in **By Lost call**. If an agent later reaches the caller and that is the last interaction, the number drops out of the list. Both abandoned calls still count.
+For example, a caller rings the same queue twice from one number and abandons both calls after the threshold. The queue records two abandoned calls. If the second call is the last interaction in the update period, the number appears once in **By Lost call**. If a later outgoing call to that number is answered and is the last interaction in the same period, the number is omitted from the list. Both abandoned calls still count.
 
 For a period covering several days or queues, the same number can appear again. Check the [performance calculations](performance.md#totals) before combining totals.

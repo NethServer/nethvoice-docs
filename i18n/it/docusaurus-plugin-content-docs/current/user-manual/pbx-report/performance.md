@@ -42,6 +42,6 @@ Le soglie sono cumulative. Una chiamata con risposta dopo 4 secondi rientra sia 
 
 ## Controllare le richiamate {#recall}
 
-Espandi **Non Evase** per verificare il totale delle richiamate riuscite, la percentuale e il tempo medio di richiamata. **Performance** calcola la media usando solo i tempi di richiamata maggiori di zero. La tabella **Tempo di Richiamata** in **Dati → Riepilogo** include nel minimo, nella media e nel massimo anche gli zeri delle chiamate fallite senza richiamata.
+Espandi **Non Evase** per verificare il totale delle richiamate riuscite, la percentuale e il tempo medio di richiamata. La percentuale di richiamata si calcola dividendo il numero di richiamate riuscite per il totale delle chiamate in coda senza risposta, comprese le chiamate nulle. **Performance** calcola la media usando solo i tempi di richiamata maggiori di zero. La tabella **Tempo di Richiamata** in **Dati → Riepilogo** include nel minimo, nella media e nel massimo anche gli zeri delle chiamate fallite senza richiamata.
 
 Con un tempo di richiamata di 120 secondi e una chiamata fallita senza richiamata, **Performance** mostra una media di 120 secondi. Il **Riepilogo** mostra un minimo di 0 secondi, una media di 60 secondi e un massimo di 120 secondi. Per un singolo numero, controlla il [Tempo di Richiamata in Per Chiamata](queue-calls.md#by-call).

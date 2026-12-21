@@ -26,7 +26,7 @@ Usa **Report Code** per analizzare l’attività di una coda. Scegli **Report Ch
 3. Imposta gli altri filtri e seleziona **Cerca**. Controlla i **Filtri attivi** prima di confrontare due risultati.
 4. Per ripetere la ricerca, seleziona **Salva ricerca**, assegna un nome e conferma. Richiamala da **Ricerca salvata** e controlla le date quando la riutilizzi.
 
-Entrambe le dashboard escludono il giorno corrente. Per un consuntivo giornaliero scegli una giornata conclusa. Per seguire le code in tempo reale apri il [Gestore Code di NethVoice CTI](../nethcti/other.md#gestore-code).
+Su NS8 il **Report Code** si aggiorna durante la notte. Le chiamate di oggi compaiono il giorno successivo in tutte le viste, comprese **Performance**, **Dati** e **Grafici**. Per seguire le code in tempo reale apri il [Gestore Code di NethVoice CTI](../nethcti/other.md#gestore-code).
 
 ## Leggere ed esportare i risultati {#export}
 
