@@ -1,0 +1,42 @@
+---
+title: Queue calls and callbacks
+sidebar_position: 1
+---
+
+# Queue calls and callbacks
+
+To count missed calls, open **Queue report → Performance** and read **Not processed**. To find the numbers that may still need a callback, open **Data → By Lost call**. These views answer different questions.
+
+## Follow a call through the queue {#by-call}
+
+1. Open **Data → By Call**. Select the day, time range and queue. Leave the agent filter empty to see all agents. When you select an agent, the table can still include unanswered calls with no assigned agent.
+2. Find the caller by number or contact. The name and company come from the phonebook when a match is available.
+3. Check the entry position, hold time and result. For an answered call, check the answering agent, other agents involved and talk time.
+4. For an unsuccessful call, check **Recalled** and **Recall time**. The report measures the time from the failed call to a successful callback by an agent.
+
+Use **Data → By Caller** to group the same number’s calls by queue and period. Compare the number of calls, outcomes, successful callbacks, queue positions, wait times and talk times. In **Data → Summary**, **Unique caller ID** counts each number once within the selected group and outcome. The same number can occur in several groups.
+
+## Interpret call outcomes {#outcomes}
+
+**Data → Summary** groups calls by outcome. The **Performance** table uses the following labels.
+
+| Label | What happened |
+| --- | --- |
+| **Processed** | A queue agent answered the call. |
+| **Failed** | The caller hung up after waiting longer than the null call threshold. This is an abandoned call. |
+| **Null** | The caller hung up after waiting for at most the configured threshold. |
+| **Timeout** | The maximum queue wait expired before an agent answered. |
+| **ExitKey** | The caller chose an option to leave the queue. |
+| **ExitEmpty** | The caller was already waiting when the queue ran out of eligible agents. |
+| **Full** | The queue had reached its maximum number of waiting calls and could not admit the caller. |
+| **JoinEmpty** | No eligible agent was available when the caller tried to join. |
+
+An administrator can check **Settings → General → Null call time (seconds)**. This threshold applies to caller hang-ups. With a setting of `5` seconds, a hang-up at 5 seconds counts as **Null** and one at 6 seconds as **Failed**. **By Call** can show **Abandon** in both cases. Check the hold time to reproduce the split in **Summary**.
+
+## Decide whom to call back {#callbacks}
+
+**By Lost call** lists callers whose last interaction for that queue at the end of the working day was unsuccessful. Check the date, number, direction and reason. An incoming call or an outgoing attempt by an agent can be the last interaction.
+
+For example, a caller rings the same queue twice from one number and abandons both calls after the threshold. The queue records two abandoned calls. If the second call is the last interaction that day, the number appears once in **By Lost call**. If an agent later reaches the caller and that is the last interaction, the number drops out of the list. Both abandoned calls still count.
+
+For a period covering several days or queues, the same number can appear again. Check the [performance calculations](performance.md#totals) before combining totals.
