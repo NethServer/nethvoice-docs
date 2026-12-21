@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/it/assets/css/styles.74857691.css">
-<script src="/it/assets/js/runtime~main.6242bdf9.js" defer="defer"></script>
+<script src="/it/assets/js/runtime~main.588742d0.js" defer="defer"></script>
 <script src="/it/assets/js/main.5b67c8b5.js" defer="defer"></script>
 </head>
 <body>
@@ -20,6 +20,7 @@
 <p>Lo scopo di questa guida è <strong>spiegare come configurare l&#x27;eliminazione automatica delle registrazioni di chiamate</strong> su NethVoice e <strong>descrivere la configurazione, il funzionamento e le procedure di pulizia dei dati</strong> per garantire un&#x27;eliminazione sicura delle vecchie registrazioni.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="introduzione">Introduzione<a href="#introduzione" class="hash-link" aria-label="Link diretto a Introduzione" title="Link diretto a Introduzione" translate="no">​</a></h2>
 <p>NethVoice archivia le registrazioni di chiamate come file nel file system e mantiene i riferimenti ai metadati in un database MariaDB. Nel corso del tempo, le registrazioni possono consumare spazio su disco significativo. La <strong>funzionalità di eliminazione delle registrazioni</strong> consente di <strong>eliminare automaticamente sia i file di registrazione che i loro metadati del database per le registrazioni più vecchie di un numero configurabile di giorni</strong> (predefinito: 10 giorni) utilizzando i timer systemd e i servizi.</p>
+<p>Per conservare più registrazioni senza riempire il disco predefinito, salvale su un disco aggiuntivo: vedi <a class="" href="/it/docs/administrator-manual/install/nethvoice_install#recordings-storage">Storage delle registrazioni</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="come-funziona">Come funziona<a href="#come-funziona" class="hash-link" aria-label="Link diretto a Come funziona" title="Link diretto a Come funziona" translate="no">​</a></h3>
 <ul>
 <li class="">Un timer systemd attiva un servizio ogni giorno a mezzanotte.</li>
