@@ -43,8 +43,9 @@ Prima di rimuovere la chiave condivisa da **Integrazioni**, controlla l'elenco d
 1. Apri **Agenti** e segui l'avviso di configurazione per completare il passaggio mancante. Apri **Receptionist** per configurare l'agente predefinito, oppure seleziona **Crea agente**.
 2. Per un nuovo agente **Voce base**, compila **Generale**, **Conversazione** e **Strumenti**: scegli il trunk del provider, il modello vocale, la voce e la lingua, e scrivi le istruzioni per la conversazione. Il saluto iniziale è facoltativo.
 3. Per continuare più tardi, seleziona **Annulla**, poi **Salva bozza**. Inserisci un nome prima di salvare.
-4. Seleziona **Pubblica**. Se la verifica non va a buon fine, correggi i campi indicati nella bozza. Se un altro amministratore ha salvato l'agente mentre lo stavi modificando, scegli **Salva le mie modifiche** oppure **Scarta le mie modifiche**.
-5. Instrada le chiamate verso l'agente (vedi [Instradare le chiamate verso l'agente](#route-calls)).
+4. Se in **Strumenti** è attivo **Trasferisci chiamate**, seleziona almeno un interno o una coda in **Gestisci destinazioni**, oppure disattiva **Trasferisci chiamate**. L'agente predefinito **Receptionist** ha **Trasferisci chiamate** attivo e nessuna destinazione selezionata, quindi non può essere pubblicato finché non completi questo passaggio.
+5. Seleziona **Pubblica**. Se la verifica non va a buon fine, correggi i campi indicati nella bozza. Se un altro amministratore ha salvato l'agente mentre lo stavi modificando, scegli **Salva le mie modifiche** oppure **Scarta le mie modifiche**.
+6. Instrada le chiamate verso l'agente (vedi [Instradare le chiamate verso l'agente](#route-calls)).
 
 Salvare una bozza non modifica l'agente pubblicato. Le nuove chiamate usano la versione pubblicata, mentre quelle già in corso mantengono la versione con cui sono iniziate. L'agente **Receptionist** non può essere eliminato.
 
@@ -64,7 +65,7 @@ Per confrontare impostazioni diverse, usa lo stesso copione e la stessa rotta. V
 
 Ogni agente ha i propri **Strumenti**. Uno strumento disattivato non può essere usato, anche se le istruzioni lo richiedono.
 
-**Trasferisci chiamate** è disattivato per un nuovo agente e attivo per **Receptionist**. Seleziona **Gestisci destinazioni** per scegliere gli interni (fino a 100) e le code verso cui l'agente può trasferire.
+**Trasferisci chiamate** è disattivato per un nuovo agente e attivo per **Receptionist**. Seleziona **Gestisci destinazioni** per scegliere gli interni (fino a 100) e le code verso cui l'agente può trasferire. Un agente con **Trasferisci chiamate** attivo e nessuna destinazione selezionata non può essere pubblicato.
 
 | Destinazione | Valore predefinito | Come modificarlo |
 | --- | --- | --- |
@@ -73,7 +74,7 @@ Ogni agente ha i propri **Strumenti**. Uno strumento disattivato non può essere
 | IVR | Non disponibili | Gli IVR possono essere usati solo come destinazioni di fallback. |
 | Contatti recenti | Attivi, ultimi 7 giorni, solo con **Trasferisci chiamate** attivo | Imposta **Periodo considerato** da 1 a 90 giorni. Per escludere alcuni interni, scegli **Tutti gli interni tranne quelli selezionati**. |
 
-Pubblica l'agente dopo aver modificato le destinazioni. I nuovi interni e le nuove code non sono disponibili per l'agente finché non li selezioni e pubblichi di nuovo. L'agente chiede sempre al chiamante di confermare la destinazione prima del trasferimento. L'agente non può trasferire chiamate verso numeri esterni o destinazioni non selezionate.
+Pubblica l'agente dopo aver modificato le destinazioni. I nuovi interni e le nuove code non sono disponibili per l'agente finché non li selezioni e pubblichi di nuovo. Quando il chiamante chiede chiaramente una destinazione precisa e consentita, l'agente trasferisce la chiamata. L'agente chiede al chiamante di scegliere o confermare quando il nome è ambiguo, oppure quando è l'agente stesso ad aver dedotto o proposto la destinazione. L'agente non può trasferire chiamate verso numeri esterni o destinazioni non selezionate.
 
 ### Consultare il collega prima del trasferimento {#transfer-consultation}
 
@@ -83,7 +84,7 @@ Per impostazione predefinita l'agente trasferisce direttamente il chiamante. Per
 2. Apri l'agente. In **Trasferisci chiamate**, imposta **Trasferimento alle persone** su **Consulta prima di collegare** e seleziona l'assistente.
 3. In **Consulta il collega tramite**, seleziona **Telefonata**, **Messaggio in chat** o entrambi. Pubblica l'agente.
 
-Durante la consultazione il chiamante viene messo in attesa per un massimo di 60 secondi. Le code usano sempre il trasferimento diretto. Il collega deve essere l'interno principale di un utente con profilo CTI. La consultazione in chat richiede la chat NethVoice abilitata in **Integrazioni** e il permesso chat nel profilo CTI del collega.
+Durante la consultazione il chiamante viene messo in attesa. La chat e la consultazione telefonica hanno ciascuna un limite di 60 secondi: se la chat non riceve risposta entro 20 secondi e l'agente chiama il collega, la consultazione telefonica parte con un nuovo limite di 60 secondi. Nessun limite può superare il tempo residuo della chiamata. Le code usano sempre il trasferimento diretto. Il collega deve essere l'interno principale di un utente con profilo CTI. La consultazione in chat richiede la chat NethVoice abilitata in **Integrazioni** e il permesso chat nel profilo CTI del collega.
 
 Se sono selezionati sia **Messaggio in chat** sia **Telefonata**, l'agente si comporta così:
 
@@ -95,7 +96,7 @@ Se sono selezionati sia **Messaggio in chat** sia **Telefonata**, l'agente si co
 | Offline, non disponibile o in segreteria | Tenta la chat senza far squillare il telefono. |
 | Senza permesso chat | Chiama il collega solo se è online e libero. |
 
-Se il collega accetta, la chiamata viene trasferita. Se rifiuta, l'agente informa il chiamante che il collega non è raggiungibile e riferisce l'eventuale messaggio lasciato dal collega.
+Se il collega accetta in chat, l'agente fa squillare il suo interno e collega il chiamante quando risponde. Un collega che accetta mentre è occupato, con il telefono che squilla o in DND deve tornare disponibile, confermare di nuovo quando richiesto prima della scadenza della consultazione e poi rispondere al telefono. Se rifiuta, l'agente informa il chiamante che il collega non è raggiungibile e riferisce l'eventuale messaggio lasciato dal collega.
 
 ### Contatti recenti {#recent-contacts}
 
@@ -117,7 +118,7 @@ Prima di inviare chiamate reali all'agente, prova la rotta da un interno con lo 
 
 ### Chiamate simultanee e fallback {#capacity-and-fallback}
 
-In **Integrazioni** di NethVoice, **Chiamate GPT-Live simultanee** indica quante chiamate con gli agenti possono essere attive contemporaneamente. Il valore predefinito è 2 e puoi impostarlo da 0 a 32. Con 0 tutte le nuove chiamate seguono il fallback. Anche la consultazione di un collega conta come chiamata.
+In **Integrazioni** di NethVoice, **Chiamate GPT-Live simultanee** indica quante chiamate con gli agenti possono essere attive contemporaneamente. Il valore predefinito è 2 e puoi impostarlo da 0 a 32. Con 0 tutte le nuove chiamate seguono il fallback. Una consultazione telefonica con un collega occupa un altro posto. La consultazione in chat, e la chiamata che collega il collega dopo l'accettazione in chat, invece no. Con un limite di 1, il chiamante occupa l'unico posto: la consultazione in chat funziona, ma quella telefonica non può partire.
 
 Quando tutti i posti sono occupati, un nuovo chiamante sente un messaggio di occupato e viene indirizzato alla destinazione di fallback. Le chiamate seguono il fallback anche quando la chiave OpenAI è errata o non più valida, oppure quando viene raggiunta la durata massima della chiamata: poco prima del limite l'agente avvisa il chiamante nella lingua configurata.
 
@@ -136,6 +137,7 @@ Nelle impostazioni **Risoluzione dei problemi** dell'agente, **Trascrizione dell
 ### Dati gestiti dagli agenti vocali {#data-handling}
 
 - Durante la chiamata, l'audio del chiamante e la conversazione vengono inviati a OpenAI.
+- Durante una consultazione, il contesto della chiamata, come il nome del collega e il motivo della chiamata, e le risposte del collega in chat vengono inviati a OpenAI, anche con la trascrizione della chiamata disattivata.
 - **Monitoraggio** conserva i dati delle chiamate, compresi i numeri chiamante e chiamato, per 90 giorni.
 - I contatti recenti vengono cercati nello storico chiamate del PBX in base al numero del chiamante.
 - La trascrizione facoltativa conserva testo cifrato per un periodo da 1 a 24 ore.

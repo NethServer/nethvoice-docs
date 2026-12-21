@@ -43,8 +43,9 @@ Before removing the shared key from **Integrations**, check the list of publishe
 1. Open **Agents** and follow the setup notice to complete the next missing step. Open **Receptionist** to configure the built-in agent, or select **Create agent**.
 2. For a new **Basic voice** agent, fill in **General**, **Conversation** and **Tools**: choose the provider trunk, the voice model, the voice and the language, and write the instructions for the conversation. The greeting is optional.
 3. To finish later, select **Cancel**, then **Save draft**. Give the draft a name before saving.
-4. Select **Publish**. If validation fails, correct the fields shown in the draft. If another administrator saved the agent while you were editing it, choose **Save my changes** or **Discard my changes**.
-5. Route the calls to the agent (see [Route calls to the agent](#route-calls)).
+4. If **Transfer calls** is on under **Tools**, select at least one extension or queue in **Manage destinations**, or turn **Transfer calls** off. The built-in **Receptionist** starts with **Transfer calls** on and no destination selected, so it cannot be published until you do this.
+5. Select **Publish**. If validation fails, correct the fields shown in the draft. If another administrator saved the agent while you were editing it, choose **Save my changes** or **Discard my changes**.
+6. Route the calls to the agent (see [Route calls to the agent](#route-calls)).
 
 Saving a draft does not change the published agent. New calls use the published version, while calls already in progress keep the version they started with. The **Receptionist** agent cannot be deleted.
 
@@ -64,7 +65,7 @@ To compare different settings, use the same call script and route. Check that th
 
 Each agent has its own **Tools**. A tool that is turned off cannot be used, even if the instructions ask for it.
 
-**Transfer calls** is off for a new agent and on for **Receptionist**. Select **Manage destinations** to choose the extensions (up to 100) and the queues the agent can transfer to.
+**Transfer calls** is off for a new agent and on for **Receptionist**. Select **Manage destinations** to choose the extensions (up to 100) and the queues the agent can transfer to. An agent with **Transfer calls** on and no destination selected cannot be published.
 
 | Destination | Default | How to change it |
 | --- | --- | --- |
@@ -73,7 +74,7 @@ Each agent has its own **Tools**. A tool that is turned off cannot be used, even
 | IVRs | Not available | IVRs can be used only as fallback destinations. |
 | Recent contacts | On, last 7 days, only while **Transfer calls** is on | Set **Lookback period** from 1 to 90 days. To exclude some extensions, choose **All extensions except the selected ones**. |
 
-Publish the agent after changing its destinations. New extensions and queues are not available to the agent until you select them and publish again. The agent always asks the caller to confirm the destination before transferring. The agent cannot transfer calls to external numbers or to destinations that are not selected.
+Publish the agent after changing its destinations. New extensions and queues are not available to the agent until you select them and publish again. When the caller clearly asks for one exact, allowed destination, the agent transfers the call. The agent asks the caller to choose or confirm when the name is ambiguous, or when the agent inferred or suggested the destination itself. The agent cannot transfer calls to external numbers or to destinations that are not selected.
 
 ### Ask the colleague before transferring {#transfer-consultation}
 
@@ -83,7 +84,7 @@ By default the agent transfers the caller directly. To ask the colleague first:
 2. Open the agent. Under **Transfer calls**, set **Transfer to people** to **Consult before connecting** and select the assistant.
 3. In **Consult the colleague by**, select **Phone call**, **Chat message** or both. Publish the agent.
 
-The caller is put on hold during the consultation, which lasts at most 60 seconds. Queues always use direct transfer. The colleague must be the main extension of a user with a CTI profile. Chat consultation requires the NethVoice chat enabled in **Integrations** and the chat permission in the colleague's CTI profile.
+The caller is put on hold during the consultation. The chat and the phone consultation each have a 60-second limit: when the chat gets no reply within 20 seconds and the agent calls the colleague, the phone consultation starts with a new 60-second limit. No limit can exceed the remaining call time. Queues always use direct transfer. The colleague must be the main extension of a user with a CTI profile. Chat consultation requires the NethVoice chat enabled in **Integrations** and the chat permission in the colleague's CTI profile.
 
 When both **Chat message** and **Phone call** are selected, the agent behaves as follows:
 
@@ -95,7 +96,7 @@ When both **Chat message** and **Phone call** are selected, the agent behaves as
 | Offline, unavailable or set to voicemail | Tries the chat without ringing the phone. |
 | No chat permission | Calls the colleague only if they are online and idle. |
 
-If the colleague accepts, the call is transferred. If the colleague declines, the agent tells the caller that the colleague cannot be reached and relays any message left by the colleague.
+If the colleague accepts in chat, the agent rings their extension and connects the caller when they answer. A colleague who accepts while busy, ringing or on DND must become available, confirm again when prompted before the consultation expires, and then answer the phone. If the colleague declines, the agent tells the caller that the colleague cannot be reached and relays any message left by the colleague.
 
 ### Recent contacts {#recent-contacts}
 
@@ -117,7 +118,7 @@ Test the route from an extension with the same CTI profile as the expected calle
 
 ### Simultaneous calls and fallback {#capacity-and-fallback}
 
-In NethVoice **Integrations**, **Concurrent GPT-Live calls** sets how many agent calls can run at the same time. The default is 2, and you can set it from 0 to 32. With 0, all new calls go to the fallback. A consultation with a colleague also counts as a call.
+In NethVoice **Integrations**, **Concurrent GPT-Live calls** sets how many agent calls can run at the same time. The default is 2, and you can set it from 0 to 32. With 0, all new calls go to the fallback. A phone consultation with a colleague uses another slot. A chat consultation, and the call that connects the colleague after they accept in chat, do not. With a limit of 1, the caller uses the only slot: chat consultation still works, but a phone consultation cannot start.
 
 When all slots are in use, a new caller hears a busy message and goes to the fallback destination. Calls also go to the fallback when the OpenAI key is wrong or not valid anymore, or when the maximum call duration is reached: shortly before the limit, the agent tells the caller in the configured language.
 
@@ -136,6 +137,7 @@ In the agent **Troubleshooting** settings, **Call transcription** is off by defa
 ### Data handled by voice agents {#data-handling}
 
 - During a call, the caller's audio and the conversation are sent to OpenAI.
+- During a consultation, the context of the call, such as the colleague's name and the reason for the call, and the colleague's chat replies are sent to OpenAI, even with call transcription off.
 - **Monitoring** stores call data, including the caller and called numbers, for 90 days.
 - Recent contacts are searched in the PBX call history using the caller number.
 - The optional transcription keeps encrypted text for 1 to 24 hours.
