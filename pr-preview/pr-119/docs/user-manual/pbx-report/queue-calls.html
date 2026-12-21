@@ -7,8 +7,8 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-119/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-119/assets/js/runtime~main.1653e108.js" defer="defer"></script>
-<script src="/pr-preview/pr-119/assets/js/main.14880334.js" defer="defer"></script>
+<script src="/pr-preview/pr-119/assets/js/runtime~main.bf5b2736.js" defer="defer"></script>
+<script src="/pr-preview/pr-119/assets/js/main.fd5c648e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -20,9 +20,10 @@
 <ol>
 <li class="">Open <strong>Data → By Call</strong>. Select the day, time range and queue. Leave the agent filter empty to see all agents. When you select an agent, the table can still include unanswered calls with no assigned agent.</li>
 <li class="">Find the caller by number or contact. The name and company come from the phonebook when a match is available.</li>
-<li class="">Check the entry position, hold time and result. For an answered call, check the answering agent, other agents involved and talk time.</li>
-<li class="">For an unsuccessful call, check <strong>Recalled</strong> and <strong>Recall time</strong>. The report measures the time from the failed call to a successful callback by an agent.</li>
+<li class="">Check <strong>Position</strong>, hold time and result. For an answered call, <strong>Position</strong> shows the entry position. For abandoned and timed-out calls, it shows the exit position. If a caller enters fifth and abandons in second place, the table shows 2. For an answered call, you can also check who answered, which other agents were involved and how long the conversation lasted.</li>
+<li class="">For an unsuccessful call, check <strong>Recalled</strong> and <strong>Recall time</strong>. The report measures from the start of the original incoming call to the start of the first answered callback by a queue agent to the same number. It counts callbacks with a positive connected duration that start on the same calendar day as the original call.</li>
 </ol>
+<p>For example, a call starts and enters the queue at 10:00. The caller hangs up at 10:02 and an agent starts a successful callback at 10:05. <strong>Recall time</strong> shows five minutes.</p>
 <p>Use <strong>Data → By Caller</strong> to group the same number’s calls by queue and period. Compare the number of calls, outcomes, successful callbacks, queue positions, wait times and talk times. In <strong>Data → Summary</strong>, <strong>Unique caller ID</strong> counts each number once within the selected group and outcome. The same number can occur in several groups.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="outcomes">Interpret call outcomes<a href="#outcomes" class="hash-link" aria-label="Direct link to Interpret call outcomes" title="Direct link to Interpret call outcomes" translate="no">​</a></h2>
 <p><strong>Data → Summary</strong> groups calls by outcome. The <strong>Performance</strong> table uses the following labels.</p>

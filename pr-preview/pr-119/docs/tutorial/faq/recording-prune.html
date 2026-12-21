@@ -7,8 +7,8 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-119/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-119/assets/js/runtime~main.1653e108.js" defer="defer"></script>
-<script src="/pr-preview/pr-119/assets/js/main.14880334.js" defer="defer"></script>
+<script src="/pr-preview/pr-119/assets/js/runtime~main.bf5b2736.js" defer="defer"></script>
+<script src="/pr-preview/pr-119/assets/js/main.fd5c648e.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -20,6 +20,7 @@
 <p>The purpose of this guide is to <strong>explain how to configure automatic call recording pruning</strong> on NethVoice and to <strong>describe the setup, operation, and data cleanup procedures</strong> to ensure safe deletion of old recordings.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="introduction">Introduction<a href="#introduction" class="hash-link" aria-label="Direct link to Introduction" title="Direct link to Introduction" translate="no">​</a></h2>
 <p>NethVoice stores call recordings as files in the file system and maintains metadata references in a MariaDB database. Over time, recordings can consume significant disk space. The <strong>recording pruning feature</strong> allows you to <strong>automatically delete both recording files and their database metadata for recordings older than a configurable number of days</strong> (default: 10 days) using systemd timers and services.</p>
+<p>To keep more recordings without filling the default disk, store them on an additional disk: see <a class="" href="/pr-preview/pr-119/docs/administrator-manual/install/nethvoice_install#recordings-storage">Call recordings storage</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-it-works">How it Works<a href="#how-it-works" class="hash-link" aria-label="Direct link to How it Works" title="Direct link to How it Works" translate="no">​</a></h3>
 <ul>
 <li class="">A systemd timer triggers a service every day at midnight.</li>

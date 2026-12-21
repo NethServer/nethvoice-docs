@@ -7,8 +7,8 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-119/it/assets/css/styles.74857691.css">
-<script src="/pr-preview/pr-119/it/assets/js/runtime~main.1989018a.js" defer="defer"></script>
-<script src="/pr-preview/pr-119/it/assets/js/main.4aeed355.js" defer="defer"></script>
+<script src="/pr-preview/pr-119/it/assets/js/runtime~main.0c9ae3ff.js" defer="defer"></script>
+<script src="/pr-preview/pr-119/it/assets/js/main.d648f875.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -20,9 +20,10 @@
 <ol>
 <li class="">Apri <strong>Dati → Per Chiamata</strong>. Seleziona giorno, fascia oraria e coda. Lascia vuoto il filtro agente per vedere tutti gli agenti. Se selezioni un agente, la tabella può includere anche chiamate senza risposta prive di agente assegnato.</li>
 <li class="">Cerca il chiamante per numero o contatto. Nome e azienda provengono dalla rubrica, quando è disponibile una corrispondenza.</li>
-<li class="">Controlla la posizione all’ingresso, l’attesa e il risultato. Per una chiamata con risposta puoi verificare chi ha risposto, gli altri agenti coinvolti e la durata della conversazione.</li>
-<li class="">Se la chiamata non è andata a buon fine, controlla <strong>Richiamata</strong> e <strong>Tempo di Richiamata</strong>. Il report misura il tempo trascorso dal fallimento alla richiamata conclusa con successo da parte di un agente.</li>
+<li class="">Controlla <strong>Posizione</strong>, attesa e risultato. Per le chiamate con risposta, <strong>Posizione</strong> indica il posto all’ingresso in coda. Per gli abbandoni e i timeout indica il posto all’uscita. Se un chiamante entra quinto e riaggancia quando è secondo, la tabella mostra 2. Per una chiamata con risposta puoi verificare anche chi ha risposto, gli altri agenti coinvolti e la durata della conversazione.</li>
+<li class="">Se la chiamata non è andata a buon fine, controlla <strong>Richiamata</strong> e <strong>Tempo di Richiamata</strong>. Il report misura il tempo dall’inizio della chiamata in entrata all’inizio della prima richiamata con risposta da parte di un agente della coda verso lo stesso numero. Il report considera le richiamate con durata effettiva superiore a zero avviate nello stesso giorno di calendario della chiamata originale.</li>
 </ol>
+<p>Per esempio, una chiamata inizia ed entra in coda alle 10:00. Il chiamante riaggancia alle 10:02 e un agente avvia una richiamata con risposta alle 10:05. Il <strong>Tempo di Richiamata</strong> è di cinque minuti.</p>
 <p>Usa <strong>Dati → Per Chiamante</strong> per raggruppare le chiamate dello stesso numero per coda e periodo. Puoi confrontare il numero di chiamate, gli esiti, le richiamate riuscite, le posizioni in coda, le attese e le durate delle conversazioni. In <strong>Dati → Riepilogo</strong>, la voce <strong>Chiamanti Univoci</strong> conta ogni numero una volta per raggruppamento ed esito. Lo stesso numero può comparire in più gruppi.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="outcomes">Interpretare gli esiti<a href="#outcomes" class="hash-link" aria-label="Link diretto a Interpretare gli esiti" title="Link diretto a Interpretare gli esiti" translate="no">​</a></h2>
 <p><strong>Dati → Riepilogo</strong> raggruppa le chiamate per esito. Nella tabella <strong>Performance</strong> trovi le seguenti voci.</p>
