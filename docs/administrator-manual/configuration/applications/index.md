@@ -19,3 +19,4 @@ The following applications are available in the *Applications* section:
 - **[Video Sources](./video_sources.md)**: Connect door intercoms and IP cameras: live video in NethVoice CTI and NethLink, doors opened from the CTI.
 - **Bulk actions**: Manage and modify multiple extensions and phones simultaneously.
 - **Voicemail**: Configure voicemail email notifications.
+- **[Voice agents](voice_agents.md)**: Configure AI voice agents that answer calls and transfer them to allowed destinations (NethVoice 1.8.8 or later).
