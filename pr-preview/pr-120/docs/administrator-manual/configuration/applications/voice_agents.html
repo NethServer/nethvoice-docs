@@ -7,7 +7,7 @@
 
 
 <meta name="algolia-site-verification" content="E9DE13B70D9B7BA7"><link rel="stylesheet" href="/pr-preview/pr-120/assets/css/styles.1a51bce8.css">
-<script src="/pr-preview/pr-120/assets/js/runtime~main.2798c077.js" defer="defer"></script>
+<script src="/pr-preview/pr-120/assets/js/runtime~main.9ee1e4f0.js" defer="defer"></script>
 <script src="/pr-preview/pr-120/assets/js/main.6839ef52.js" defer="defer"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
 <li class="">Open <strong>Agents</strong> and follow the setup notice to complete the next missing step. Open <strong>Receptionist</strong> to configure the built-in agent, or select <strong>Create agent</strong>.</li>
 <li class="">For a new <strong>Basic voice</strong> agent, fill in <strong>General</strong>, <strong>Conversation</strong> and <strong>Tools</strong>: choose the provider trunk, the voice model, the voice and the language, and write the instructions for the conversation. The greeting is optional.</li>
 <li class="">To finish later, select <strong>Cancel</strong>, then <strong>Save draft</strong>. Give the draft a name before saving.</li>
-<li class="">If <strong>Transfer calls</strong> is on under <strong>Tools</strong>, select at least one extension or queue in <strong>Manage destinations</strong>, or turn <strong>Transfer calls</strong> off. The built-in <strong>Receptionist</strong> starts with <strong>Transfer calls</strong> on and no destination selected, so it cannot be published until you do this.</li>
+<li class="">If <strong>Transfer calls</strong> is on under <strong>Tools</strong>, select at least one allowed destination, or turn <strong>Transfer calls</strong> off. For a new agent, select at least one entry under <strong>Queues</strong> or <strong>Extensions</strong>. For an existing agent, use <strong>Manage destinations</strong>. The built-in <strong>Receptionist</strong> starts with <strong>Transfer calls</strong> on and no destination selected, so it cannot be published until you do this.</li>
 <li class="">Select <strong>Publish</strong>. If validation fails, correct the fields shown in the draft. If another administrator saved the agent while you were editing it, choose <strong>Save my changes</strong> or <strong>Discard my changes</strong>.</li>
 <li class="">Route the calls to the agent (see <a href="#route-calls" class="">Route calls to the agent</a>).</li>
 </ol>
@@ -63,7 +63,7 @@
 <p>To compare different settings, use the same call script and route. Check that the agent understands names and numbers, handles interruptions and uses the right tools.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="routing-permissions">Choose where the agent can transfer calls<a href="#routing-permissions" class="hash-link" aria-label="Direct link to Choose where the agent can transfer calls" title="Direct link to Choose where the agent can transfer calls" translate="no">​</a></h2>
 <p>Each agent has its own <strong>Tools</strong>. A tool that is turned off cannot be used, even if the instructions ask for it.</p>
-<p><strong>Transfer calls</strong> is off for a new agent and on for <strong>Receptionist</strong>. Select <strong>Manage destinations</strong> to choose the extensions (up to 100) and the queues the agent can transfer to. An agent with <strong>Transfer calls</strong> on and no destination selected cannot be published.</p>
+<p><strong>Transfer calls</strong> is off for a new agent and on for <strong>Receptionist</strong>. Choose the extensions (up to 100) and the queues the agent can transfer to: when you create an agent, select them under <strong>Queues</strong> and <strong>Extensions</strong>; for an existing agent, including <strong>Receptionist</strong>, select <strong>Manage destinations</strong>. An agent with <strong>Transfer calls</strong> on and no destination selected cannot be published.</p>
 <table><thead><tr><th>Destination</th><th>Default</th><th>How to change it</th></tr></thead><tbody><tr><td>Extensions</td><td>None selected</td><td>Select each allowed extension in <strong>Manage destinations</strong>.</td></tr><tr><td>Queues</td><td>None selected</td><td>Select each allowed queue in <strong>Manage destinations</strong>.</td></tr><tr><td>IVRs</td><td>Not available</td><td>IVRs can be used only as fallback destinations.</td></tr><tr><td>Recent contacts</td><td>On, last 7 days, only while <strong>Transfer calls</strong> is on</td><td>Set <strong>Lookback period</strong> from 1 to 90 days. To exclude some extensions, choose <strong>All extensions except the selected ones</strong>.</td></tr></tbody></table>
 <p>Publish the agent after changing its destinations. New extensions and queues are not available to the agent until you select them and publish again. When the caller clearly asks for one exact, allowed destination, the agent transfers the call. The agent asks the caller to choose or confirm when the name is ambiguous, or when the agent inferred or suggested the destination itself. The agent cannot transfer calls to external numbers or to destinations that are not selected.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="transfer-consultation">Ask the colleague before transferring<a href="#transfer-consultation" class="hash-link" aria-label="Direct link to Ask the colleague before transferring" title="Direct link to Ask the colleague before transferring" translate="no">​</a></h3>
@@ -98,7 +98,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="data-handling">Data handled by voice agents<a href="#data-handling" class="hash-link" aria-label="Direct link to Data handled by voice agents" title="Direct link to Data handled by voice agents" translate="no">​</a></h3>
 <ul>
 <li class="">During a call, the caller&#x27;s audio and the conversation are sent to OpenAI.</li>
-<li class="">During a consultation, the context of the call, such as the colleague&#x27;s name and the reason for the call, and the colleague&#x27;s chat replies are sent to OpenAI, even with call transcription off.</li>
+<li class="">During a consultation, the assistant may send the colleague&#x27;s free-text replies and the call context, such as the colleague&#x27;s name and the reason for the call, to OpenAI even when call transcription is off.</li>
 <li class=""><strong>Monitoring</strong> stores call data, including the caller and called numbers, for 90 days.</li>
 <li class="">Recent contacts are searched in the PBX call history using the caller number.</li>
 <li class="">The optional transcription keeps encrypted text for 1 to 24 hours.</li>
