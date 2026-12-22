@@ -43,7 +43,7 @@ Prima di rimuovere la chiave condivisa da **Integrazioni**, controlla l'elenco d
 1. Apri **Agenti** e segui l'avviso di configurazione per completare il passaggio mancante. Apri **Receptionist** per configurare l'agente predefinito, oppure seleziona **Crea agente**.
 2. Per un nuovo agente **Voce base**, compila **Generale**, **Conversazione** e **Strumenti**: scegli il trunk del provider, il modello vocale, la voce e la lingua, e scrivi le istruzioni per la conversazione. Il saluto iniziale è facoltativo.
 3. Per continuare più tardi, seleziona **Annulla**, poi **Salva bozza**. Inserisci un nome prima di salvare.
-4. Se in **Strumenti** è attivo **Trasferisci chiamate**, seleziona almeno un interno o una coda in **Gestisci destinazioni**, oppure disattiva **Trasferisci chiamate**. L'agente predefinito **Receptionist** ha **Trasferisci chiamate** attivo e nessuna destinazione selezionata, quindi non può essere pubblicato finché non completi questo passaggio.
+4. Se in **Strumenti** è attivo **Trasferisci chiamate**, seleziona almeno una destinazione consentita, oppure disattiva **Trasferisci chiamate**. Per un nuovo agente, seleziona almeno una voce in **Code** o **Interni**. Per un agente esistente, usa **Gestisci destinazioni**. L'agente predefinito **Receptionist** ha **Trasferisci chiamate** attivo e nessuna destinazione selezionata, quindi non può essere pubblicato finché non completi questo passaggio.
 5. Seleziona **Pubblica**. Se la verifica non va a buon fine, correggi i campi indicati nella bozza. Se un altro amministratore ha salvato l'agente mentre lo stavi modificando, scegli **Salva le mie modifiche** oppure **Scarta le mie modifiche**.
 6. Instrada le chiamate verso l'agente (vedi [Instradare le chiamate verso l'agente](#route-calls)).
 
@@ -65,7 +65,7 @@ Per confrontare impostazioni diverse, usa lo stesso copione e la stessa rotta. V
 
 Ogni agente ha i propri **Strumenti**. Uno strumento disattivato non può essere usato, anche se le istruzioni lo richiedono.
 
-**Trasferisci chiamate** è disattivato per un nuovo agente e attivo per **Receptionist**. Seleziona **Gestisci destinazioni** per scegliere gli interni (fino a 100) e le code verso cui l'agente può trasferire. Un agente con **Trasferisci chiamate** attivo e nessuna destinazione selezionata non può essere pubblicato.
+**Trasferisci chiamate** è disattivato per un nuovo agente e attivo per **Receptionist**. Scegli gli interni (fino a 100) e le code verso cui l'agente può trasferire: quando crei un agente, selezionali in **Code** e **Interni**; per un agente esistente, compreso **Receptionist**, seleziona **Gestisci destinazioni**. Un agente con **Trasferisci chiamate** attivo e nessuna destinazione selezionata non può essere pubblicato.
 
 | Destinazione | Valore predefinito | Come modificarlo |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ Nelle impostazioni **Risoluzione dei problemi** dell'agente, **Trascrizione dell
 ### Dati gestiti dagli agenti vocali {#data-handling}
 
 - Durante la chiamata, l'audio del chiamante e la conversazione vengono inviati a OpenAI.
-- Durante una consultazione, il contesto della chiamata, come il nome del collega e il motivo della chiamata, e le risposte del collega in chat vengono inviati a OpenAI, anche con la trascrizione della chiamata disattivata.
+- Durante una consultazione, l'assistente può inviare a OpenAI le risposte in testo libero del collega e il contesto della chiamata, come il nome del collega e il motivo della chiamata, anche con la trascrizione disattivata.
 - **Monitoraggio** conserva i dati delle chiamate, compresi i numeri chiamante e chiamato, per 90 giorni.
 - I contatti recenti vengono cercati nello storico chiamate del PBX in base al numero del chiamante.
 - La trascrizione facoltativa conserva testo cifrato per un periodo da 1 a 24 ore.

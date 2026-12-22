@@ -43,7 +43,7 @@ Before removing the shared key from **Integrations**, check the list of publishe
 1. Open **Agents** and follow the setup notice to complete the next missing step. Open **Receptionist** to configure the built-in agent, or select **Create agent**.
 2. For a new **Basic voice** agent, fill in **General**, **Conversation** and **Tools**: choose the provider trunk, the voice model, the voice and the language, and write the instructions for the conversation. The greeting is optional.
 3. To finish later, select **Cancel**, then **Save draft**. Give the draft a name before saving.
-4. If **Transfer calls** is on under **Tools**, select at least one extension or queue in **Manage destinations**, or turn **Transfer calls** off. The built-in **Receptionist** starts with **Transfer calls** on and no destination selected, so it cannot be published until you do this.
+4. If **Transfer calls** is on under **Tools**, select at least one allowed destination, or turn **Transfer calls** off. For a new agent, select at least one entry under **Queues** or **Extensions**. For an existing agent, use **Manage destinations**. The built-in **Receptionist** starts with **Transfer calls** on and no destination selected, so it cannot be published until you do this.
 5. Select **Publish**. If validation fails, correct the fields shown in the draft. If another administrator saved the agent while you were editing it, choose **Save my changes** or **Discard my changes**.
 6. Route the calls to the agent (see [Route calls to the agent](#route-calls)).
 
@@ -65,7 +65,7 @@ To compare different settings, use the same call script and route. Check that th
 
 Each agent has its own **Tools**. A tool that is turned off cannot be used, even if the instructions ask for it.
 
-**Transfer calls** is off for a new agent and on for **Receptionist**. Select **Manage destinations** to choose the extensions (up to 100) and the queues the agent can transfer to. An agent with **Transfer calls** on and no destination selected cannot be published.
+**Transfer calls** is off for a new agent and on for **Receptionist**. Choose the extensions (up to 100) and the queues the agent can transfer to: when you create an agent, select them under **Queues** and **Extensions**; for an existing agent, including **Receptionist**, select **Manage destinations**. An agent with **Transfer calls** on and no destination selected cannot be published.
 
 | Destination | Default | How to change it |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ In the agent **Troubleshooting** settings, **Call transcription** is off by defa
 ### Data handled by voice agents {#data-handling}
 
 - During a call, the caller's audio and the conversation are sent to OpenAI.
-- During a consultation, the context of the call, such as the colleague's name and the reason for the call, and the colleague's chat replies are sent to OpenAI, even with call transcription off.
+- During a consultation, the assistant may send the colleague's free-text replies and the call context, such as the colleague's name and the reason for the call, to OpenAI even when call transcription is off.
 - **Monitoring** stores call data, including the caller and called numbers, for 90 days.
 - Recent contacts are searched in the PBX call history using the caller number.
 - The optional transcription keeps encrypted text for 1 to 24 hours.
