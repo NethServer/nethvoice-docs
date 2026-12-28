@@ -200,7 +200,7 @@ On the **Settings** page you can review and change most of the configuration par
 - **New admin password for NethVoice**: define a new password for the `admin` user
 
 On the **Integrations** page you can configure speech-to-text and AI services:
-- **Deepgram API Key**: required to enable call and voicemail transcription.
+- **Deepgram API Key**: required to enable call and voicemail transcription, and to generate announcements and voicemail messages from a text in NethVoice CTI.
 - **Call transcription**: enables transcription for calls handled by NethVoice. Users with the required profile permission can open live transcription during a call, and supported completed calls can expose post-call transcription data in CTI History. This feature may consume Deepgram credits quickly on systems with many calls.
 - **Voicemail transcription**: converts voicemail audio to text with Deepgram and includes the transcription in voicemail messages when the voicemail flow provides an audio attachment.
 - **OpenAI API Key**: required to enable AI-generated call summaries. When an OpenAI API Key is configured, users with the required profile permission can review generated summaries from CTI History and configure summary-ready notifications.
