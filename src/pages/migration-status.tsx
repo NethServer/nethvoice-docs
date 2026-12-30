@@ -27,10 +27,7 @@ type MiddlewareEndpoint = {
 
 type MigrationData = {
   generated_at: string;
-  sources: {
-    nethcti_server: { repo: string; branch: string; commit: string };
-    nethcti_middleware: { repo: string; branch: string; commit: string };
-  };
+  source: { repo: string; branch: string; commit: string };
   stats: {
     total_legacy: number;
     migrated: number;
@@ -443,23 +440,13 @@ export default function MigrationStatus(): ReactNode {
                 Updated: {new Date(data.generated_at).toLocaleString()}
               </span>
               <span>
-                nethcti-server:{" "}
+                ns8-nethvoice:{" "}
                 <a
-                  href={`https://github.com/${data.sources.nethcti_server.repo}/commit/${data.sources.nethcti_server.commit}`}
+                  href={`https://github.com/${data.source.repo}/commit/${data.source.commit}`}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <code>{data.sources.nethcti_server.commit.slice(0, 7)}</code>
-                </a>
-              </span>
-              <span>
-                nethcti-middleware:{" "}
-                <a
-                  href={`https://github.com/${data.sources.nethcti_middleware.repo}/commit/${data.sources.nethcti_middleware.commit}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <code>{data.sources.nethcti_middleware.commit.slice(0, 7)}</code>
+                  <code>{data.source.commit.slice(0, 7)}</code>
                 </a>
               </span>
             </div>

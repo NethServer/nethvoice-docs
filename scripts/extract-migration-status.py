@@ -2,12 +2,12 @@
 """
 NethVoice API Migration Status Extractor
 
-Parses nethcti-server (Node.js) and nethcti-middleware (Go/Gin) source code
-to produce a JSON report categorising each REST endpoint by migration status.
+Parses the nethcti-server (Node.js) and nethcti-middleware (Go/Gin) source code
+in the ns8-nethvoice repository to produce a JSON report categorising each REST endpoint by migration status.
 
 Output schema:
   generated_at        ISO-8601 timestamp
-  sources             commit SHAs for both repos
+  source              repository, branch and commit SHA
   stats               summary counts and migration percentage
   endpoints.server[]  all legacy server endpoints with migration status
   endpoints.middleware[] all middleware-native endpoints with class
@@ -96,8 +96,7 @@ def extract_server_endpoints(server_path: str) -> list[dict]:
     """Walk plugins_rest/*.js files and return all declared REST endpoints."""
     plugins_dir = Path(server_path) / "root/usr/lib/node/nethcti-server/plugins"
     if not plugins_dir.exists():
-        print(f"[WARN] plugins dir not found: {plugins_dir}", file=sys.stderr)
-        return []
+        sys.exit(f"Error: plugins dir not found: {plugins_dir}")
 
     endpoints = []
     method_map = {
@@ -146,8 +145,7 @@ def extract_middleware_endpoints(middleware_path: str) -> list[dict]:
     """Parse main.go and return all natively declared REST endpoints."""
     main_go = Path(middleware_path) / "main.go"
     if not main_go.exists():
-        print(f"[WARN] main.go not found: {main_go}", file=sys.stderr)
-        return []
+        sys.exit(f"Error: main.go not found: {main_go}")
 
     endpoints = []
     in_legacy_compat = False
@@ -394,19 +392,18 @@ SCRIPT_DIR = Path(__file__).parent
 REPO_ROOT = SCRIPT_DIR.parent
 OUTPUT_PATH = REPO_ROOT / "static" / "migration-data.json"
 
-SERVER_REPO = "nethesis/nethcti-server"
-MIDDLEWARE_REPO = "nethesis/nethcti-middleware"
+SOURCE_REPO = "nethesis/ns8-nethvoice"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract NethVoice API migration status")
-    parser.add_argument("--server-branch", default="ns8", help="nethcti-server branch (default: ns8)")
-    parser.add_argument("--middleware-branch", default="main", help="nethcti-middleware branch (default: main)")
+    parser.add_argument("--branch", default="main", help="ns8-nethvoice branch (default: main)")
     parser.add_argument("--force", action="store_true", help="Always write output even if endpoint data has not changed")
     args = parser.parse_args()
 
-    with clone_repo(SERVER_REPO, args.server_branch) as server_path, \
-         clone_repo(MIDDLEWARE_REPO, args.middleware_branch) as middleware_path:
+    with clone_repo(SOURCE_REPO, args.branch) as repo_path:
+        server_path = f"{repo_path}/nethcti-server"
+        middleware_path = f"{repo_path}/nethcti-middleware"
 
         server_eps = extract_server_endpoints(server_path)
         middleware_eps = extract_middleware_endpoints(middleware_path)
@@ -417,17 +414,10 @@ def main() -> None:
 
         output = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
-            "sources": {
-                "nethcti_server": {
-                    "repo": SERVER_REPO,
-                    "branch": args.server_branch,
-                    "commit": git_sha(server_path),
-                },
-                "nethcti_middleware": {
-                    "repo": MIDDLEWARE_REPO,
-                    "branch": args.middleware_branch,
-                    "commit": git_sha(middleware_path),
-                },
+            "source": {
+                "repo": SOURCE_REPO,
+                "branch": args.branch,
+                "commit": git_sha(repo_path),
             },
             "stats": stats,
             "endpoints": {
@@ -439,8 +429,8 @@ def main() -> None:
         OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
         def endpoint_data(d: dict) -> dict:
-            """Return only the parts that matter for change detection (not timestamps or commit SHAs)."""
-            return {k: v for k, v in d.items() if k not in ("generated_at", "sources")}
+            """Return only the parts that matter for change detection (not the timestamp or the commit SHA)."""
+            return {k: v for k, v in d.items() if k not in ("generated_at", "source")}
 
         existing = {}
         if OUTPUT_PATH.exists():
