@@ -33,6 +33,7 @@ The following files are related to the 2FA configuration:
 * `secret` - 2FA secret key
 * `codes` - recovery codes
 * `status` - 2FA status
+* `otp_used` - OTP codes already used, each code is accepted only once
 
 ## How can I check if a user has 2FA enabled?
 
@@ -109,21 +110,21 @@ Enter the user's 2FA directory:
 cd /home/nethvoice1/.local/share/containers/storage/volumes/nethcti-middleware-secrets/_data/<username>
 ```
 
-To reset the current 2FA activation while keeping the existing secret, remove `codes` and `status`:
+To reset the current 2FA activation, remove `codes`, `status` and `otp_used`:
 
 ```bash
-rm -f codes status
+rm -f codes status otp_used
 ```
 
 Alternatively, to completely remove the stored 2FA configuration, including the secret key, remove all files from the user's directory:
 
 ```bash
-rm - /home/nethvoice1/.local/share/containers/storage/volumes/nethcti-middleware-secrets/_data/<username>/*
+rm -f /home/nethvoice1/.local/share/containers/storage/volumes/nethcti-middleware-secrets/_data/<username>/*
 ```
 
 After the reset:
 
 * 2FA will no longer be active for the user
 * the user will be able to log in to the CTI without entering an OTP code
-* the user can configure 2FA again from the CTI profile if needed
+* the user can configure 2FA again from the CTI profile if needed: the password is requested and a new secret key is generated, to add again to the authenticator app
 
